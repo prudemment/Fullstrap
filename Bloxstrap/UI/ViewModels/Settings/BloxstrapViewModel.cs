@@ -3,6 +3,7 @@ using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using ICSharpCode.SharpZipLib.Zip;
 using Microsoft.Win32;
+using Bloxstrap.Fullstrap;
 
 namespace Bloxstrap.UI.ViewModels.Settings
 {
@@ -40,6 +41,36 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public bool ShouldExportLogs { get; set; } = true;
 
+        public ICommand ResetEverythingCommand => new RelayCommand(ResetEverything);
+
+        private void ResetEverything()
+        {
+            if (Process.GetProcessesByName(App.RobloxPlayerAppName).Any())
+            {
+                Frontend.ShowMessageBox("Ferme Roblox avant de réinitialiser.", MessageBoxImage.Warning);
+                return;
+            }
+
+            var result = Frontend.ShowMessageBox("Remettre tous les paramètres de Fullstrap à zéro, y compris les fast flags, les curseurs et la police ? L'historique est conservé.", MessageBoxImage.Warning, MessageBoxButton.YesNo);
+
+            if (result != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                FlagDraft.Text = null;
+                App.PendingSettingTasks.Clear();
+                FullReset.Run();
+                Frontend.ShowMessageBox("Paramètres réinitialisés. Fullstrap va se fermer.", MessageBoxImage.Information);
+                App.Terminate();
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("BloxstrapViewModel::ResetEverything", ex);
+                Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Error);
+            }
+        }
+
         public ICommand ExportDataCommand => new RelayCommand(ExportData);
 
         private void ExportData()
@@ -48,7 +79,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
             var dialog = new SaveFileDialog 
             { 
-                FileName = $"corestrap-export-{timestamp}.zip",
+                FileName = $"fullstrap-export-{timestamp}.zip",
                 Filter = $"{Strings.FileTypes_ZipArchive}|*.zip" 
             };
 

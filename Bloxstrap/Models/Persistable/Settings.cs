@@ -41,6 +41,11 @@ namespace Bloxstrap.Models.Persistable
         public bool KeepGameHistory { get; set; } = true;
         public bool KeepPlaytime { get; set; } = true;
         public string StartupBootstrapper { get; set; } = "Fullstrap";
+        public string PotatoResolution { get; set; } = "";
+        public bool UnlockFps { get; set; } = false;
+        public string? PreviousFramerateCap { get; set; } = null;
+        public bool ShowFpsOverlay { get; set; } = false;
+        public bool ShowPingOverlay { get; set; } = false;
 
         // mod preset configuration
         public bool UseDisableAppPatch { get; set; } = false;

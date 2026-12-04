@@ -7,8 +7,8 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <ApplicationIcon>App.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
-    <FileVersion>1.0.0</FileVersion>
+    <Version>1.1.0</Version>
+    <FileVersion>1.1.0</FileVersion>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
@@ -28,6 +28,7 @@
     <Resource Include="Resources\MessageBox\Warning.png" />
     <Resource Include="Resources\RobloxPlayer.png" />
     <Resource Include="Resources\RobloxStudio.png" />
+    <Resource Include="Resources\Logo.png" />
     <Resource Include="Resources\WordmarkDark.png" />
     <Resource Include="Resources\WordmarkLight.png" />
     <EmbeddedResource Include="UI\Style\Editor-Theme-Dark.xshd" />

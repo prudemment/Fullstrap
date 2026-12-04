@@ -1,8 +1,5 @@
 namespace Bloxstrap.Fullstrap
 {
-    /// <summary>
-    /// Lowest visual quality, built only from flags on Roblox's local configuration allowlist
-    /// </summary>
     public static class PotatoPreset
     {
         public static readonly IReadOnlyDictionary<string, string> Flags = new Dictionary<string, string>
@@ -20,9 +17,9 @@ namespace Bloxstrap.Fullstrap
             { "DFIntCSGLevelOfDetailSwitchingDistanceL34", "0" },
             { "DFFlagDebugPauseVoxelizer", "True" },
             { "FFlagDebugSkyGray", "True" },
+            { "DFFlagDisableDPIScale", "False" },
         };
 
-        /// <param name="backup">Receives the previous values so that disabling restores them</param>
         public static void Enable(FastFlagManager flags, Dictionary<string, string?> backup)
         {
             backup.Clear();

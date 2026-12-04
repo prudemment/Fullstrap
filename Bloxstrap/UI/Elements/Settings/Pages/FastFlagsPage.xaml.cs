@@ -1,57 +1,74 @@
-﻿using System.Windows;
-using System.Windows.Input;
+using System.Windows;
 
-using Bloxstrap.UI.ViewModels.Settings;
 using Wpf.Ui.Mvvm.Contracts;
+
+using Bloxstrap.Fullstrap;
+using Bloxstrap.UI.ViewModels.Settings;
 
 namespace Bloxstrap.UI.Elements.Settings.Pages
 {
-    /// <summary>
-    /// Interaction logic for FastFlagsPage.xaml
-    /// </summary>
     public partial class FastFlagsPage
     {
-        private bool _initialLoad = false;
-
-        private FastFlagsViewModel _viewModel = null!;
+        private bool _loading;
 
         public FastFlagsPage()
         {
-            SetupViewModel();
             InitializeComponent();
-        }
-
-        private void SetupViewModel()
-        {
-            _viewModel = new FastFlagsViewModel();
-
-            _viewModel.OpenFlagEditorEvent += OpenFlagEditor;
-            _viewModel.RequestPageReloadEvent += (_, _) => SetupViewModel();
-
-            DataContext = _viewModel;
-        }
-
-        private void OpenFlagEditor(object? sender, EventArgs e)
-        {
-            if (Window.GetWindow(this) is INavigationWindow window)
-                    window.Navigate(typeof(FastFlagEditorPage));
         }
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            // refresh datacontext on page load to synchronize with editor page
-            
-            if (!_initialLoad)
+            var viewModel = new FastFlagsViewModel();
+            viewModel.OpenFlagEditorEvent += OpenFlagEditor;
+            DataContext = viewModel;
+
+            Reload();
+        }
+
+        private void Page_Unloaded(object sender, RoutedEventArgs e) => FlagDraft.TryCommit(out _);
+
+        private void Reload()
+        {
+            _loading = true;
+            Editor.Text = FlagDraft.Current();
+            Status.Text = "";
+            _loading = false;
+        }
+
+        private void Editor_TextChanged(object? sender, EventArgs e)
+        {
+            if (_loading)
+                return;
+
+            FlagDraft.Text = Editor.Text;
+            Status.Text = "";
+        }
+
+        private void SaveButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!FlagDraft.TryCommit(out string error))
             {
-                _initialLoad = true;
+                Status.Text = error;
                 return;
             }
 
-            SetupViewModel();
+            App.FastFlags.Save();
+            App.Settings.Save();
+
+            Reload();
+            Status.Text = "Enregistré";
         }
 
-        private void ValidateInt32(object sender, TextCompositionEventArgs e) => e.Handled = e.Text != "-" && !Int32.TryParse(e.Text, out int _);
-        
-        private void ValidateUInt32(object sender, TextCompositionEventArgs e) => e.Handled = !UInt32.TryParse(e.Text, out uint _);
+        private void OpenFlagEditor(object? sender, EventArgs e)
+        {
+            if (!FlagDraft.TryCommit(out string error))
+            {
+                Status.Text = error;
+                return;
+            }
+
+            if (Window.GetWindow(this) is INavigationWindow window)
+                window.Navigate(typeof(FastFlagEditorPage));
+        }
     }
 }

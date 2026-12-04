@@ -1,6 +1,5 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Collections.ObjectModel;
 
 using Wpf.Ui.Mvvm.Contracts;
@@ -31,7 +30,6 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         private readonly Regex _intFilterPattern = new("^([\\d]{1,})?(;[\\d]{1,})+$", RegexOptions.IgnoreCase);
         private readonly Regex _stringFilterPattern = new("^[^;]*(;[\\d]{1,})+$", RegexOptions.IgnoreCase);
 
-        private bool _showPresets = false;
         private string _searchFilter = "";
 
         public FastFlagEditorPage()
@@ -45,13 +43,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
             _fastFlagList.Clear();
 
-            var presetFlags = FastFlagManager.PresetFlags.Values;
-
             foreach (var pair in App.FastFlags.Prop.OrderBy(x => x.Key))
             {
-                if (!_showPresets && presetFlags.Contains(pair.Key))
-                    continue;
-
                 if (!pair.Key.ToLower().Contains(_searchFilter.ToLower()))
                     continue;
 
@@ -139,23 +132,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             {
                 Frontend.ShowMessageBox(Strings.Menu_FastFlagEditor_AlreadyExists, MessageBoxImage.Information);
 
-                bool refresh = false;
-
-                if (!_showPresets && FastFlagManager.PresetFlags.Values.Contains(name))
-                {
-                    TogglePresetsButton.IsChecked = true;
-                    _showPresets = true;
-                    refresh = true;
-                }
-
                 if (!name.Contains(_searchFilter))
-                {
-                    ClearSearch(false);
-                    refresh = true;
-                }
-
-                if (refresh)
-                    ReloadList();
+                    ClearSearch();
 
                 entry = _fastFlagList.Where(x => x.Name == name).FirstOrDefault();
             }
@@ -377,15 +355,6 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
                 _fastFlagList.Remove(entry);
                 App.FastFlags.SetValue(entry.Name, null);
             }
-        }
-
-        private void ToggleButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (sender is not ToggleButton button)
-                return;
-
-            _showPresets = button.IsChecked ?? false;
-            ReloadList();
         }
 
         private void ExportJSONButton_Click(object sender, RoutedEventArgs e)

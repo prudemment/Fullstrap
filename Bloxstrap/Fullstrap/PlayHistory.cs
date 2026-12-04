@@ -12,7 +12,6 @@ namespace Bloxstrap.Fullstrap
     {
         public List<PlaySession> Sessions { get; set; } = new();
 
-        /// <summary>Seconds played, keyed by universe id</summary>
         public Dictionary<long, long> TotalSeconds { get; set; } = new();
     }
 
@@ -37,7 +36,6 @@ namespace Bloxstrap.Fullstrap
             }
             catch (JsonException ex)
             {
-                // keep a copy of the unreadable file instead of silently overwriting it
                 App.Logger.WriteException("PlayHistory::Load", ex);
                 File.Copy(path, path + ".bak", true);
                 return new PlayData();

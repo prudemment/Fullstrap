@@ -1,6 +1,8 @@
 ﻿using System.Windows;
 using System.Windows.Input;
 using Bloxstrap.UI.Elements.About;
+using Bloxstrap.Fullstrap;
+using Bloxstrap.Models.SettingTasks;
 using CommunityToolkit.Mvvm.Input;
 
 namespace Bloxstrap.UI.ViewModels.Settings
@@ -11,11 +13,17 @@ namespace Bloxstrap.UI.ViewModels.Settings
         
         public ICommand SaveSettingsCommand => new RelayCommand(SaveSettings);
         
+        public ICommand SaveAndLaunchCommand => new AsyncRelayCommand(SaveAndLaunch);
+
         public ICommand CloseWindowCommand => new RelayCommand(CloseWindow);
 
         public EventHandler? RequestSaveNoticeEvent;
         
         public EventHandler? RequestCloseWindowEvent;
+
+        public bool LaunchRequested { get; private set; }
+
+        private Task _downloads = Task.CompletedTask;
 
         public bool TestModeEnabled
         {
@@ -38,9 +46,28 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         private void CloseWindow() => RequestCloseWindowEvent?.Invoke(this, EventArgs.Empty);
 
-        private void SaveSettings()
+        private async Task SaveAndLaunch()
+        {
+            if (!Save())
+                return;
+
+            await _downloads;
+
+            LaunchRequested = true;
+            CloseWindow();
+        }
+
+        private void SaveSettings() => Save();
+
+        private bool Save()
         {
             const string LOG_IDENT = "MainWindowViewModel::SaveSettings";
+
+            if (!FlagDraft.TryCommit(out string error))
+            {
+                Frontend.ShowMessageBox(error, MessageBoxImage.Error);
+                return false;
+            }
 
             App.Settings.Save();
             App.State.Save();
@@ -54,12 +81,17 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 {
                     App.Logger.WriteLine(LOG_IDENT, $"Executing pending task '{task}'");
                     task.Execute();
+
+                    if (task is EmojiModPresetTask emoji)
+                        _downloads = emoji.Download;
                 }
             }
 
             App.PendingSettingTasks.Clear();
 
             RequestSaveNoticeEvent?.Invoke(this, EventArgs.Empty);
+
+            return true;
         }
     }
 }

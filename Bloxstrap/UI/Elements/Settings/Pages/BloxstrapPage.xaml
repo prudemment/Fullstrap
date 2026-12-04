@@ -66,5 +66,9 @@
                 <CheckBox Grid.Column="1" Name="ShouldExportLogs" Content="{x:Static resources:Strings.Menu_Bloxstrap_ExportData_ExportLogs}" IsChecked="{Binding ShouldExportLogs}" />
             </Grid>
         </ui:CardExpander>
+
+        <controls:OptionControl Margin="0,8,0,0" Header="Réinitialiser tous les paramètres de Fullstrap">
+            <ui:Button Content="Réinitialiser" Appearance="Danger" Command="{Binding ResetEverythingCommand}" />
+        </controls:OptionControl>
     </StackPanel>
 </ui:UiPage>

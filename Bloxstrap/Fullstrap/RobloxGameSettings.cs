@@ -2,10 +2,6 @@ using System.Xml.Linq;
 
 namespace Bloxstrap.Fullstrap
 {
-    /// <summary>
-    /// Edits the user settings file that Roblox itself writes (the same values as the in-game menu).
-    /// Roblox rewrites this file when it closes, so it must not be running while we edit it.
-    /// </summary>
     public static class RobloxGameSettings
     {
         public static string FilePath => Path.Combine(Paths.LocalAppData, "Roblox", "GlobalBasicSettings_13.xml");
@@ -18,20 +14,14 @@ namespace Bloxstrap.Fullstrap
             return Find(XDocument.Load(path), name)?.Value;
         }
 
-        public static void Write(string path, int? framerateCap, bool performanceStats)
+        public static void WriteFramerateCap(string path, int value)
         {
-            if (!File.Exists(path))
-                throw new FileNotFoundException("Lance Roblox au moins une fois puis ferme-le, pour qu'il crée son fichier de réglages.", path);
-
             var document = XDocument.Load(path);
 
             if (!File.Exists(path + ".fullstrap.bak"))
                 File.Copy(path, path + ".fullstrap.bak");
 
-            if (framerateCap is not null)
-                Set(document, "int", "FramerateCap", framerateCap.Value.ToString(CultureInfo.InvariantCulture));
-
-            Set(document, "bool", "PerformanceStatsVisible", performanceStats ? "true" : "false");
+            Set(document, "int", "FramerateCap", value.ToString(CultureInfo.InvariantCulture));
 
             document.Save(path);
         }

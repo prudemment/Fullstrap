@@ -20,7 +20,7 @@ namespace Bloxstrap
         public const string ProjectName = "Fullstrap";
 #endif
         public const string ProjectOwner = "Fullstrap";
-        public const string ProjectRepository = "bloxstraplabs/bloxstrap" /* upstream, for credits */;
+        public const string ProjectRepository = "prudemment/fullstrap";
 
         public const string RobloxPlayerAppName = "RobloxPlayerBeta";
         public const string RobloxStudioAppName = "RobloxStudioBeta";
@@ -69,20 +69,6 @@ namespace Bloxstrap
 
         private static bool _showingExceptionDialog = false;
 
-        private static string? _webUrl = null;
-        public static string WebUrl
-        {
-            get {
-                if (_webUrl != null)
-                    return _webUrl;
-
-                string url = ConstructBloxstrapWebUrl();
-                if (Settings.Loaded) // only cache if settings are done loading
-                    _webUrl = url;
-                return url;
-            }
-        }
-        
         public static void Terminate(ErrorCode exitCode = ErrorCode.ERROR_SUCCESS)
         {
             int exitCodeNum = (int)exitCode;
@@ -141,16 +127,6 @@ namespace Bloxstrap
             Frontend.ShowExceptionDialog(ex);
 
             Terminate(ErrorCode.ERROR_INSTALL_FAILURE);
-        }
-
-        public static string ConstructBloxstrapWebUrl()
-        {
-            // dont let user switch web environment if debug mode is not on
-            if (Settings.Prop.WebEnvironment == WebEnvironment.Production || !Settings.Prop.DeveloperMode)
-                return "services.corestrap.app";
-
-            string? sub = Settings.Prop.WebEnvironment.GetDescription();
-            return $"services-{sub}.corestrap.app";
         }
 
         public static bool CanSendLogs()

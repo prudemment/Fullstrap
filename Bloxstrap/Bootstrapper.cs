@@ -580,7 +580,10 @@ namespace Bloxstrap
             }
 
             if (_launchMode == LaunchMode.Player)
+            {
                 Boost.ApplyGpuPreference(AppData.ExecutablePath);
+                FpsUnlock.Apply();
+            }
 
             string? logFileName = null;
 
@@ -680,7 +683,9 @@ namespace Bloxstrap
                     autoclosePids.Add(pid);
             }
 
-            if (App.Settings.Prop.EnableActivityTracking || App.LaunchSettings.TestModeFlag.Active || autoclosePids.Any())
+            if (App.Settings.Prop.EnableActivityTracking || App.LaunchSettings.TestModeFlag.Active || autoclosePids.Any()
+                || App.Settings.Prop.ShowFpsOverlay || App.Settings.Prop.ShowPingOverlay
+                || (App.Settings.Prop.PotatoMode && App.Settings.Prop.PotatoResolution != ""))
             {
                 using var ipl = new InterProcessLock("Watcher", TimeSpan.FromSeconds(5));
 
@@ -1572,7 +1577,7 @@ namespace Bloxstrap
 
                         Frontend.ShowConnectivityDialog(
                             Strings.Dialog_Connectivity_UnableToDownload,
-                            String.Format(Strings.Dialog_Connectivity_UnableToDownloadReason, "[https://corestrap.app/wiki/help/corestrap-cannot-download-roblox/](https://corestrap.app/wiki/help/corestrap-cannot-download-roblox/)"),
+                            String.Format(Strings.Dialog_Connectivity_UnableToDownloadReason, "[https://github.com/prudemment/fullstrap](https://github.com/prudemment/fullstrap)"),
                             MessageBoxImage.Error,
                             ex
                         );

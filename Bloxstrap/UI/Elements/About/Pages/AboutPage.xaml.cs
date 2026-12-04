@@ -22,7 +22,7 @@ namespace Bloxstrap.UI.Elements.About.Pages
 
             InitializeComponent();
 
-            GithubLink.NavigateUri = $"https://github.com/{App.ProjectRepository}";
+            GithubLink.NavigateUri = StaticContent.RepositoryURL;
             WikiLink.NavigateUri = StaticContent.HelpURL;
             IssuesLink.NavigateUri = $"https://github.com/{App.ProjectRepository}/issues";
             DiscordLink.NavigateUri = StaticContent.DiscordURL;

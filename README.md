@@ -4,7 +4,7 @@
   <img src="https://i.postimg.cc/HxC5QFmF/Untitled-(3).png" alt="Fullstrap Logo" width="380">
 </p>
 
-<h3 align="center">A bootstraper with everything you need, and much more.</h3>
+<h3 align="center">Le bootstraper avec tout ce dont tu as besoin, et encore plus.</h3>
 
 ---
 
@@ -21,3 +21,7 @@ The project is currently in its early stages, with more features and improvement
 ## Project Status
 
 Fullstrap is still in development. More features and updates will be added over time.
+
+## License
+
+See [LICENSE](LICENSE). Fullstrap is based on [Bloxstrap](https://github.com/bloxstraplabs/bloxstrap) (MIT, © pizzaboxer).

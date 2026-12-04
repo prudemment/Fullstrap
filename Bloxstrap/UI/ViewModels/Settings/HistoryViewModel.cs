@@ -15,17 +15,29 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public bool KeepHistory
         {
-            get => App.Settings.Prop.KeepGameHistory;
-            set => App.Settings.Prop.KeepGameHistory = value;
+            get => App.Settings.Prop.KeepGameHistory && App.Settings.Prop.EnableActivityTracking;
+            set
+            {
+                App.Settings.Prop.KeepGameHistory = value;
+                EnableTracking(value);
+            }
         }
 
         public bool KeepPlaytime
         {
-            get => App.Settings.Prop.KeepPlaytime;
-            set => App.Settings.Prop.KeepPlaytime = value;
+            get => App.Settings.Prop.KeepPlaytime && App.Settings.Prop.EnableActivityTracking;
+            set
+            {
+                App.Settings.Prop.KeepPlaytime = value;
+                EnableTracking(value);
+            }
         }
 
-        public Visibility TrackingWarning => App.Settings.Prop.EnableActivityTracking ? Visibility.Collapsed : Visibility.Visible;
+        private static void EnableTracking(bool value)
+        {
+            if (value)
+                App.Settings.Prop.EnableActivityTracking = true;
+        }
 
         public List<HistoryRow> Playtime { get; private set; } = new();
 
