@@ -5,6 +5,14 @@
 </p>
 
 <h3 align="center">Le bootstraper avec tout ce dont tu as besoin, et encore plus.</h3>
+<div style="text-align: center;">
+  <a href="https://github.com/prudemment/Fullstrap/releases/latest">
+    <img
+      src="https://img.shields.io/github/v/release/prudemment/Fullstrap?style=for-the-badge&logo=github&label=Download"
+      alt="Download Fullstrap"
+    />
+  </a>
+</div>
 
 ---
 
