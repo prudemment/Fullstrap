@@ -1,0 +1,23 @@
+# Fullstrap
+
+<p align="center">
+  <img src="https://i.postimg.cc/HxC5QFmF/Untitled-(3).png" alt="Fullstrap Logo" width="380">
+</p>
+
+<h3 align="center">A bootstraper with everything you need, and much more.</h3>
+
+---
+
+Fullstrap is a Roblox bootstraper focused on simplicity, customization and useful extra features.
+
+The project is currently in its early stages, with more features and improvements planned for the future.
+
+## Features
+
+- **Fast Flags**: Customize Roblox's advanced settings.
+- **Customization**: Change your cursor and font.
+- **Playtime Tracking**: Keep track of how much time you spend playing each game.
+
+## Project Status
+
+Fullstrap is still in development. More features and updates will be added over time.
