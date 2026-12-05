@@ -8,7 +8,7 @@
 
 ---
 
-Fullstrap is a Roblox bootstraper focused on simplicity, customization and useful extra features.
+Fullstrap is a Roblox bootstrapper focused on simplicity, customization and useful extra features.
 
 The project is currently in its early stages, with more features and improvements planned for the future.
 
