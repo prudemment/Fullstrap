@@ -3,6 +3,7 @@ using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 using ICSharpCode.SharpZipLib.Zip;
 using Microsoft.Win32;
+using Bloxstrap.Fullstrap;
 
 namespace Bloxstrap.UI.ViewModels.Settings
 {
@@ -14,6 +15,74 @@ namespace Bloxstrap.UI.ViewModels.Settings
         {
             get => App.Settings.Prop.CheckForUpdates;
             set => App.Settings.Prop.CheckForUpdates = value;
+        }
+
+        private string _updateStatus = $"Version actuelle : {App.Version}";
+
+        private bool _updating;
+
+        public string UpdateStatus
+        {
+            get => _updateStatus;
+            private set
+            {
+                _updateStatus = value;
+                OnPropertyChanged(nameof(UpdateStatus));
+            }
+        }
+
+        public ICommand UpdateCommand => new AsyncRelayCommand(Update);
+
+        private async Task Update()
+        {
+            if (_updating)
+                return;
+
+            _updating = true;
+
+            try
+            {
+                UpdateStatus = "Recherche d'une mise à jour...";
+
+                var update = await Updater.Check();
+
+                UpdateStatus = update.State switch
+                {
+                    UpdateState.Available => $"Version {update.Version} disponible",
+                    UpdateState.UpToDate => $"Tu as la dernière version ({App.Version})",
+                    UpdateState.NotReady => $"La version {update.Version} n'est pas encore prête",
+                    UpdateState.NoRelease => $"Aucune version publiée (version actuelle : {App.Version})",
+                    _ => "Impossible de vérifier les mises à jour"
+                };
+
+                if (update.State != UpdateState.Available)
+                    return;
+
+                if (Updater.OtherInstancesRunning())
+                {
+                    Frontend.ShowMessageBox("Ferme Roblox et les autres fenêtres de Fullstrap avant de mettre à jour.", MessageBoxImage.Warning);
+                    return;
+                }
+
+                var result = Frontend.ShowMessageBox($"Installer la version {update.Version} ? Fullstrap va redémarrer et les modifications non enregistrées seront perdues.", MessageBoxImage.Question, MessageBoxButton.YesNo);
+
+                if (result != MessageBoxResult.Yes)
+                    return;
+
+                UpdateStatus = $"Téléchargement de la version {update.Version}...";
+
+                Updater.Start(await Updater.Download(update), new[] { "-settings" });
+                App.Terminate();
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("BloxstrapViewModel::Update", ex);
+                UpdateStatus = "La mise à jour a échoué";
+            }
+            finally
+            {
+                _updating = false;
+            }
         }
 
         public bool AnalyticsEnabled
@@ -40,6 +109,36 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public bool ShouldExportLogs { get; set; } = true;
 
+        public ICommand ResetEverythingCommand => new RelayCommand(ResetEverything);
+
+        private void ResetEverything()
+        {
+            if (Process.GetProcessesByName(App.RobloxPlayerAppName).Any())
+            {
+                Frontend.ShowMessageBox("Ferme Roblox avant de réinitialiser.", MessageBoxImage.Warning);
+                return;
+            }
+
+            var result = Frontend.ShowMessageBox("Remettre tous les paramètres de Fullstrap à zéro, y compris les fast flags, les curseurs et la police ? L'historique est conservé.", MessageBoxImage.Warning, MessageBoxButton.YesNo);
+
+            if (result != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                FlagDraft.Text = null;
+                App.PendingSettingTasks.Clear();
+                FullReset.Run();
+                Frontend.ShowMessageBox("Paramètres réinitialisés. Fullstrap va se fermer.", MessageBoxImage.Information);
+                App.Terminate();
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("BloxstrapViewModel::ResetEverything", ex);
+                Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Error);
+            }
+        }
+
         public ICommand ExportDataCommand => new RelayCommand(ExportData);
 
         private void ExportData()
@@ -48,7 +147,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
             var dialog = new SaveFileDialog 
             { 
-                FileName = $"corestrap-export-{timestamp}.zip",
+                FileName = $"fullstrap-export-{timestamp}.zip",
                 Filter = $"{Strings.FileTypes_ZipArchive}|*.zip" 
             };
 

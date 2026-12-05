@@ -1,100 +1,130 @@
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
 
-using Microsoft.Win32;
-
 using CommunityToolkit.Mvvm.Input;
-
-using Bloxstrap.Fullstrap;
 
 namespace Bloxstrap.UI.ViewModels.Settings
 {
-    public record BootstrapperEntry(string Name, string Description, string Status);
-
-    public class CursorSlot : NotifyPropertyChangedViewModel
+    public class BootstrapperCard : NotifyPropertyChangedViewModel
     {
-        private readonly string _target;
+        private readonly Action _starChanged;
 
-        public string Label { get; }
+        public string Name { get; init; } = "";
 
-        public CursorSlot(string label, string target)
+        public string Title => Name.ToUpperInvariant();
+
+        public string Initial => Name.Substring(0, 1);
+
+        public string Description { get; init; } = "";
+
+        public string Price { get; init; } = "";
+
+        public bool IsInstalled { get; init; }
+
+        public bool CanInstall { get; init; }
+
+        public bool CanBuy { get; init; }
+
+        public Visibility LogoVisibility => IsInstalled ? Visibility.Visible : Visibility.Collapsed;
+
+        public Visibility MonogramVisibility => IsInstalled ? Visibility.Collapsed : Visibility.Visible;
+
+        public Visibility InstalledVisibility => IsInstalled ? Visibility.Visible : Visibility.Collapsed;
+
+        public Visibility InstallVisibility => CanInstall ? Visibility.Visible : Visibility.Collapsed;
+
+        public Visibility BuyVisibility => CanBuy ? Visibility.Visible : Visibility.Collapsed;
+
+        public BootstrapperCard(Action starChanged) => _starChanged = starChanged;
+
+        public bool IsStarred
         {
-            Label = label;
-            _target = target;
-        }
-
-        public string State => File.Exists(CursorMod.TargetPath(_target)) ? "Personnalisé" : "Par défaut";
-
-        public ICommand ChooseCommand => new RelayCommand(Choose);
-
-        public ICommand ResetCommand => new RelayCommand(Reset);
-
-        private void Choose()
-        {
-            var dialog = new OpenFileDialog { Filter = "Image PNG|*.png" };
-
-            if (dialog.ShowDialog() == true)
-                Run(() => CursorMod.Install(dialog.FileName, _target));
-        }
-
-        private void Reset() => Run(() => CursorMod.Remove(_target));
-
-        private void Run(Action action)
-        {
-            try
+            get => App.State.Prop.StarredBootstrappers.Contains(Name);
+            set
             {
-                action();
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("CursorSlot::Run", ex);
-                Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Error);
-            }
+                if (value == IsStarred)
+                    return;
 
-            OnPropertyChanged(nameof(State));
+                if (value)
+                    App.State.Prop.StarredBootstrappers.Add(Name);
+                else
+                    App.State.Prop.StarredBootstrappers.Remove(Name);
+
+                OnPropertyChanged(nameof(IsStarred));
+                _starChanged();
+            }
         }
     }
 
     public class HubViewModel : NotifyPropertyChangedViewModel
     {
-        public IReadOnlyList<BootstrapperEntry> Bootstrappers { get; } = new List<BootstrapperEntry>
-        {
-            new("Fullstrap", "Le nécessaire, et beaucoup plus.", "Installé"),
-            new("Bladstrap", "Dédié à Blade Ball.", "Bientôt"),
-            new("Traderstrap", "Dédié aux traders.", "Bientôt"),
-            new("Designstrap", "Dédié aux créateurs.", "Bientôt"),
-            new("Korblestrap", "Cosmétiques côté client.", "Bientôt"),
-        };
+        private readonly List<BootstrapperCard> _all;
 
-        // only installed bootstrappers can be picked
+        public ObservableCollection<BootstrapperCard> Bootstrappers { get; }
+
+        public HubViewModel()
+        {
+            _all = new List<BootstrapperCard>
+            {
+                new(StarChanged)
+                {
+                    Name = "Fullstrap",
+                    Description = "Le bootstraper avec tout ce dont tu as besoin, et encore plus.",
+                    Price = "Gratuit",
+                    IsInstalled = true
+                },
+                new(StarChanged)
+                {
+                    Name = "Bladstrap",
+                    Description = "Le bootstraper de qualité dédié à blade ball.",
+                    Price = "50 Robux / mois ou 450 Robux à vie · 1 mois d'essai gratuit",
+                    CanInstall = true,
+                    CanBuy = true
+                },
+                new(StarChanged)
+                {
+                    Name = "Traderstrap",
+                    Description = "Le bootstraper dédié aux traders pros et débutants.",
+                    Price = "Gratuit",
+                    CanInstall = true
+                },
+                new(StarChanged)
+                {
+                    Name = "Designstrap",
+                    Description = "Le bootstraper dédié aux créateurs Roblox.",
+                    Price = "20 Robux / mois ou 300 Robux à vie",
+                    CanBuy = true
+                },
+                new(StarChanged)
+                {
+                    Name = "Korblestrap",
+                    Price = "30 Robux à vie",
+                    CanBuy = true
+                },
+            };
+
+            Bootstrappers = new(Sorted());
+        }
+
+        private IEnumerable<BootstrapperCard> Sorted() => _all.OrderByDescending(x => x.IsStarred).ToList();
+
+        private void StarChanged()
+        {
+            App.State.Save();
+
+            int index = 0;
+
+            foreach (var card in Sorted())
+                Bootstrappers.Move(Bootstrappers.IndexOf(card), index++);
+        }
+
         public IReadOnlyList<string> StartupChoices { get; } = new List<string> { "Fullstrap" };
 
         public string StartupBootstrapper
         {
             get => App.Settings.Prop.StartupBootstrapper;
             set => App.Settings.Prop.StartupBootstrapper = value;
-        }
-
-        public IReadOnlyList<CursorSlot> Cursors { get; } = new List<CursorSlot>
-        {
-            new("Flèche", CursorMod.Arrow),
-            new("Flèche (objet éloigné)", CursorMod.ArrowFar),
-            new("Saisie de texte", CursorMod.TextBeam),
-            new("Shift lock", CursorMod.ShiftLock),
-        };
-
-        public ICommand AddShortcutsCommand => new RelayCommand(AddShortcuts);
-
-        private void AddShortcuts()
-        {
-            string desktop = Path.Combine(Paths.Desktop, $"{App.ProjectName}.lnk");
-            string startMenu = Path.Combine(Paths.WindowsStartMenu, $"{App.ProjectName}.lnk");
-
-            Shortcut.Create(Paths.Application, "", desktop);
-            Shortcut.Create(Paths.Application, "", startMenu);
-
-            if (File.Exists(desktop) && File.Exists(startMenu))
-                Frontend.ShowMessageBox("Fullstrap est sur ton bureau et dans le menu Démarrer.", MessageBoxImage.Information);
         }
     }
 }

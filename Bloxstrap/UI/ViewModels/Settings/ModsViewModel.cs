@@ -10,6 +10,7 @@ using Windows.Win32.Foundation;
 using CommunityToolkit.Mvvm.Input;
 
 using Bloxstrap.Models.SettingTasks;
+using Bloxstrap.Fullstrap;
 using Bloxstrap.AppData;
 
 namespace Bloxstrap.UI.ViewModels.Settings
@@ -57,6 +58,14 @@ namespace Bloxstrap.UI.ViewModels.Settings
             OnPropertyChanged(nameof(DeleteCustomFontVisibility));
         }
 
+        public IReadOnlyList<CursorSlot> Cursors { get; } = new List<CursorSlot>
+        {
+            new("Flèche", CursorMod.Arrow),
+            new("Flèche (objet éloigné)", CursorMod.ArrowFar),
+            new("Saisie de texte", CursorMod.TextBeam),
+            new("Shift lock", CursorMod.ShiftLock),
+        };
+
         public ICommand OpenModsFolderCommand => new RelayCommand(OpenModsFolder);
 
         public Visibility ChooseCustomFontVisibility => !String.IsNullOrEmpty(TextFontTask.NewState) ? Visibility.Collapsed : Visibility.Visible;
@@ -81,24 +90,6 @@ namespace Bloxstrap.UI.ViewModels.Settings
         });
 
         public EmojiModPresetTask EmojiFontTask { get; } = new();
-
-        public EnumModPresetTask<Enums.CursorType> CursorTypeTask { get; } = new("CursorType", new()
-        {
-            {
-                Enums.CursorType.From2006, new()
-                {
-                    { @"content\textures\Cursors\KeyboardMouse\ArrowCursor.png",    "Cursor.From2006.ArrowCursor.png"    },
-                    { @"content\textures\Cursors\KeyboardMouse\ArrowFarCursor.png", "Cursor.From2006.ArrowFarCursor.png" }
-                }
-            },
-            {
-                Enums.CursorType.From2013, new()
-                {
-                    { @"content\textures\Cursors\KeyboardMouse\ArrowCursor.png",    "Cursor.From2013.ArrowCursor.png"    },
-                    { @"content\textures\Cursors\KeyboardMouse\ArrowFarCursor.png", "Cursor.From2013.ArrowFarCursor.png" }
-                }
-            }
-        });
 
         public FontModPresetTask TextFontTask { get; } = new();
 

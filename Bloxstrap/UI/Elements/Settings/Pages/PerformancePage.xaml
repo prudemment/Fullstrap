@@ -1,4 +1,4 @@
-﻿<ui:UiPage x:Class="Bloxstrap.UI.Elements.Settings.Pages.PerformancePage"
+<ui:UiPage x:Class="Bloxstrap.UI.Elements.Settings.Pages.PerformancePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
@@ -6,71 +6,32 @@
       Title="PerformancePage"
       Scrollable="True">
     <StackPanel Margin="0,0,14,14">
-        <TextBlock Text="Les fast flags ci-dessous font tous partie de l'allowlist officielle de Roblox. Clique sur Enregistrer en bas après tes changements." FontSize="13" TextWrapping="Wrap" Margin="0,0,0,4" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        <TextBlock Text="Mode patate" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
-        <controls:OptionControl Header="Potato graphics" Description="Qualité visuelle minimale. Désactiver restaure tes réglages précédents.">
+        <TextBlock Text="Mode patate" FontSize="20" FontWeight="Medium" Margin="0,0,0,4" />
+        <controls:OptionControl Header="Potato graphics">
             <ui:ToggleSwitch IsChecked="{Binding PotatoMode, Mode=TwoWay}" />
         </controls:OptionControl>
-        <TextBlock Text="Boost FPS" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
-        <controls:OptionControl Header="Priorité Windows supérieure à la normale" Description="Windows ou Roblox peuvent refuser, le jeu se lance quand même.">
+        <controls:OptionControl Header="Résolution de l'écran en mode patate">
+            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding Resolutions, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding PotatoResolution, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <TextBlock Text="FPS" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
+        <controls:OptionControl Header="FPS illimités">
+            <ui:ToggleSwitch IsChecked="{Binding UnlockFps, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl Header="Priorité Windows supérieure à la normale">
             <ui:ToggleSwitch IsChecked="{Binding BoostHighPriority, Mode=TwoWay}" />
         </controls:OptionControl>
-        <controls:OptionControl Header="Utiliser la carte graphique haute performance" Description="Utile surtout sur un PC avec deux cartes graphiques.">
+        <controls:OptionControl Header="Utiliser la carte graphique haute performance">
             <ui:ToggleSwitch IsChecked="{Binding BoostHighPerformanceGpu, Mode=TwoWay}" />
         </controls:OptionControl>
-        <TextBlock Text="Limite FPS et statistiques" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
-        <TextBlock Text="Ces deux réglages sont écrits dans le fichier de paramètres de Roblox. Ferme Roblox puis clique sur Appliquer." FontSize="13" TextWrapping="Wrap" Margin="0,0,0,4" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        <controls:OptionControl Header="Limite de FPS">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding FramerateCaps, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding FramerateCap, Mode=TwoWay}" />
+        <TextBlock Text="Affichage en jeu" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
+        <controls:OptionControl Header="Afficher les FPS">
+            <ui:ToggleSwitch IsChecked="{Binding ShowFpsOverlay, Mode=TwoWay}" />
         </controls:OptionControl>
-        <controls:OptionControl Header="Afficher les statistiques de performance (ping inclus)" Description="Pour le compteur de FPS, appuie sur Maj + F5 en jeu.">
-            <ui:ToggleSwitch IsChecked="{Binding ShowPerformanceStats, Mode=TwoWay}" />
+        <controls:OptionControl Header="Autorisation Windows pour la mesure des FPS">
+            <ui:Button Content="Autoriser" Command="{Binding GrantFpsPermissionCommand}" />
         </controls:OptionControl>
-        <ui:Button Content="Appliquer à Roblox" Command="{Binding ApplyRobloxSettingsCommand}" Margin="0,8,0,0" HorizontalAlignment="Left" />
-        <TextBlock Text="Fast flags : rendu" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
-        <controls:OptionControl Header="Niveau de qualité forcé">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding QualityLevels, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding QualityLevel, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <controls:OptionControl Header="Qualité des textures">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding TextureLevels, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding TextureLevel, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <controls:OptionControl Header="Anticrénelage (MSAA)">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding MsaaLevels, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Msaa, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <controls:OptionControl Header="API graphique (expérimental)" Description="Remets Par défaut si Roblox plante.">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding GraphicsApis, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding GraphicsApi, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <controls:OptionControl Header="Ciel gris">
-            <ui:ToggleSwitch IsChecked="{Binding GraySky, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <controls:OptionControl Header="Figer l'éclairage voxel">
-            <ui:ToggleSwitch IsChecked="{Binding PauseVoxelizer, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <controls:OptionControl Header="Désactiver la mise à l'échelle Windows (DPI)">
-            <ui:ToggleSwitch IsChecked="{Binding DisableDpiScaling, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <TextBlock Text="Fast flags : herbe" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
-        <controls:OptionControl Header="Distance maximale de l'herbe">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding GrassDistances, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding GrassMax, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <controls:OptionControl Header="Distance minimale de l'herbe">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding GrassDistances, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding GrassMin, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <controls:OptionControl Header="Mouvement de l'herbe">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding GrassMotion, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding GrassMotionFactor, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <TextBlock Text="Fast flags : niveau de détail (CSG)" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
-        <controls:OptionControl Header="Distance principale">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding LodDistances, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Lod, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <controls:OptionControl Header="Palier 1 vers 2">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding LodDistances, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Lod12, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <controls:OptionControl Header="Palier 2 vers 3">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding LodDistances, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Lod23, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <controls:OptionControl Header="Palier 3 vers 4">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding LodDistances, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Lod34, Mode=TwoWay}" />
+        <controls:OptionControl Header="Afficher le ping">
+            <ui:ToggleSwitch IsChecked="{Binding ShowPingOverlay, Mode=TwoWay}" />
         </controls:OptionControl>
     </StackPanel>
 </ui:UiPage>

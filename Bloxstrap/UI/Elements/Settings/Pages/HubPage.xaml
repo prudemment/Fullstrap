@@ -5,36 +5,80 @@
       xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
       Title="HubPage"
       Scrollable="True">
-    <StackPanel Margin="0,0,14,14">
-        <TextBlock Text="Mes bootstrappers" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
-        <ItemsControl ItemsSource="{Binding Bootstrappers}">
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                    <controls:OptionControl Header="{Binding Name, Mode=OneWay}" Description="{Binding Description, Mode=OneWay}">
-                        <TextBlock Text="{Binding Status, Mode=OneWay}" VerticalAlignment="Center" />
-                    </controls:OptionControl>
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
-        <controls:OptionControl Header="Bootstrapper ouvert au démarrage" Description="Les autres apparaîtront ici dès qu'ils seront disponibles.">
+    <ui:UiPage.Resources>
+        <Style x:Key="StarToggle" TargetType="ToggleButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border Width="36" Height="36" Background="Transparent">
+                            <TextBlock x:Name="Star" Text="☆" FontFamily="Segoe UI Symbol" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#9A9A9A" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Star" Property="Foreground" Value="#FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Star" Property="Text" Value="★" />
+                                <Setter TargetName="Star" Property="Foreground" Value="#F2C14E" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </ui:UiPage.Resources>
+    <StackPanel Margin="0,0,0,14">
+        <controls:OptionControl Margin="0,0,14,14" Header="Bootstrapper ouvert au démarrage">
             <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding StartupChoices, Mode=OneTime}" SelectedItem="{Binding StartupBootstrapper, Mode=TwoWay}" />
         </controls:OptionControl>
-        <TextBlock Text="Curseurs personnalisés" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
-        <TextBlock Text="Images PNG (64 x 64 conseillé). Appliqué au prochain lancement de Roblox. Laisse le préréglage de curseur de la page Mods sur Par défaut." FontSize="13" TextWrapping="Wrap" Margin="0,0,0,4" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        <ItemsControl ItemsSource="{Binding Cursors}">
+        <ItemsControl ItemsSource="{Binding Bootstrappers}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <controls:OptionControl Header="{Binding Label, Mode=OneWay}" Description="{Binding State, Mode=OneWay}">
-                        <StackPanel Orientation="Horizontal">
-                            <ui:Button Content="Choisir" Command="{Binding ChooseCommand}" Margin="0,0,8,0" />
-                            <ui:Button Content="Réinitialiser" Command="{Binding ResetCommand}" />
+                    <Border Width="340" Margin="0,0,14,14" CornerRadius="10" BorderThickness="1" BorderBrush="{DynamicResource ControlElevationBorderBrush}" Background="{DynamicResource ControlFillColorDefaultBrush}">
+                        <StackPanel>
+                            <Border Height="338" CornerRadius="9,9,0,0" Background="#303030">
+                                <Grid>
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Grid Width="170" Height="170">
+                                            <Image Source="pack://application:,,,/Resources/Logo.png" Visibility="{Binding LogoVisibility, Mode=OneTime}" RenderOptions.BitmapScalingMode="HighQuality" />
+                                            <Grid Visibility="{Binding MonogramVisibility, Mode=OneTime}">
+                                                <Border Width="112" Height="112" CornerRadius="24" Background="#0B0B0B" RenderTransformOrigin="0.5,0.5">
+                                                    <Border.RenderTransform>
+                                                        <RotateTransform Angle="22" />
+                                                    </Border.RenderTransform>
+                                                </Border>
+                                                <Border Width="76" Height="76" CornerRadius="16" Background="#222222" RenderTransformOrigin="0.5,0.5">
+                                                    <Border.RenderTransform>
+                                                        <RotateTransform Angle="-10" />
+                                                    </Border.RenderTransform>
+                                                    <TextBlock Text="{Binding Initial, Mode=OneTime}" FontSize="40" FontWeight="Black" Foreground="#000000" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Border>
+                                            </Grid>
+                                        </Grid>
+                                        <TextBlock Margin="0,22,0,0" Text="{Binding Title, Mode=OneTime}" FontSize="24" FontWeight="Black" Foreground="#CFCFCF" HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                    <ToggleButton Style="{StaticResource StarToggle}" IsChecked="{Binding IsStarred, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8" />
+                                </Grid>
+                            </Border>
+                            <StackPanel Margin="16,14,16,16">
+                                <TextBlock Text="{Binding Description, Mode=OneTime}" MinHeight="40" FontSize="14" TextWrapping="Wrap" />
+                                <TextBlock Margin="0,8,0,12" Text="{Binding Price, Mode=OneTime}" MinHeight="34" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                <UniformGrid Rows="1" Height="34">
+                                    <ui:Button Content="Installé" IsEnabled="False" HorizontalAlignment="Stretch" Visibility="{Binding InstalledVisibility, Mode=OneTime}" />
+                                    <ui:Button Content="Installer" IsEnabled="False" HorizontalAlignment="Stretch" Margin="0,0,4,0" Visibility="{Binding InstallVisibility, Mode=OneTime}" />
+                                    <ui:Button Content="Acheter" IsEnabled="False" HorizontalAlignment="Stretch" Margin="4,0,0,0" Visibility="{Binding BuyVisibility, Mode=OneTime}" />
+                                </UniformGrid>
+                            </StackPanel>
                         </StackPanel>
-                    </controls:OptionControl>
+                    </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <TextBlock Text="La police personnalisée se change dans la page Mods." FontSize="13" TextWrapping="Wrap" Margin="0,0,0,4" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        <TextBlock Text="Écran d'accueil" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
-        <ui:Button Content="Ajouter Fullstrap au bureau et au menu Démarrer" Command="{Binding AddShortcutsCommand}" Margin="0,8,0,0" HorizontalAlignment="Left" />
     </StackPanel>
 </ui:UiPage>

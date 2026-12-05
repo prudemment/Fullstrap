@@ -6,18 +6,9 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
     {
         public PerformancePage()
         {
-            SetupViewModel();
             InitializeComponent();
 
-            // flags may have been edited on another page
-            Loaded += (_, _) => SetupViewModel();
-        }
-
-        private void SetupViewModel()
-        {
-            var viewModel = new PerformanceViewModel();
-            viewModel.RequestReload += (_, _) => SetupViewModel();
-            DataContext = viewModel;
+            Loaded += (_, _) => DataContext = new PerformanceViewModel();
         }
     }
 }

@@ -6,6 +6,7 @@ using Wpf.Ui.Controls.Interfaces;
 using Wpf.Ui.Mvvm.Contracts;
 
 using Bloxstrap.UI.ViewModels.Settings;
+using Bloxstrap.Fullstrap;
 
 namespace Bloxstrap.UI.Elements.Settings
 {
@@ -16,9 +17,12 @@ namespace Bloxstrap.UI.Elements.Settings
     {
         private Models.Persistable.WindowState _state => App.State.Prop.SettingsWindow;
 
+        private readonly MainWindowViewModel _viewModel;
+
         public MainWindow(bool showAlreadyRunningWarning)
         {
             var viewModel = new MainWindowViewModel();
+            _viewModel = viewModel;
 
             viewModel.RequestSaveNoticeEvent += (_, _) => SettingsSavedSnackbar.Show();
             viewModel.RequestCloseWindowEvent += (_, _) => Close();
@@ -81,7 +85,7 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private void WpfUiWindow_Closing(object sender, CancelEventArgs e)
         {
-            if (App.FastFlags.Changed || App.PendingSettingTasks.Any())
+            if (App.FastFlags.Changed || FlagDraft.Pending || App.PendingSettingTasks.Any())
             {
                 var result = Frontend.ShowMessageBox(Strings.Menu_UnsavedChanges, MessageBoxImage.Warning, MessageBoxButton.YesNo);
 
@@ -101,9 +105,15 @@ namespace Bloxstrap.UI.Elements.Settings
         private void WpfUiWindow_Closed(object sender, EventArgs e)
         {
             if (App.LaunchSettings.TestModeFlag.Active)
+            {
                 LaunchHandler.LaunchRoblox(LaunchMode.Player);
-            else
-                App.SoftTerminate();
+                return;
+            }
+
+            if (_viewModel.LaunchRequested)
+                Process.Start(Paths.Process, "-player");
+
+            App.SoftTerminate();
         }
     }
 }

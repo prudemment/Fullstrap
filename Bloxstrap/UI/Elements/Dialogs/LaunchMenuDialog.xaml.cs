@@ -1,20 +1,7 @@
-﻿using Bloxstrap.UI.ViewModels.Dialogs;
-using Bloxstrap.UI.ViewModels.Installer;
-using SimpleFeedReader;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using Wpf.Ui.Mvvm.Interfaces;
+
+using Bloxstrap.Fullstrap;
+using Bloxstrap.UI.ViewModels.Installer;
 
 namespace Bloxstrap.UI.Elements.Dialogs
 {
@@ -25,20 +12,19 @@ namespace Bloxstrap.UI.Elements.Dialogs
     {
         public NextAction CloseAction = NextAction.Terminate;
 
-        private LaunchMenuViewModel ViewModel = new(App.Settings.Prop.ShowNewsfeed);
+        private bool _closed;
 
         public LaunchMenuDialog()
         {
-            ViewModel.CloseWindowRequest += (_, closeAction) =>
+            var viewModel = new LaunchMenuViewModel();
+
+            viewModel.CloseWindowRequest += (_, closeAction) =>
             {
                 CloseAction = closeAction;
                 Close();
             };
 
-            if (App.Settings.Prop.ShowNewsfeed)
-                LoadNews();
-
-            DataContext = ViewModel;
+            DataContext = viewModel;
 
             InitializeComponent();
 
@@ -48,28 +34,38 @@ namespace Bloxstrap.UI.Elements.Dialogs
                 logoFilename = "WordmarkLight.png";
 
             Logo.Source = new BitmapImage(new Uri($"pack://application:,,,/Resources/{logoFilename}"));
+
+            Closed += (_, _) => _closed = true;
+            Loaded += (_, _) => AutoUpdate(viewModel);
         }
 
-        public async void LoadNews()
+        private async void AutoUpdate(LaunchMenuViewModel viewModel)
         {
+            if (!App.Settings.Prop.CheckForUpdates || App.LaunchSettings.UpgradeFlag.Active || Updater.OtherInstancesRunning())
+                return;
+
             try
             {
-                var reader = new FeedReader();
-                var rssItems = await reader.RetrieveFeedAsync(StaticContent.NewsfeedURL);
-                var items = rssItems.Select(x => new NewsItem(x)).ToList();
+                var update = await Updater.Check();
 
-                if (items.Any())
-                    items[0].ThumbnailExpanded = true;
+                if (_closed || update.State != UpdateState.Available)
+                    return;
 
-                ViewModel.Newsfeed = items;
-                ViewModel.RaiseNewsLoaded();
+                viewModel.UpdateStatus = $"Mise à jour vers la version {update.Version}...";
+
+                string path = await Updater.Download(update);
+
+                if (_closed)
+                    return;
+
+                Updater.Start(path, App.LaunchSettings.Args);
+                App.Terminate();
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("LaunchMenuDialog::LoadNews", "Failed to fetch news");
-                App.Logger.WriteException("LaunchMenuDialog::LoadNews", ex);
+                App.Logger.WriteException("LaunchMenuDialog::AutoUpdate", ex);
+                viewModel.UpdateStatus = "La mise à jour a échoué";
             }
         }
     }
 }
-

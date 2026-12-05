@@ -1,9 +1,18 @@
 name: Compiler Fullstrap
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      TAG: ${{ github.event.release.tag_name }}
     steps:
     - uses: actions/checkout@v4
 
@@ -12,10 +21,31 @@ jobs:
         dotnet-version: '6.0.x'
 
     - name: Compiler
-      run: dotnet publish .\Bloxstrap\Bloxstrap.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true
+      shell: pwsh
+      run: |
+        $extra = @()
+        if ($env:GITHUB_EVENT_NAME -eq 'release') {
+          $version = $env:TAG -replace '^v', ''
+          if ($version -notmatch '^\d+\.\d+(\.\d+)?(-[0-9A-Za-z.]+)?$') { throw "Le tag doit ressembler a v0.1.1-beta" }
+          $number = $version -replace '-.*$', ''
+          $extra = "-p:Version=$version", "-p:FileVersion=$number", "-p:CommitHash=$env:GITHUB_SHA", "-p:CommitRef=tag/$env:TAG"
+        }
+        dotnet publish .\Bloxstrap\Bloxstrap.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true @extra
+
+    - name: Ajouter la licence
+      run: copy .\LICENSE .\Bloxstrap\bin\Release\net6.0-windows\win-x64\publish\LICENSE
 
     - uses: actions/upload-artifact@v4
       with:
         name: Fullstrap
-        path: .\Bloxstrap\bin\Release\net6.0-windows\win-x64\publish\Fullstrap.exe
+        path: |
+          .\Bloxstrap\bin\Release\net6.0-windows\win-x64\publish\Fullstrap.exe
+          .\Bloxstrap\bin\Release\net6.0-windows\win-x64\publish\LICENSE
         if-no-files-found: error
+
+    - name: Ajouter a la version publiee
+      if: github.event_name == 'release'
+      shell: pwsh
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh release upload $env:TAG .\Bloxstrap\bin\Release\net6.0-windows\win-x64\publish\Fullstrap.exe .\Bloxstrap\bin\Release\net6.0-windows\win-x64\publish\LICENSE --clobber

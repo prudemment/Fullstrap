@@ -580,7 +580,10 @@ namespace Bloxstrap
             }
 
             if (_launchMode == LaunchMode.Player)
+            {
                 Boost.ApplyGpuPreference(AppData.ExecutablePath);
+                FpsUnlock.Apply();
+            }
 
             string? logFileName = null;
 
@@ -680,7 +683,9 @@ namespace Bloxstrap
                     autoclosePids.Add(pid);
             }
 
-            if (App.Settings.Prop.EnableActivityTracking || App.LaunchSettings.TestModeFlag.Active || autoclosePids.Any())
+            if (App.Settings.Prop.EnableActivityTracking || App.LaunchSettings.TestModeFlag.Active || autoclosePids.Any()
+                || App.Settings.Prop.ShowFpsOverlay || App.Settings.Prop.ShowPingOverlay
+                || (App.Settings.Prop.PotatoMode && App.Settings.Prop.PotatoResolution != ""))
             {
                 using var ipl = new InterProcessLock("Watcher", TimeSpan.FromSeconds(5));
 
@@ -772,104 +777,54 @@ namespace Bloxstrap
         private async Task<bool> CheckForUpdates()
         {
             const string LOG_IDENT = "Bootstrapper::CheckForUpdates";
-            
-            // don't update if there's another instance running (likely running in the background)
-            // i don't like this, but there isn't much better way of doing it /shrug
-            if (Process.GetProcessesByName(App.ProjectName).Length > 1)
+
+            if (Updater.OtherInstancesRunning())
             {
-                App.Logger.WriteLine(LOG_IDENT, $"More than one Fullstrap instance running, aborting update check");
+                App.Logger.WriteLine(LOG_IDENT, "More than one Fullstrap instance running, aborting update check");
                 return false;
             }
 
             App.Logger.WriteLine(LOG_IDENT, "Checking for updates...");
 
-#if !DEBUG_UPDATER
-            var releaseInfo = await App.GetLatestRelease();
+            var update = await Updater.Check();
 
-            if (releaseInfo is null)
+            if (update.State != UpdateState.Available)
                 return false;
-
-            var versionComparison = Utilities.CompareVersions(App.Version, releaseInfo.TagName);
-
-            // check if we aren't using a deployed build, so we can update to one if a new version comes out
-            if (App.IsProductionBuild && versionComparison == VersionComparison.Equal || versionComparison == VersionComparison.GreaterThan)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "No updates found");
-                return false;
-            }
 
             if (Dialog is not null)
                 Dialog.CancelEnabled = false;
-
-            string version = releaseInfo.TagName;
-#else
-            string version = App.Version;
-#endif
 
             SetStatus(Strings.Bootstrapper_Status_UpgradingBloxstrap);
 
             try
             {
-#if DEBUG_UPDATER
-                string downloadLocation = Path.Combine(Paths.TempUpdates, "Bloxstrap.exe");
+                string path = await Updater.Download(update);
 
-                Directory.CreateDirectory(Paths.TempUpdates);
+                var arguments = App.LaunchSettings.Args.ToList();
 
-                File.Copy(Paths.Process, downloadLocation, true);
-#else
-                var asset = releaseInfo.Assets![0];
-
-                string downloadLocation = Path.Combine(Paths.TempUpdates, asset.Name);
-
-                Directory.CreateDirectory(Paths.TempUpdates);
-
-                App.Logger.WriteLine(LOG_IDENT, $"Downloading {releaseInfo.TagName}...");
-                
-                if (!File.Exists(downloadLocation))
-                {
-                    var response = await App.HttpClient.GetAsync(asset.BrowserDownloadUrl);
-
-                    await using var fileStream = new FileStream(downloadLocation, FileMode.OpenOrCreate, FileAccess.Write);
-                    await response.Content.CopyToAsync(fileStream);
-                }
-#endif
-
-                App.Logger.WriteLine(LOG_IDENT, $"Starting {version}...");
-
-                ProcessStartInfo startInfo = new()
-                {
-                    FileName = downloadLocation,
-                };
-
-                startInfo.ArgumentList.Add("-upgrade");
-
-                foreach (string arg in App.LaunchSettings.Args)
-                    startInfo.ArgumentList.Add(arg);
-
-                if (_launchMode == LaunchMode.Player && !startInfo.ArgumentList.Contains("-player"))
-                    startInfo.ArgumentList.Add("-player");
-                else if (_launchMode == LaunchMode.Studio && !startInfo.ArgumentList.Contains("-studio"))
-                    startInfo.ArgumentList.Add("-studio");
+                if (_launchMode == LaunchMode.Player && !arguments.Contains("-player"))
+                    arguments.Add("-player");
+                else if (_launchMode == LaunchMode.Studio && !arguments.Contains("-studio"))
+                    arguments.Add("-studio");
 
                 App.Settings.Save();
-
-                new InterProcessLock("AutoUpdater");
-                
-                Process.Start(startInfo);
+                Updater.Start(path, arguments);
 
                 return true;
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine(LOG_IDENT, "An exception occurred when running the auto-updater");
                 App.Logger.WriteException(LOG_IDENT, ex);
 
                 Frontend.ShowMessageBox(
-                    string.Format(Strings.Bootstrapper_AutoUpdateFailed, version),
+                    string.Format(Strings.Bootstrapper_AutoUpdateFailed, update.Version),
                     MessageBoxImage.Information
                 );
 
                 Utilities.ShellExecute(StaticContent.DownloadURL);
+
+                if (Dialog is not null)
+                    Dialog.CancelEnabled = true;
             }
 
             return false;
@@ -1572,7 +1527,7 @@ namespace Bloxstrap
 
                         Frontend.ShowConnectivityDialog(
                             Strings.Dialog_Connectivity_UnableToDownload,
-                            String.Format(Strings.Dialog_Connectivity_UnableToDownloadReason, "[https://corestrap.app/wiki/help/corestrap-cannot-download-roblox/](https://corestrap.app/wiki/help/corestrap-cannot-download-roblox/)"),
+                            String.Format(Strings.Dialog_Connectivity_UnableToDownloadReason, "[https://github.com/prudemment/fullstrap](https://github.com/prudemment/fullstrap)"),
                             MessageBoxImage.Error,
                             ex
                         );

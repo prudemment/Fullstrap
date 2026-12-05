@@ -477,7 +477,7 @@ namespace Bloxstrap
                     }
 
                     // TODO: this is obsolete now
-                    Utilities.ShellExecute($"https://github.com/{App.ProjectRepository}/wiki/Release-notes-for-Fullstrap-v{releaseNoteVersion}");
+                    Utilities.ShellExecute(StaticContent.DownloadURL);
                 }
 #pragma warning restore CS0162 // Unreachable code detected
             }

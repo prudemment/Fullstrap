@@ -6,8 +6,6 @@
       Title="HistoryPage"
       Scrollable="True">
     <StackPanel Margin="0,0,14,14">
-        <TextBlock Text="Active le suivi d'activité dans Intégrations, sinon rien ne sera enregistré." Visibility="{Binding TrackingWarning}" TextWrapping="Wrap" FontWeight="Bold" />
-        <TextBlock Text="Tout reste sur ton PC. Clique sur Enregistrer après avoir changé une option." FontSize="13" TextWrapping="Wrap" Margin="0,0,0,4" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
         <controls:OptionControl Header="Historique des jeux">
             <ui:ToggleSwitch IsChecked="{Binding KeepHistory, Mode=TwoWay}" />
         </controls:OptionControl>

@@ -27,7 +27,11 @@ namespace Bloxstrap.Models.SettingTasks
                 OriginalState = query.FirstOrDefault().Key;
         }
 
-        public override async void Execute()
+        public Task Download { get; private set; } = Task.CompletedTask;
+
+        public override void Execute() => Download = ExecuteAsync();
+
+        private async Task ExecuteAsync()
         {
             const string LOG_IDENT = "EmojiModPresetTask::Execute";
 

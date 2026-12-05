@@ -20,6 +20,14 @@
 
 
 
+        <controls:OptionControl Header="Mise à jour automatique de Fullstrap">
+            <ui:ToggleSwitch IsChecked="{Binding UpdateCheckingEnabled, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl Header="Mettre à jour Fullstrap" Description="{Binding UpdateStatus, Mode=OneWay}">
+            <ui:Button Content="Mettre à jour" Command="{Binding UpdateCommand, Mode=OneTime}" />
+        </controls:OptionControl>
+
         <!-- This does not need i18n as this is locked behind "Developer Mode" -->
         <controls:OptionControl
             Visibility="{Binding Path=WebEnvironmentVisibility, Mode=OneTime}"
@@ -66,5 +74,9 @@
                 <CheckBox Grid.Column="1" Name="ShouldExportLogs" Content="{x:Static resources:Strings.Menu_Bloxstrap_ExportData_ExportLogs}" IsChecked="{Binding ShouldExportLogs}" />
             </Grid>
         </ui:CardExpander>
+
+        <controls:OptionControl Margin="0,8,0,0" Header="Réinitialiser tous les paramètres de Fullstrap">
+            <ui:Button Content="Réinitialiser" Appearance="Danger" Command="{Binding ResetEverythingCommand}" />
+        </controls:OptionControl>
     </StackPanel>
 </ui:UiPage>

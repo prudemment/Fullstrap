@@ -2,9 +2,6 @@ using Microsoft.Win32;
 
 namespace Bloxstrap.Fullstrap
 {
-    /// <summary>
-    /// Standard Windows settings only. Nothing here reads or writes the memory of the Roblox process.
-    /// </summary>
     public static class Boost
     {
         private const string GpuKey = @"Software\Microsoft\DirectX\UserGpuPreferences";
@@ -21,7 +18,6 @@ namespace Bloxstrap.Fullstrap
 
                 if (App.Settings.Prop.BoostHighPerformanceGpu)
                 {
-                    // never overwrite a choice the user made in Windows
                     if (key.GetValue(executablePath) is null)
                     {
                         key.SetValue(executablePath, HighPerformance);
@@ -61,7 +57,6 @@ namespace Bloxstrap.Fullstrap
             }
             catch (Exception ex)
             {
-                // Roblox or Windows may refuse, the game still runs normally
                 App.Logger.WriteException(LOG_IDENT, ex);
             }
         }

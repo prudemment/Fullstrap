@@ -35,7 +35,7 @@ namespace Bloxstrap
             if (version.StartsWith('v'))
                 version = version[1..];
 
-            int idx = version.IndexOf('+'); // commit info
+            int idx = version.IndexOfAny(new[] { '+', '-' }); // commit info or pre-release suffix
             if (idx != -1)
                 version = version[..idx];
 
