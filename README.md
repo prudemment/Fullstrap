@@ -4,15 +4,7 @@
   <img src="https://i.postimg.cc/HxC5QFmF/Untitled-(3).png" alt="Fullstrap Logo" width="380">
 </p>
 
-<h3 align="center">Le bootstraper avec tout ce dont tu as besoin, et encore plus.</h3>
-<div style="text-align: center;">
-  <a href="https://github.com/prudemment/Fullstrap/releases/latest">
-    <img
-      src="https://img.shields.io/github/v/release/prudemment/Fullstrap?style=for-the-badge&logo=github&label=Download"
-      alt="Download Fullstrap"
-    />
-  </a>
-</div>
+<h3 align="center">The bootstrapper with everything you need, and even more.</h3>
 
 ---
 
@@ -25,6 +17,17 @@ The project is currently in its early stages, with more features and improvement
 - **Fast Flags**: Customize Roblox's advanced settings.
 - **Customization**: Change your cursor and font.
 - **Playtime Tracking**: Keep track of how much time you spend playing each game.
+
+## Download
+
+<p align="center">
+  <a href="https://github.com/prudemment/Fullstrap/releases/latest">
+    <img
+      src="https://img.shields.io/github/v/tag/prudemment/Fullstrap?style=for-the-badge&logo=github&label=Download"
+      alt="Download Fullstrap"
+    />
+  </a>
+</p>
 
 ## Project Status
 
