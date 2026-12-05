@@ -20,14 +20,9 @@ The project is currently in its early stages, with more features and improvement
 
 ## Download
 
-<div style="text-align: center;">
-  <a href="https://github.com/prudemment/Fullstrap/releases/latest">
-    <img
-      src="https://img.shields.io/github/v/tag/prudemment/Fullstrap?style=for-the-badge&logo=github&label=Download"
-      alt="Download Fullstrap"
-    />
-  </a>
-</div>
+<a href="https://github.com/prudemment/Fullstrap/releases/latest">
+  <img src="https://img.shields.io/github/v/tag/prudemment/Fullstrap?style=for-the-badge&logo=github&label=Download&color=orange" alt="Download Fullstrap" />
+</a>
 
 ## Project Status
 
