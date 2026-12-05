@@ -1346,6 +1346,13 @@ namespace Bloxstrap
                 }
             }
 
+            if (_launchMode == LaunchMode.Player && App.Settings.Prop.PotatoMode)
+            {
+                var stripped = PotatoTextures.Apply(_latestVersionDirectory, modFolderFiles);
+                modFolderFiles.AddRange(stripped);
+                App.Logger.WriteLine(LOG_IDENT, $"Potato mode replaced {stripped.Count} textures");
+            }
+
             // the manifest is primarily here to keep track of what files have been
             // deleted from the modifications folder, so that we know when to restore the original files from the downloaded packages
             // now check for files that have been deleted from the mod folder according to the manifest

@@ -28,57 +28,87 @@
             </Setter>
         </Style>
     </ui:UiPage.Resources>
-    <StackPanel Margin="0,0,0,14">
-        <controls:OptionControl Margin="0,0,14,14" Header="Bootstrapper ouvert au démarrage">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding StartupChoices, Mode=OneTime}" SelectedItem="{Binding StartupBootstrapper, Mode=TwoWay}" />
-        </controls:OptionControl>
+    <StackPanel Margin="0,0,4,8">
         <ItemsControl ItemsSource="{Binding Bootstrappers}">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <WrapPanel />
+                    <UniformGrid Columns="3" VerticalAlignment="Top" />
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Border Width="340" Margin="0,0,14,14" CornerRadius="10" BorderThickness="1" BorderBrush="{DynamicResource ControlElevationBorderBrush}" Background="{DynamicResource ControlFillColorDefaultBrush}">
+                    <Border Margin="0,3,10,7" CornerRadius="10" BorderThickness="1">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
+                                <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding IsInstalled}" Value="True" />
+                                            <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="BorderBrush" Value="#A8A8A8" />
+                                        <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                                        <Setter Property="RenderTransform">
+                                            <Setter.Value>
+                                                <TranslateTransform Y="-3" />
+                                            </Setter.Value>
+                                        </Setter>
+                                    </MultiDataTrigger>
+                                    <DataTrigger Binding="{Binding IsInstalled}" Value="False">
+                                        <Setter Property="Background" Value="Transparent" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <StackPanel>
-                            <Border Height="338" CornerRadius="9,9,0,0" Background="#303030">
+                            <Border Height="100" CornerRadius="9,9,0,0" Background="#303030">
                                 <Grid>
-                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                        <Grid Width="170" Height="170">
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="{Binding ArtOpacity, Mode=OneTime}">
+                                        <Grid Width="56" Height="56">
                                             <Image Source="pack://application:,,,/Resources/Logo.png" Visibility="{Binding LogoVisibility, Mode=OneTime}" RenderOptions.BitmapScalingMode="HighQuality" />
                                             <Grid Visibility="{Binding MonogramVisibility, Mode=OneTime}">
-                                                <Border Width="112" Height="112" CornerRadius="24" Background="#0B0B0B" RenderTransformOrigin="0.5,0.5">
+                                                <Border Width="40" Height="40" CornerRadius="9" Background="#0B0B0B" RenderTransformOrigin="0.5,0.5">
                                                     <Border.RenderTransform>
                                                         <RotateTransform Angle="22" />
                                                     </Border.RenderTransform>
                                                 </Border>
-                                                <Border Width="76" Height="76" CornerRadius="16" Background="#222222" RenderTransformOrigin="0.5,0.5">
+                                                <Border Width="28" Height="28" CornerRadius="6" Background="#222222" RenderTransformOrigin="0.5,0.5">
                                                     <Border.RenderTransform>
                                                         <RotateTransform Angle="-10" />
                                                     </Border.RenderTransform>
-                                                    <TextBlock Text="{Binding Initial, Mode=OneTime}" FontSize="40" FontWeight="Black" Foreground="#000000" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding Initial, Mode=OneTime}" FontSize="16" FontWeight="Black" Foreground="#9A9A9A" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                                 </Border>
                                             </Grid>
                                         </Grid>
-                                        <TextBlock Margin="0,22,0,0" Text="{Binding Title, Mode=OneTime}" FontSize="24" FontWeight="Black" Foreground="#CFCFCF" HorizontalAlignment="Center" />
+                                        <TextBlock Margin="0,6,0,0" Text="{Binding Title, Mode=OneTime}" FontSize="14" FontWeight="Black" Foreground="#E0E0E0" HorizontalAlignment="Center" />
                                     </StackPanel>
-                                    <ToggleButton Style="{StaticResource StarToggle}" IsChecked="{Binding IsStarred, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8" />
+                                    <ToggleButton Style="{StaticResource StarToggle}" IsChecked="{Binding IsStarred, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Top" />
                                 </Grid>
                             </Border>
-                            <StackPanel Margin="16,14,16,16">
-                                <TextBlock Text="{Binding Description, Mode=OneTime}" MinHeight="40" FontSize="14" TextWrapping="Wrap" />
-                                <TextBlock Margin="0,8,0,12" Text="{Binding Price, Mode=OneTime}" MinHeight="34" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                <UniformGrid Rows="1" Height="34">
-                                    <ui:Button Content="Installé" IsEnabled="False" HorizontalAlignment="Stretch" Visibility="{Binding InstalledVisibility, Mode=OneTime}" />
-                                    <ui:Button Content="Installer" IsEnabled="False" HorizontalAlignment="Stretch" Margin="0,0,4,0" Visibility="{Binding InstallVisibility, Mode=OneTime}" />
-                                    <ui:Button Content="Acheter" IsEnabled="False" HorizontalAlignment="Stretch" Margin="4,0,0,0" Visibility="{Binding BuyVisibility, Mode=OneTime}" />
-                                </UniformGrid>
+                            <StackPanel Margin="12,10,10,10">
+                                <TextBlock Text="{Binding Description, Mode=OneTime}" Height="50" FontSize="12" TextWrapping="Wrap" />
+                                <TextBlock Margin="0,4,0,6" Text="{Binding Price, Mode=OneTime}" Height="30" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                <Grid Height="30">
+                                    <ui:Button Content="Installer" IsEnabled="False" HorizontalAlignment="Left" Padding="14,4" FontSize="12" Visibility="{Binding UnavailableVisibility, Mode=OneTime}" />
+                                    <Grid Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Visibility="{Binding InstalledVisibility, Mode=OneTime}">
+                                        <Ellipse Fill="#2EA65A" />
+                                        <Path Data="M 7,12.5 L 10.5,16 L 17,8.5" Stroke="White" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                    </Grid>
+                                    <Grid Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Visibility="{Binding UnavailableVisibility, Mode=OneTime}">
+                                        <Ellipse Fill="#5C5C5C" />
+                                        <Rectangle Width="10" Height="2.4" RadiusX="1" RadiusY="1" Fill="#E0E0E0" />
+                                    </Grid>
+                                </Grid>
                             </StackPanel>
                         </StackPanel>
                     </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
+        <controls:OptionControl Margin="0,0,10,0" Header="Bootstrapper ouvert au démarrage">
+            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding StartupChoices, Mode=OneTime}" SelectedItem="{Binding StartupBootstrapper, Mode=TwoWay}" />
+        </controls:OptionControl>
     </StackPanel>
 </ui:UiPage>

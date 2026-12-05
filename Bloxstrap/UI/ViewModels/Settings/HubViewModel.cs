@@ -22,19 +22,15 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public bool IsInstalled { get; init; }
 
-        public bool CanInstall { get; init; }
-
-        public bool CanBuy { get; init; }
-
         public Visibility LogoVisibility => IsInstalled ? Visibility.Visible : Visibility.Collapsed;
 
         public Visibility MonogramVisibility => IsInstalled ? Visibility.Collapsed : Visibility.Visible;
 
         public Visibility InstalledVisibility => IsInstalled ? Visibility.Visible : Visibility.Collapsed;
 
-        public Visibility InstallVisibility => CanInstall ? Visibility.Visible : Visibility.Collapsed;
+        public Visibility UnavailableVisibility => IsInstalled ? Visibility.Collapsed : Visibility.Visible;
 
-        public Visibility BuyVisibility => CanBuy ? Visibility.Visible : Visibility.Collapsed;
+        public double ArtOpacity => IsInstalled ? 1 : 0.4;
 
         public BootstrapperCard(Action starChanged) => _starChanged = starChanged;
 
@@ -78,29 +74,24 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 {
                     Name = "Bladstrap",
                     Description = "Le bootstraper de qualité dédié à blade ball.",
-                    Price = "50 Robux / mois ou 450 Robux à vie · 1 mois d'essai gratuit",
-                    CanInstall = true,
-                    CanBuy = true
+                    Price = "50 Robux / mois ou 450 Robux à vie · 1 mois d'essai gratuit"
                 },
                 new(StarChanged)
                 {
                     Name = "Traderstrap",
                     Description = "Le bootstraper dédié aux traders pros et débutants.",
-                    Price = "Gratuit",
-                    CanInstall = true
+                    Price = "Gratuit"
                 },
                 new(StarChanged)
                 {
                     Name = "Designstrap",
                     Description = "Le bootstraper dédié aux créateurs Roblox.",
-                    Price = "20 Robux / mois ou 300 Robux à vie",
-                    CanBuy = true
+                    Price = "20 Robux / mois ou 300 Robux à vie"
                 },
                 new(StarChanged)
                 {
                     Name = "Korblestrap",
-                    Price = "30 Robux à vie",
-                    CanBuy = true
+                    Price = "30 Robux à vie"
                 },
             };
 
