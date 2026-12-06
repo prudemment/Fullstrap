@@ -14,17 +14,13 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public string Title => Name.ToUpperInvariant();
 
-        public string Initial => Name.Substring(0, 1);
-
-        public string Description { get; init; } = "";
+                public string Description { get; init; } = "";
 
         public string Price { get; init; } = "";
 
         public bool IsInstalled { get; init; }
 
-        public Visibility LogoVisibility => IsInstalled ? Visibility.Visible : Visibility.Collapsed;
-
-        public Visibility MonogramVisibility => IsInstalled ? Visibility.Collapsed : Visibility.Visible;
+        public string Icon => $"pack://application:,,,/Resources/Cards/{Name}.png";
 
         public Visibility InstalledVisibility => IsInstalled ? Visibility.Visible : Visibility.Collapsed;
 
@@ -66,32 +62,32 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 new(StarChanged)
                 {
                     Name = "Fullstrap",
-                    Description = "Le bootstraper avec tout ce dont tu as besoin, et encore plus.",
+                    Description = "Le bootstrapper avec tout ce dont tu as besoin, et encore plus.",
                     Price = "Gratuit",
                     IsInstalled = true
                 },
                 new(StarChanged)
                 {
                     Name = "Bladstrap",
-                    Description = "Le bootstraper de qualité dédié à blade ball.",
-                    Price = "50 Robux / mois ou 450 Robux à vie · 1 mois d'essai gratuit"
+                    Description = "L'extension de qualité dédiée à blade ball.",
+                    Price = "Gratuit 1 mois"
                 },
                 new(StarChanged)
                 {
                     Name = "Traderstrap",
-                    Description = "Le bootstraper dédié aux traders pros et débutants.",
+                    Description = "L'extension dédiée aux traders pros et débutants.",
                     Price = "Gratuit"
                 },
                 new(StarChanged)
                 {
                     Name = "Designstrap",
-                    Description = "Le bootstraper dédié aux créateurs Roblox.",
-                    Price = "20 Robux / mois ou 300 Robux à vie"
+                    Description = "L'extension dédiée aux créateurs Roblox.",
+                    Price = "Achat via robux"
                 },
                 new(StarChanged)
                 {
                     Name = "Korblestrap",
-                    Price = "30 Robux à vie"
+                    Price = "Achat via robux"
                 },
             };
 
@@ -108,14 +104,6 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
             foreach (var card in Sorted())
                 Bootstrappers.Move(Bootstrappers.IndexOf(card), index++);
-        }
-
-        public IReadOnlyList<string> StartupChoices { get; } = new List<string> { "Fullstrap" };
-
-        public string StartupBootstrapper
-        {
-            get => App.Settings.Prop.StartupBootstrapper;
-            set => App.Settings.Prop.StartupBootstrapper = value;
         }
     }
 }

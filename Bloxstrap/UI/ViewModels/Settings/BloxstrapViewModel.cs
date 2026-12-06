@@ -17,6 +17,14 @@ namespace Bloxstrap.UI.ViewModels.Settings
             set => App.Settings.Prop.CheckForUpdates = value;
         }
 
+        public IReadOnlyList<string> StartupChoices { get; } = new List<string> { "Fullstrap" };
+
+        public string StartupBootstrapper
+        {
+            get => App.Settings.Prop.StartupBootstrapper;
+            set => App.Settings.Prop.StartupBootstrapper = value;
+        }
+
         private string _updateStatus = $"Version actuelle : {App.Version}";
 
         private bool _updating;
