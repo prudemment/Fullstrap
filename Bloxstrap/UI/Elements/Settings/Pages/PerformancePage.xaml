@@ -10,9 +10,6 @@
         <controls:OptionControl Header="Potato graphics">
             <ui:ToggleSwitch IsChecked="{Binding PotatoMode, Mode=TwoWay}" />
         </controls:OptionControl>
-        <controls:OptionControl Header="Résolution de l'écran en mode patate">
-            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding Resolutions, Mode=OneTime}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding PotatoResolution, Mode=TwoWay}" />
-        </controls:OptionControl>
         <TextBlock Text="FPS" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
         <controls:OptionControl Header="FPS illimités">
             <ui:ToggleSwitch IsChecked="{Binding UnlockFps, Mode=TwoWay}" />
@@ -24,12 +21,6 @@
             <ui:ToggleSwitch IsChecked="{Binding BoostHighPerformanceGpu, Mode=TwoWay}" />
         </controls:OptionControl>
         <TextBlock Text="Affichage en jeu" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
-        <controls:OptionControl Header="Afficher les FPS">
-            <ui:ToggleSwitch IsChecked="{Binding ShowFpsOverlay, Mode=TwoWay}" />
-        </controls:OptionControl>
-        <controls:OptionControl Header="Autorisation Windows pour la mesure des FPS">
-            <ui:Button Content="Autoriser" Command="{Binding GrantFpsPermissionCommand}" />
-        </controls:OptionControl>
         <controls:OptionControl Header="Afficher le ping">
             <ui:ToggleSwitch IsChecked="{Binding ShowPingOverlay, Mode=TwoWay}" />
         </controls:OptionControl>

@@ -79,13 +79,12 @@ namespace Bloxstrap
 
             _notifyIcon = new(this);
 
-            if (App.Settings.Prop.ShowFpsOverlay || App.Settings.Prop.ShowPingOverlay)
+            if (App.Settings.Prop.ShowPingOverlay)
             {
                 try
                 {
                     _overlay = new GameOverlay(
                         _watcherData.ProcessId,
-                        App.Settings.Prop.ShowFpsOverlay,
                         App.Settings.Prop.ShowPingOverlay,
                         () => ActivityWatcher is { InGame: true } watcher && watcher.Data.MachineAddressValid ? watcher.Data.MachineAddress : null,
                         ActivityWatcher is not null);
@@ -155,13 +154,8 @@ namespace Bloxstrap
 
             ActivityWatcher?.Start();
 
-            if (App.Settings.Prop.PotatoMode)
-                DisplayResolution.Apply(App.Settings.Prop.PotatoResolution);
-
             while (Utilities.GetProcessesSafe().Any(x => x.Id == _watcherData.ProcessId))
                 await Task.Delay(1000);
-
-            DisplayResolution.Restore();
 
             // closing the window mid-game does not always log a disconnect
             if (ActivityWatcher is not null && ActivityWatcher.InGame)
@@ -181,7 +175,6 @@ namespace Bloxstrap
         {
             App.Logger.WriteLine("Watcher::Dispose", "Disposing Watcher");
 
-            DisplayResolution.Restore();
             _overlay?.Dispatcher.Invoke(_overlay.Close);
             _notifyIcon?.Dispose();
             RichPresence?.Dispose();

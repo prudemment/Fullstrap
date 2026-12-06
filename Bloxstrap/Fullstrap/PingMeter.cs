@@ -90,7 +90,6 @@ namespace Bloxstrap.Fullstrap
 
                     if (failures >= 4 && !partial && stats.Median is null)
                     {
-                        Text = "Ping : recherche...";
                         var hop = await FindClosestHop(ping, target, token);
 
                         if (hop is null)

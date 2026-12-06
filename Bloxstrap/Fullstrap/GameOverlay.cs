@@ -12,10 +12,9 @@ namespace Bloxstrap.Fullstrap
         private readonly int _processId;
         private readonly TextBlock _text;
         private readonly DispatcherTimer _timer;
-        private readonly PresentTracer? _tracer;
         private readonly PingMeter? _ping;
 
-        public GameOverlay(int processId, bool showFps, bool showPing, Func<string?> server, bool trackingEnabled)
+        public GameOverlay(int processId, bool showPing, Func<string?> server, bool trackingEnabled)
         {
             _processId = processId;
 
@@ -44,12 +43,6 @@ namespace Bloxstrap.Fullstrap
                 Padding = new Thickness(10, 4, 10, 4),
                 Child = _text
             };
-
-            if (showFps)
-            {
-                _tracer = new PresentTracer(processId);
-                _tracer.Start();
-            }
 
             if (showPing && trackingEnabled)
             {
@@ -83,16 +76,6 @@ namespace Bloxstrap.Fullstrap
 
             var parts = new List<string>();
 
-            if (_tracer is not null)
-            {
-                if (_tracer.PermissionDenied)
-                    parts.Add("FPS : autorisation requise");
-                else if (_tracer.Read() is { } frames)
-                    parts.Add($"FPS {frames.Fps:0}  1% bas {frames.Low:0}");
-                else
-                    parts.Add("FPS --");
-            }
-
             if (_ping is not null)
                 parts.Add(_ping.Text);
 
@@ -100,16 +83,15 @@ namespace Bloxstrap.Fullstrap
             Opacity = 1;
 
             IntPtr handle = new WindowInteropHelper(this).Handle;
-            int width = (int)(ActualWidth * VisualTreeHelper.GetDpi(this).DpiScaleX);
-            int x = rect.Left + (rect.Right - rect.Left - width) / 2;
+            int height = (int)(ActualHeight * VisualTreeHelper.GetDpi(this).DpiScaleY);
+            int margin = (int)(12 * VisualTreeHelper.GetDpi(this).DpiScaleX);
 
-            SetWindowPos(handle, new IntPtr(-1), x, rect.Top + 40, 0, 0, 0x1 | 0x10);
+            SetWindowPos(handle, new IntPtr(-1), rect.Left + margin, rect.Bottom - height - margin, 0, 0, 0x1 | 0x10);
         }
 
         protected override void OnClosed(EventArgs e)
         {
             _timer.Stop();
-            _tracer?.Dispose();
             _ping?.Dispose();
 
             base.OnClosed(e);

@@ -684,8 +684,7 @@ namespace Bloxstrap
             }
 
             if (App.Settings.Prop.EnableActivityTracking || App.LaunchSettings.TestModeFlag.Active || autoclosePids.Any()
-                || App.Settings.Prop.ShowFpsOverlay || App.Settings.Prop.ShowPingOverlay
-                || (App.Settings.Prop.PotatoMode && App.Settings.Prop.PotatoResolution != ""))
+                || App.Settings.Prop.ShowPingOverlay)
             {
                 using var ipl = new InterProcessLock("Watcher", TimeSpan.FromSeconds(5));
 
