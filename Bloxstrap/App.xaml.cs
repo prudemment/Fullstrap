@@ -312,7 +312,7 @@ namespace Bloxstrap
                 Settings.Load();
                 State.Load();
                 FastFlags.Load();
-                PotatoPreset.RemoveLegacyFlags();
+                Bloxstrap.Fullstrap.PotatoPreset.RemoveLegacyFlags();
 
                 if (!Locale.SupportedLocales.ContainsKey(Settings.Prop.Locale))
                 {
