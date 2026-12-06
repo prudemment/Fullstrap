@@ -3,7 +3,12 @@ namespace Bloxstrap.Fullstrap
     public static class PotatoTextures
     {
         private const string Particles = @"content\textures\particles";
+        private const string Textures = @"content\textures";
+        private const string Sky = @"content\sky";
         private const string Materials = @"PlatformContent\pc\textures";
+        private const string Terrain = @"PlatformContent\pc\terrain";
+
+        private static readonly byte[] TransparentPng = Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==");
 
         public static byte[] Transparent() => Dds(new byte[16]);
 
@@ -14,12 +19,16 @@ namespace Bloxstrap.Fullstrap
             var replaced = new List<string>();
 
             Replace(versionDirectory, Particles, "*.dds", Transparent(), userMods, replaced);
-            Replace(versionDirectory, Materials, "*diffuse*.dds", Flat(), userMods, replaced);
+            Replace(versionDirectory, Particles, "*.png", TransparentPng, userMods, replaced);
+            Replace(versionDirectory, Textures, "*.dds", Flat(), userMods, replaced, "particles");
+            Replace(versionDirectory, Sky, "*.dds", Flat(), userMods, replaced);
+            Replace(versionDirectory, Materials, "*.dds", Flat(), userMods, replaced);
+            Replace(versionDirectory, Terrain, "*.dds", Flat(), userMods, replaced);
 
             return replaced;
         }
 
-        private static void Replace(string versionDirectory, string folder, string pattern, byte[] content, ICollection<string> userMods, List<string> replaced)
+        private static void Replace(string versionDirectory, string folder, string pattern, byte[] content, ICollection<string> userMods, List<string> replaced, string? skipFolder = null)
         {
             string directory = Path.Combine(versionDirectory, folder.Replace('\\', Path.DirectorySeparatorChar));
 
@@ -29,6 +38,12 @@ namespace Bloxstrap.Fullstrap
             foreach (string file in Directory.GetFiles(directory, pattern, SearchOption.AllDirectories))
             {
                 string relative = Path.GetRelativePath(versionDirectory, file).Replace('/', '\\');
+
+                if (skipFolder is not null && relative.Contains(@"\" + skipFolder + @"\", StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                if (replaced.Contains(relative))
+                    continue;
 
                 if (userMods.Contains(relative, StringComparer.OrdinalIgnoreCase))
                     continue;

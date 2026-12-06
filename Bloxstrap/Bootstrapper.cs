@@ -583,6 +583,7 @@ namespace Bloxstrap
             {
                 Boost.ApplyGpuPreference(AppData.ExecutablePath);
                 FpsUnlock.Apply();
+                PotatoPreset.Apply();
             }
 
             string? logFileName = null;

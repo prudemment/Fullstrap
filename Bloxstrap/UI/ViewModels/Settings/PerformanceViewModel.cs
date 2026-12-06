@@ -12,16 +12,6 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 if (value == App.Settings.Prop.PotatoMode)
                     return;
 
-                if (value)
-                {
-                    PotatoPreset.Enable(App.FastFlags, App.Settings.Prop.PotatoBackup);
-                    App.Settings.Prop.UseFastFlagManager = true;
-                }
-                else
-                {
-                    PotatoPreset.Disable(App.FastFlags, App.Settings.Prop.PotatoBackup);
-                }
-
                 App.Settings.Prop.PotatoMode = value;
             }
         }

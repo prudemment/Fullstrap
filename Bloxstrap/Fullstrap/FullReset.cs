@@ -22,6 +22,9 @@ namespace Bloxstrap.Fullstrap
 
         public static void Run()
         {
+            App.Settings.Prop.PotatoMode = false;
+            PotatoPreset.Apply();
+
             App.Settings.Prop.UnlockFps = false;
             FpsUnlock.Apply();
 

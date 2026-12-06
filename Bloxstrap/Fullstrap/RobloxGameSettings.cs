@@ -26,6 +26,21 @@ namespace Bloxstrap.Fullstrap
             document.Save(path);
         }
 
+        public static void WriteExisting(string path, string name, string value)
+        {
+            var document = XDocument.Load(path);
+            var element = Find(document, name);
+
+            if (element is null)
+                return;
+
+            if (!File.Exists(path + ".fullstrap.bak"))
+                File.Copy(path, path + ".fullstrap.bak");
+
+            element.Value = value;
+            document.Save(path);
+        }
+
         private static XElement? Find(XDocument document, string name) =>
             document.Descendants().FirstOrDefault(x => (string?)x.Attribute("name") == name);
 
