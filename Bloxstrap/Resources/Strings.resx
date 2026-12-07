@@ -1562,6 +1562,9 @@ Defaulting to {1}.</value>
   <data name="Fullstrap.Home.NoGames" xml:space="preserve">
     <value>No games played recently.</value>
   </data>
+  <data name="Fullstrap.LaunchMenu.Studio" xml:space="preserve">
+    <value>Studio</value>
+  </data>
   <data name="Fullstrap.Home.Recommended" xml:space="preserve">
     <value>Recommended by Fullstrap</value>
   </data>

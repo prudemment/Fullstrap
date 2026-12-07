@@ -30,6 +30,7 @@
     <Resource Include="Resources\RobloxStudio.png" />
     <Resource Include="Resources\Logo.png" />
     <Resource Include="Resources\Cards\*.png" />
+    <EmbeddedResource Include="..\game recommandations\recommandations.txt" LogicalName="Fullstrap.GameRecommandations.txt" />
     <Resource Include="Resources\WordmarkDark.png" />
     <Resource Include="Resources\WordmarkLight.png" />
     <EmbeddedResource Include="UI\Style\Editor-Theme-Dark.xshd" />

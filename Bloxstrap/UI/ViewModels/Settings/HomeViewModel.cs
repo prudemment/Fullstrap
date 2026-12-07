@@ -60,6 +60,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public ObservableCollection<RecentGameCard> Games { get; } = new();
 
+        public Visibility RecommendedVisibility => Recommended.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+
         public Visibility GamesVisibility => Games.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
 
         public Visibility EmptyVisibility => Games.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
@@ -73,7 +75,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
             try
             {
                 var recent = PlayStats.Recent(PlayHistory.Load(), DateTime.Now, RecentWindow);
-                var ids = recent.Select(x => x.UniverseId).Concat(RecommendedGames.List.Select(x => x.UniverseId)).Distinct().ToList();
+                var recommended = await GameInfoCache.ResolveUniverses(RecommendedGames.Load());
+                var ids = recent.Select(x => x.UniverseId).Concat(recommended.Values).Distinct().ToList();
 
                 // names and thumbnails are requested at the same time; cards appear as soon as the names are here
                 var icons = GameInfoCache.FetchIcons(ids);
@@ -82,12 +85,13 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 Recommended.Clear();
                 Games.Clear();
 
-                foreach (var game in RecommendedGames.List)
-                    Recommended.Add(CreateCard(game.UniverseId, game.PlaceId));
+                foreach (var game in recommended)
+                    Recommended.Add(CreateCard(game.Value, game.Key));
 
                 foreach (var game in recent)
                     Games.Add(CreateCard(game.UniverseId, game.PlaceId));
 
+                OnPropertyChanged(nameof(RecommendedVisibility));
                 OnPropertyChanged(nameof(GamesVisibility));
                 OnPropertyChanged(nameof(EmptyVisibility));
 

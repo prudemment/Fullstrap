@@ -4142,6 +4142,15 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Studio.
+        /// </summary>
+        public static string Fullstrap_LaunchMenu_Studio {
+            get {
+                return ResourceManager.GetString("Fullstrap.LaunchMenu.Studio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Recommended by Fullstrap.
         /// </summary>
         public static string Fullstrap_Home_Recommended {

@@ -100,7 +100,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="1.6*" />
                 </Grid.ColumnDefinitions>
-                <Button Grid.Column="0" Margin="0,0,14,0" Style="{StaticResource ActionButton}" Content="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}" Command="{Binding LaunchRobloxStudioCommand, Mode=OneTime}" />
+                <Button Grid.Column="0" Margin="0,0,14,0" Style="{StaticResource ActionButton}" Content="{x:Static resources:Strings.Fullstrap_LaunchMenu_Studio}" Command="{Binding LaunchRobloxStudioCommand, Mode=OneTime}" />
                 <Button Grid.Column="1" Margin="0,0,14,0" Style="{StaticResource ActionButton}" Content="{x:Static resources:Strings.Common_Settings}" Command="{Binding LaunchSettingsCommand, Mode=OneTime}" />
                 <Button Grid.Column="2" Style="{StaticResource PlayButton}" IsDefault="True" Content="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}" Command="{Binding LaunchRobloxCommand, Mode=OneTime}" />
             </Grid>

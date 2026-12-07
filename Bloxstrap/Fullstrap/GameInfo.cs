@@ -75,6 +75,34 @@ namespace Bloxstrap.Fullstrap
             }));
         }
 
+        private static readonly Dictionary<long, long> Universes = new();
+
+        // converts game IDs (place IDs, as seen in the game's URL) to universe IDs
+        public static async Task<Dictionary<long, long>> ResolveUniverses(IEnumerable<long> placeIds)
+        {
+            var list = placeIds.Distinct().ToList();
+
+            await Task.WhenAll(list.Where(x => !Universes.ContainsKey(x)).Select(async placeId =>
+            {
+                try
+                {
+                    var response = await Http.GetJson<UniverseIdResponse>($"https://apis.roblox.com/universes/v1/places/{placeId}/universe");
+
+                    if (response.UniverseId > 0)
+                    {
+                        lock (Universes)
+                            Universes[placeId] = response.UniverseId;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteException("GameInfoCache::Universe", ex);
+                }
+            }));
+
+            return list.Where(Universes.ContainsKey).ToDictionary(x => x, x => Universes[x]);
+        }
+
         public static Task Fetch(IEnumerable<long> universeIds)
         {
             var list = universeIds.ToList();
