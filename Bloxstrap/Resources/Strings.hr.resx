@@ -1447,9 +1447,6 @@ Prebacivanje na zadani {1}.</value>
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Windows prioritet iznad normalnog</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>Koristi grafičku karticu visokih performansi</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>Prikaz u igri</value>
   </data>
@@ -1584,5 +1581,8 @@ Prebacivanje na zadani {1}.</value>
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>Format Roblox datoteke s postavkama nije prepoznat, ništa nije promijenjeno.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>Razvojna verzija: {0}</value>
   </data>
 </root>

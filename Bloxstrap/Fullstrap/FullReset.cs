@@ -28,8 +28,7 @@ namespace Bloxstrap.Fullstrap
             App.Settings.Prop.UnlockFps = false;
             FpsUnlock.Apply();
 
-            App.Settings.Prop.BoostHighPerformanceGpu = false;
-            Boost.ApplyGpuPreference("");
+            Boost.ReleaseGpuPreference();
 
             foreach (string file in ModFiles)
                 CursorMod.Remove(file);

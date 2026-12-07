@@ -22,12 +22,6 @@ namespace Bloxstrap.UI.ViewModels.Settings
             set => App.Settings.Prop.BoostHighPriority = value;
         }
 
-        public bool BoostHighPerformanceGpu
-        {
-            get => App.Settings.Prop.BoostHighPerformanceGpu;
-            set => App.Settings.Prop.BoostHighPerformanceGpu = value;
-        }
-
         public bool UnlockFps
         {
             get => App.Settings.Prop.UnlockFps;

@@ -1443,9 +1443,6 @@ Fullstrap ถูกติดตั้งที่ "{1}"</value>
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>ระดับความสำคัญของ Windows สูงกว่าปกติ</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>ใช้การ์ดจอประสิทธิภาพสูง</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>การแสดงผลในเกม</value>
   </data>
@@ -1580,5 +1577,8 @@ Fullstrap ถูกติดตั้งที่ "{1}"</value>
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>ไม่รู้จักรูปแบบไฟล์การตั้งค่าของ Roblox จึงไม่มีการเปลี่ยนแปลงใด ๆ</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>เวอร์ชันพัฒนา: {0}</value>
   </data>
 </root>

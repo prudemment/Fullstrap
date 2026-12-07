@@ -36,7 +36,6 @@ namespace Bloxstrap.Models.Persistable
         public bool PotatoMode { get; set; } = false;
         public Dictionary<string, string?> PotatoBackup { get; set; } = new();
         public bool BoostHighPriority { get; set; } = false;
-        public bool BoostHighPerformanceGpu { get; set; } = false;
         public List<string> GpuPreferenceApplied { get; set; } = new();
         public bool KeepGameHistory { get; set; } = true;
         public bool KeepPlaytime { get; set; } = true;

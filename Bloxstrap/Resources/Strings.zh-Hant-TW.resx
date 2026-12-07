@@ -1462,9 +1462,6 @@ Fullstrap 安裝位置為「{1}」。</value>
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Windows 優先順序高於正常</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>使用高效能顯示卡</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>遊戲內顯示</value>
   </data>
@@ -1599,5 +1596,8 @@ Fullstrap 安裝位置為「{1}」。</value>
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>無法辨識 Roblox 設定檔格式，未做任何變更。</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>開發版本：{0}</value>
   </data>
 </root>

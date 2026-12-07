@@ -1448,9 +1448,6 @@ Retour à la valeur par défaut {1}.</value>
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Priorité Windows supérieure à la normale</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>Utiliser la carte graphique haute performance</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>Affichage en jeu</value>
   </data>
@@ -1585,5 +1582,8 @@ Retour à la valeur par défaut {1}.</value>
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>Format du fichier de réglages Roblox non reconnu, rien n'a été modifié.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>Version de développement : {0}</value>
   </data>
 </root>

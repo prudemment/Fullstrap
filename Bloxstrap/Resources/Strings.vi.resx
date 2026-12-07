@@ -1451,9 +1451,6 @@ Mặc định về {1}.</value>
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Mức ưu tiên Windows cao hơn bình thường</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>Dùng card đồ họa hiệu năng cao</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>Hiển thị trong trò chơi</value>
   </data>
@@ -1588,5 +1585,8 @@ Mặc định về {1}.</value>
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>Không nhận dạng được định dạng tệp cài đặt Roblox, chưa có gì bị thay đổi.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>Phiên bản phát triển: {0}</value>
   </data>
 </root>

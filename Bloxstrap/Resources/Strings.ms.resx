@@ -1454,9 +1454,6 @@ Ini mungkin atau mungkin bukan masalah Fullstrap. Untuk mengetahuinya, lihat [ha
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Keutamaan Windows melebihi biasa</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>Gunakan kad grafik berprestasi tinggi</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>Paparan dalam permainan</value>
   </data>
@@ -1591,5 +1588,8 @@ Ini mungkin atau mungkin bukan masalah Fullstrap. Untuk mengetahuinya, lihat [ha
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>Format fail tetapan Roblox tidak dikenali, tiada apa yang diubah.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>Versi pembangunan: {0}</value>
   </data>
 </root>

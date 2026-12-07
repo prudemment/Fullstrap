@@ -7,35 +7,27 @@ namespace Bloxstrap.Fullstrap
         private const string GpuKey = @"Software\Microsoft\DirectX\UserGpuPreferences";
         private const string HighPerformance = "GpuPreference=2;";
 
-        public static void ApplyGpuPreference(string executablePath)
+        public static void ReleaseGpuPreference()
         {
-            const string LOG_IDENT = "Boost::ApplyGpuPreference";
+            const string LOG_IDENT = "Boost::ReleaseGpuPreference";
+
+            var applied = App.Settings.Prop.GpuPreferenceApplied;
+
+            if (applied.Count == 0)
+                return;
 
             try
             {
                 using var key = Registry.CurrentUser.CreateSubKey(GpuKey);
-                var applied = App.Settings.Prop.GpuPreferenceApplied;
 
-                if (App.Settings.Prop.BoostHighPerformanceGpu)
+                foreach (string path in applied)
                 {
-                    if (key.GetValue(executablePath) is null)
-                    {
-                        key.SetValue(executablePath, HighPerformance);
-                        applied.Add(executablePath);
-                        App.Settings.Save();
-                    }
+                    if (key.GetValue(path) as string == HighPerformance)
+                        key.DeleteValue(path, false);
                 }
-                else if (applied.Count > 0)
-                {
-                    foreach (string path in applied)
-                    {
-                        if (key.GetValue(path) as string == HighPerformance)
-                            key.DeleteValue(path, false);
-                    }
 
-                    applied.Clear();
-                    App.Settings.Save();
-                }
+                applied.Clear();
+                App.Settings.Save();
             }
             catch (Exception ex)
             {

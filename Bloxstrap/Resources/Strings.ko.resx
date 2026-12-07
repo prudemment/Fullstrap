@@ -1449,9 +1449,6 @@ Roblox의 파일을 사용 중인 프로그램을 모두 종료하고, 다시 �
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Windows 우선순위를 보통 이상으로 설정</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>고성능 그래픽 카드 사용</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>게임 내 표시</value>
   </data>
@@ -1586,5 +1583,8 @@ Roblox의 파일을 사용 중인 프로그램을 모두 종료하고, 다시 �
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>인식할 수 없는 Roblox 설정 파일 형식입니다. 아무것도 변경되지 않았습니다.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>개발 버전: {0}</value>
   </data>
 </root>

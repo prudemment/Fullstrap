@@ -581,7 +581,7 @@ namespace Bloxstrap
 
             if (_launchMode == LaunchMode.Player)
             {
-                Boost.ApplyGpuPreference(AppData.ExecutablePath);
+                Boost.ReleaseGpuPreference();
                 FpsUnlock.Apply();
                 PotatoPreset.Apply();
             }

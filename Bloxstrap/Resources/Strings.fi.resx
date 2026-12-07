@@ -1449,9 +1449,6 @@ Palataan oletukseen {1}.</value>
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Windowsin prioriteetti normaalia korkeampi</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>Käytä tehokasta näytönohjainta</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>Pelinäkymä</value>
   </data>
@@ -1586,5 +1583,8 @@ Palataan oletukseen {1}.</value>
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>Robloxin asetustiedoston muotoa ei tunnistettu, mitään ei muutettu.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>Kehitysversio: {0}</value>
   </data>
 </root>

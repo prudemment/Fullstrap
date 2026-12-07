@@ -37,6 +37,7 @@
                 <TextBlock Text="Fullstrap" FontSize="24" FontWeight="Medium" />
                 <TextBlock Text="{x:Static resources:Strings.Fullstrap_Hub_Fullstrap_Description}" MaxWidth="460" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
                 <TextBlock Margin="0,6,0,0" FontSize="14" FontWeight="Medium" Text="{Binding CurrentVersion, Mode=OneTime}" />
+                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{Binding DevelopmentVersion, Mode=OneTime}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
             </StackPanel>
         </Grid>
 

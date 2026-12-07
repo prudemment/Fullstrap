@@ -1451,9 +1451,6 @@ Default {1} par ja raha hai.</value>
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>सामान्य से ऊपर Windows प्राथमिकता</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>हाई-परफॉर्मेंस ग्राफ़िक्स कार्ड का उपयोग करें</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>गेम के अंदर डिस्प्ले</value>
   </data>
@@ -1588,5 +1585,8 @@ Default {1} par ja raha hai.</value>
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>Roblox सेटिंग्स फ़ाइल का फ़ॉर्मैट पहचाना नहीं गया, कुछ भी नहीं बदला गया।</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>डेवलपमेंट संस्करण: {0}</value>
   </data>
 </root>

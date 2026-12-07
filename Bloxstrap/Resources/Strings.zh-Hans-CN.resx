@@ -1479,9 +1479,6 @@ Fullstrap 的安装根目录为「{1}」。</value>
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Windows 优先级高于正常</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>使用高性能显卡</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>游戏内显示</value>
   </data>
@@ -1616,5 +1613,8 @@ Fullstrap 的安装根目录为「{1}」。</value>
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>无法识别 Roblox 设置文件格式，未做任何更改。</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>开发版本：{0}</value>
   </data>
 </root>

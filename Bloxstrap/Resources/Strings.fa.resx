@@ -1448,9 +1448,6 @@
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>اولویت Windows بالاتر از حد معمول</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>استفاده از کارت گرافیک پرقدرت</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>نمایش درون بازی</value>
   </data>
@@ -1585,5 +1582,8 @@
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>قالب فایل تنظیمات Roblox شناسایی نشد؛ چیزی تغییر نکرد.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>نسخه توسعه: {0}</value>
   </data>
 </root>

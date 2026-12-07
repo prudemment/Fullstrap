@@ -3746,15 +3746,6 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use the high-performance graphics card.
-        /// </summary>
-        public static string Fullstrap_Perf_HighGpu {
-            get {
-                return ResourceManager.GetString("Fullstrap.Perf.HighGpu", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to In-game display.
         /// </summary>
         public static string Fullstrap_Perf_InGame {
@@ -4156,6 +4147,15 @@ namespace Bloxstrap.Resources {
         public static string Fullstrap_Roblox_SettingsFormat {
             get {
                 return ResourceManager.GetString("Fullstrap.Roblox.SettingsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Development version: {0}.
+        /// </summary>
+        public static string Fullstrap_About_DevVersion {
+            get {
+                return ResourceManager.GetString("Fullstrap.About.DevVersion", resourceCulture);
             }
         }
     }

@@ -1449,9 +1449,6 @@ Nustatomas numatytasis į „{1}“.</value>
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Aukštesnis nei įprastas „Windows“ prioritetas</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>Naudoti didelio našumo vaizdo plokštę</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>Rodymas žaidime</value>
   </data>
@@ -1586,5 +1583,8 @@ Nustatomas numatytasis į „{1}“.</value>
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>Neatpažintas „Roblox“ nustatymų failo formatas, niekas nebuvo pakeista.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>Kūrimo versija: {0}</value>
   </data>
 </root>

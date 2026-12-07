@@ -1457,9 +1457,6 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Windowsの優先度を通常より高くする</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>高性能グラフィックカードを使用する</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>ゲーム内表示</value>
   </data>
@@ -1594,5 +1591,8 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>Robloxの設定ファイルの形式を認識できません。何も変更されていません。</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>開発バージョン：{0}</value>
   </data>
 </root>

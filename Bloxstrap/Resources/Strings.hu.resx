@@ -1463,9 +1463,6 @@ Ha nem, jelentsd ezt a kivételt a fork karbantartóinak. Ne jelentsd a Fullstra
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Normálisnál magasabb Windows-prioritás</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>A nagy teljesítményű videokártya használata</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>Játékon belüli megjelenítés</value>
   </data>
@@ -1600,5 +1597,8 @@ Ha nem, jelentsd ezt a kivételt a fork karbantartóinak. Ne jelentsd a Fullstra
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>A Roblox beállításfájljának formátuma ismeretlen, semmi sem változott.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>Fejlesztői verzió: {0}</value>
   </data>
 </root>

@@ -1449,9 +1449,6 @@ Setat implicit la {1}.</value>
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Prioritate Windows peste normal</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>Folosește placa video de înaltă performanță</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>Afișare în joc</value>
   </data>
@@ -1586,5 +1583,8 @@ Setat implicit la {1}.</value>
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>Format nerecunoscut al fișierului de setări Roblox, nu s-a modificat nimic.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>Versiune de dezvoltare: {0}</value>
   </data>
 </root>

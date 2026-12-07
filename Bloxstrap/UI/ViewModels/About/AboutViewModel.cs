@@ -4,7 +4,9 @@ namespace Bloxstrap.UI.ViewModels.About
 {
     public class AboutViewModel : NotifyPropertyChangedViewModel
     {
-        public string CurrentVersion => $"Version actuelle : {App.Version}";
+        public string CurrentVersion => String.Format(Strings.Fullstrap_Update_Current, App.Version);
+
+        public string DevelopmentVersion => String.Format(Strings.Fullstrap_About_DevVersion, "v" + Bloxstrap.Fullstrap.DevVersion.Value);
 
         public BuildMetadataAttribute BuildMetadata => App.BuildMetadata;
 

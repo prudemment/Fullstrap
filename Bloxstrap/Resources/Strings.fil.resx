@@ -1445,9 +1445,6 @@ Isarado muna ang kahit anong application na maaaring gamitin ang mga file ng Rob
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Mas mataas na priyoridad ng Windows kaysa karaniwan</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>Gamitin ang high-performance na graphics card</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>Display sa laro</value>
   </data>
@@ -1582,5 +1579,8 @@ Isarado muna ang kahit anong application na maaaring gamitin ang mga file ng Rob
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>Hindi nakilala ang format ng settings file ng Roblox, walang binago.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>Bersyon sa pag-develop: {0}</value>
   </data>
 </root>

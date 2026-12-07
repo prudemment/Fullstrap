@@ -1450,9 +1450,6 @@ Ir nepieciešama vismaz 5GB brīvas krātuves vietas priekš šīs iespējas.</v
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Windows prioritāte virs normālās</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>Izmantot augstas veiktspējas grafisko karti</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>Attēlošana spēlē</value>
   </data>
@@ -1587,5 +1584,8 @@ Ir nepieciešama vismaz 5GB brīvas krātuves vietas priekš šīs iespējas.</v
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>Neatpazīts Roblox iestatījumu faila formāts, nekas netika mainīts.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>Izstrādes versija: {0}</value>
   </data>
 </root>

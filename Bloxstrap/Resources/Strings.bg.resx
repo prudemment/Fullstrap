@@ -1445,9 +1445,6 @@ Fullstrap е инсталиран в "{1}".</value>
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Приоритет на Windows над нормалния</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>Използвай високопроизводителната видеокарта</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>Показване в играта</value>
   </data>
@@ -1582,5 +1579,8 @@ Fullstrap е инсталиран в "{1}".</value>
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>Неразпознат формат на файла с настройки на Roblox, нищо не е променено.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>Версия за разработка: {0}</value>
   </data>
 </root>

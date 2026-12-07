@@ -1446,9 +1446,6 @@ Otomatiklen {1}'e alınılıyor.</value>
   <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
     <value>Windows önceliği normalin üzerinde</value>
   </data>
-  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
-    <value>Yüksek performanslı ekran kartını kullan</value>
-  </data>
   <data name="Fullstrap.Perf.InGame" xml:space="preserve">
     <value>Oyun içi gösterim</value>
   </data>
@@ -1583,5 +1580,8 @@ Otomatiklen {1}'e alınılıyor.</value>
   </data>
   <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
     <value>Roblox ayar dosyası biçimi tanınmadı, hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="Fullstrap.About.DevVersion" xml:space="preserve">
+    <value>Geliştirme sürümü: {0}</value>
   </data>
 </root>
