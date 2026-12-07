@@ -6,7 +6,7 @@
         xmlns:resources="clr-namespace:Bloxstrap.Resources"
         Title="Fullstrap"
         Width="620"
-        Height="350"
+        Height="340"
         MinWidth="0"
         MinHeight="0"
         ResizeMode="NoResize"
@@ -15,25 +15,23 @@
         WindowStartupLocation="CenterScreen">
     <base:WpfUiWindow.Resources>
         <Style x:Key="ActionButton" TargetType="Button">
-            <Setter Property="Height" Value="48" />
-            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="Height" Value="78" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="FontSize" Value="14" />
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-            <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
+            <Setter Property="Background" Value="#66000000" />
+            <Setter Property="BorderBrush" Value="Transparent" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Root" CornerRadius="10" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
-                            <TextBlock Text="{TemplateBinding Content}" FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Border x:Name="Root" CornerRadius="8" BorderThickness="2" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+                            <TextBlock Text="{TemplateBinding Content}" FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="8,0" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Root" Property="Opacity" Value="0.82" />
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Root" Property="BorderThickness" Value="2" />
                                 <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource TextFillColorSecondaryBrush}" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
@@ -45,11 +43,9 @@
             </Setter>
         </Style>
         <Style x:Key="PlayButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
-            <Setter Property="Height" Value="62" />
-            <Setter Property="FontSize" Value="17" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="{DynamicResource ApplicationBackgroundBrush}" />
-            <Setter Property="Background" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="Background" Value="#FF000000" />
+            <Setter Property="Foreground" Value="#FFEDEDED" />
+            <Setter Property="BorderBrush" Value="#FF8C8C8C" />
         </Style>
         <Style x:Key="LinkButton" TargetType="Button">
             <Setter Property="Cursor" Value="Hand" />
@@ -81,26 +77,36 @@
         <ui:TitleBar Grid.Row="0" Padding="8" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
 
         <Grid Grid.Row="1" Margin="24,0,24,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="260" />
-            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
 
-            <StackPanel Grid.Column="0" Margin="0,0,24,0" VerticalAlignment="Center">
-                <Image Width="104" Height="104" Source="pack://application:,,,/Resources/Logo.png" RenderOptions.BitmapScalingMode="HighQuality" />
-                <Image x:Name="Logo" Width="210" Margin="0,18,0,0" RenderOptions.BitmapScalingMode="HighQuality" />
-                <TextBlock Margin="0,10,0,0" HorizontalAlignment="Center" FontSize="12" Text="{Binding Version, Mode=OneTime}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                <TextBlock HorizontalAlignment="Center" FontSize="11" Text="{Binding UpdateStatus}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Image Width="124" Height="124" Source="pack://application:,,,/Resources/Logo.png" RenderOptions.BitmapScalingMode="HighQuality" />
+                <StackPanel Margin="20,0,0,0" VerticalAlignment="Center">
+                    <Image x:Name="Logo" Width="230" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality" />
+                    <TextBlock Margin="2,6,0,0" FontSize="14" Text="{Binding Version, Mode=OneTime}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Margin="2,2,0,0" FontSize="11" Text="{Binding UpdateStatus}" TextWrapping="Wrap" MaxWidth="230" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
             </StackPanel>
 
-            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                <Button Style="{StaticResource PlayButton}" IsDefault="True" Content="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}" Command="{Binding LaunchRobloxCommand, Mode=OneTime}" />
-                <Button Style="{StaticResource ActionButton}" Content="{x:Static resources:Strings.Common_Settings}" Command="{Binding LaunchSettingsCommand, Mode=OneTime}" />
-                <Button Style="{StaticResource ActionButton}" Margin="0" Content="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}" Command="{Binding LaunchRobloxStudioCommand, Mode=OneTime}" />
-            </StackPanel>
+            <Rectangle Grid.Row="1" Height="2" Margin="0,4,0,18" Fill="{DynamicResource TextFillColorTertiaryBrush}" Opacity="0.5" />
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="1.6*" />
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Margin="0,0,14,0" Style="{StaticResource ActionButton}" Content="{x:Static resources:Strings.LaunchMenu_LaunchRobloxStudio}" Command="{Binding LaunchRobloxStudioCommand, Mode=OneTime}" />
+                <Button Grid.Column="1" Margin="0,0,14,0" Style="{StaticResource ActionButton}" Content="{x:Static resources:Strings.Common_Settings}" Command="{Binding LaunchSettingsCommand, Mode=OneTime}" />
+                <Button Grid.Column="2" Style="{StaticResource PlayButton}" IsDefault="True" Content="{x:Static resources:Strings.LaunchMenu_LaunchRoblox}" Command="{Binding LaunchRobloxCommand, Mode=OneTime}" />
+            </Grid>
         </Grid>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,18">
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,16">
             <Button Style="{StaticResource LinkButton}" Content="{x:Static resources:Strings.Menu_About_Title}" Command="{Binding LaunchAboutCommand, Mode=OneTime}" />
             <Button Style="{StaticResource LinkButton}" Content="{x:Static resources:Strings.Common_Help}" Command="{Binding LaunchHelpCommand, Mode=OneTime}" />
             <Button Style="{StaticResource LinkButton}" Content="GitHub" Command="{Binding LaunchGithubCommand, Mode=OneTime}" />

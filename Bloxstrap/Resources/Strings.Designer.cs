@@ -4142,6 +4142,15 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Recommended by Fullstrap.
+        /// </summary>
+        public static string Fullstrap_Home_Recommended {
+            get {
+                return ResourceManager.GetString("Fullstrap.Home.Recommended", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You have unsaved changes. Save them before launching?.
         /// </summary>
         public static string Fullstrap_Home_UnsavedBeforeLaunch {

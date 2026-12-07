@@ -9,26 +9,39 @@ using Bloxstrap.UI.Elements.Dialogs;
 
 namespace Bloxstrap.UI.ViewModels.Settings
 {
-    public class RecentGameCard
+    public class RecentGameCard : NotifyPropertyChangedViewModel
     {
         private readonly long _placeId;
         private readonly Action<long> _play;
+        private string _iconUrl;
 
-        public RecentGameCard(string name, string description, string iconUrl, long placeId, Action<long> play)
+        public RecentGameCard(long universeId, string name, string description, string iconUrl, long placeId, Action<long> play)
         {
+            UniverseId = universeId;
             Name = name;
             Description = description;
-            IconUrl = iconUrl;
+            _iconUrl = iconUrl;
             _placeId = placeId;
             _play = play;
             PlayCommand = new RelayCommand(Play);
         }
 
+        public long UniverseId { get; }
+
         public string Name { get; }
 
         public string Description { get; }
 
-        public string IconUrl { get; }
+        // filled in later when the thumbnail arrives
+        public string IconUrl
+        {
+            get => _iconUrl;
+            set
+            {
+                _iconUrl = value;
+                OnPropertyChanged(nameof(IconUrl));
+            }
+        }
 
         public ICommand PlayCommand { get; }
 
@@ -42,6 +55,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
     public class HomeViewModel : NotifyPropertyChangedViewModel
     {
         public static readonly TimeSpan RecentWindow = TimeSpan.FromHours(48);
+
+        public ObservableCollection<RecentGameCard> Recommended { get; } = new();
 
         public ObservableCollection<RecentGameCard> Games { get; } = new();
 
@@ -58,30 +73,49 @@ namespace Bloxstrap.UI.ViewModels.Settings
             try
             {
                 var recent = PlayStats.Recent(PlayHistory.Load(), DateTime.Now, RecentWindow);
+                var ids = recent.Select(x => x.UniverseId).Concat(RecommendedGames.List.Select(x => x.UniverseId)).Distinct().ToList();
 
-                await GameInfoCache.Fetch(recent.Select(x => x.UniverseId));
+                // names and thumbnails are requested at the same time; cards appear as soon as the names are here
+                var icons = GameInfoCache.FetchIcons(ids);
+                await GameInfoCache.FetchDetails(ids);
 
+                Recommended.Clear();
                 Games.Clear();
 
-                foreach (var game in recent)
-                {
-                    var info = GameInfoCache.Get(game.UniverseId);
+                foreach (var game in RecommendedGames.List)
+                    Recommended.Add(CreateCard(game.UniverseId, game.PlaceId));
 
-                    Games.Add(new RecentGameCard(
-                        info?.Name is { Length: > 0 } name ? name : String.Format(Strings.Fullstrap_History_Game, game.UniverseId),
-                        info?.Description ?? "",
-                        info?.IconUrl ?? "",
-                        game.PlaceId > 0 ? game.PlaceId : info?.RootPlaceId ?? 0,
-                        placeId => PlayRequested?.Invoke(placeId)));
-                }
+                foreach (var game in recent)
+                    Games.Add(CreateCard(game.UniverseId, game.PlaceId));
 
                 OnPropertyChanged(nameof(GamesVisibility));
                 OnPropertyChanged(nameof(EmptyVisibility));
+
+                await icons;
+
+                foreach (var card in Recommended.Concat(Games))
+                {
+                    if (GameInfoCache.GetIcon(card.UniverseId) is { } url)
+                        card.IconUrl = url;
+                }
             }
             catch (Exception ex)
             {
                 App.Logger.WriteException("HomeViewModel::Load", ex);
             }
+        }
+
+        private RecentGameCard CreateCard(long universeId, long placeId)
+        {
+            var info = GameInfoCache.Get(universeId);
+
+            return new RecentGameCard(
+                universeId,
+                info?.Name is { Length: > 0 } name ? name : String.Format(Strings.Fullstrap_History_Game, universeId),
+                info?.Description ?? "",
+                GameInfoCache.GetIcon(universeId) ?? "",
+                placeId > 0 ? placeId : info?.RootPlaceId ?? 0,
+                id => PlayRequested?.Invoke(id));
         }
     }
 }

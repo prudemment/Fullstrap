@@ -9,6 +9,13 @@ namespace Bloxstrap.Extensions
     {
         public static Icon GetSized(this Icon icon, int width, int height) => new(icon, new Size(width, height));
 
+        // an .ico holds several sizes; the first frame is the 16px one, so always take the biggest
+        private static ImageSource LoadBestFrame(Stream stream)
+        {
+            var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+            return decoder.Frames.OrderByDescending(x => x.PixelWidth).First();
+        }
+
         public static ImageSource GetImageSource(this Icon icon, bool handleException = true)
         {
             using MemoryStream stream = new();
@@ -19,7 +26,7 @@ namespace Bloxstrap.Extensions
             {
                 try
                 {
-                    return BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+                    return LoadBestFrame(stream);
                 }
                 catch (Exception ex)
                 {
@@ -30,7 +37,7 @@ namespace Bloxstrap.Extensions
             }
             else
             {
-                return BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+                return LoadBestFrame(stream);
             }
         }
     }

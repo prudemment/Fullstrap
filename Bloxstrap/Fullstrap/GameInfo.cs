@@ -20,46 +20,71 @@ namespace Bloxstrap.Fullstrap
     public static class GameInfoCache
     {
         private static readonly Dictionary<long, GameInfo> Cache = new();
+        private static readonly Dictionary<long, string> Icons = new();
 
         public static GameInfo? Get(long universeId) => Cache.TryGetValue(universeId, out var info) ? info : null;
 
-        public static async Task Fetch(IEnumerable<long> universeIds)
+        public static string? GetIcon(long universeId) => Icons.TryGetValue(universeId, out var url) ? url : null;
+
+        // names and descriptions; one request per 50 games, all batches in parallel
+        public static Task FetchDetails(IEnumerable<long> universeIds)
         {
             var missing = universeIds.Where(x => !Cache.ContainsKey(x)).Distinct().ToList();
-
-            for (int i = 0; i < missing.Count; i += 50)
+            return Task.WhenAll(Batches(missing).Select(async ids =>
             {
-                var batch = missing.Skip(i).Take(50).ToList();
-                string ids = string.Join(',', batch);
-
                 try
                 {
                     var games = await Http.GetJson<ApiArrayResponse<GameDetailResponse>>($"https://games.roblox.com/v1/games?universeIds={ids}");
 
-                    foreach (var game in games.Data)
-                        Cache[game.Id] = new GameInfo { Name = game.Name, Description = game.Description ?? "", RootPlaceId = game.RootPlaceId };
+                    lock (Cache)
+                    {
+                        foreach (var game in games.Data)
+                            Cache[game.Id] = new GameInfo { Name = game.Name, Description = game.Description ?? "", RootPlaceId = game.RootPlaceId };
+                    }
                 }
                 catch (Exception ex)
                 {
                     App.Logger.WriteException("GameInfoCache::Games", ex);
-                    continue;
                 }
+            }));
+        }
 
+        // thumbnails; independent from the details so both requests run at the same time
+        public static Task FetchIcons(IEnumerable<long> universeIds)
+        {
+            var missing = universeIds.Where(x => !Icons.ContainsKey(x)).Distinct().ToList();
+            return Task.WhenAll(Batches(missing).Select(async ids =>
+            {
                 try
                 {
                     var icons = await Http.GetJson<ApiArrayResponse<GameIconEntry>>($"https://thumbnails.roblox.com/v1/games/icons?universeIds={ids}&returnPolicy=PlaceHolder&size=256x256&format=Png&isCircular=false");
 
-                    foreach (var icon in icons.Data)
+                    lock (Icons)
                     {
-                        if (Cache.TryGetValue(icon.TargetId, out var info) && icon.ImageUrl is not null)
-                            info.IconUrl = icon.ImageUrl;
+                        foreach (var icon in icons.Data)
+                        {
+                            if (icon.ImageUrl is { Length: > 0 })
+                                Icons[icon.TargetId] = icon.ImageUrl;
+                        }
                     }
                 }
                 catch (Exception ex)
                 {
                     App.Logger.WriteException("GameInfoCache::Icons", ex);
                 }
-            }
+            }));
+        }
+
+        public static Task Fetch(IEnumerable<long> universeIds)
+        {
+            var list = universeIds.ToList();
+            return Task.WhenAll(FetchDetails(list), FetchIcons(list));
+        }
+
+        private static IEnumerable<string> Batches(List<long> ids)
+        {
+            for (int i = 0; i < ids.Count; i += 50)
+                yield return string.Join(',', ids.Skip(i).Take(50));
         }
     }
 }
