@@ -1438,7 +1438,7 @@ Roblox의 파일을 사용 중인 프로그램을 모두 종료하고, 다시 �
     <value>감자 모드</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>감자 그래픽</value>
+    <value>다크 감자 그래픽</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>FPS 무제한</value>
@@ -1568,5 +1568,8 @@ Roblox의 파일을 사용 중인 프로그램을 모두 종료하고, 다시 �
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>개발 버전: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>활성화하면 일부 게임을 플레이할 수 없게 될 수 있습니다</value>
   </data>
 </root>

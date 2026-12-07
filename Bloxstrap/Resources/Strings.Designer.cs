@@ -3710,7 +3710,16 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Potato graphics.
+        ///   Looks up a localized string similar to Can make some games unplayable when enabled.
+        /// </summary>
+        public static string Fullstrap_Perf_PotatoGraphicsHint {
+            get {
+                return ResourceManager.GetString("Fullstrap.Perf.PotatoGraphicsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dark potato graphics.
         /// </summary>
         public static string Fullstrap_Perf_PotatoGraphics {
             get {

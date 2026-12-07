@@ -1432,7 +1432,7 @@ Fullstrap ถูกติดตั้งที่ "{1}"</value>
     <value>โหมดมันฝรั่ง</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>กราฟิกมันฝรั่ง</value>
+    <value>กราฟิกมันฝรั่งมืด</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>FPS ไม่จำกัด</value>
@@ -1562,5 +1562,8 @@ Fullstrap ถูกติดตั้งที่ "{1}"</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>เวอร์ชันพัฒนา: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>อาจทำให้บางเกมเล่นไม่ได้เมื่อเปิดใช้งาน</value>
   </data>
 </root>

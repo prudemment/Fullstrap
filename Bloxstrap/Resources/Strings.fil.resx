@@ -1434,7 +1434,7 @@ Isarado muna ang kahit anong application na maaaring gamitin ang mga file ng Rob
     <value>Potato mode</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>Potato graphics</value>
+    <value>Dark potato graphics</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>Walang limitasyong FPS</value>
@@ -1564,5 +1564,8 @@ Isarado muna ang kahit anong application na maaaring gamitin ang mga file ng Rob
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Bersyon sa pag-develop: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>Maaaring hindi malaro ang ilang laro kapag naka-enable</value>
   </data>
 </root>

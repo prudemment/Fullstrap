@@ -1437,7 +1437,7 @@ Luk alle programmer, der kan bruge Roblox's filer, og relancering.</value>
     <value>Kartoffeltilstand</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>Kartoffelgrafik</value>
+    <value>Mørk kartoffelgrafik</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>Ubegrænset FPS</value>
@@ -1567,5 +1567,8 @@ Luk alle programmer, der kan bruge Roblox's filer, og relancering.</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Udviklingsversion: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>Kan gøre nogle spil uspillelige, når den er slået til</value>
   </data>
 </root>

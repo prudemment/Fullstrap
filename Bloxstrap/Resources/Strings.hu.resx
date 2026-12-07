@@ -1452,7 +1452,7 @@ Ha nem, jelentsd ezt a kivételt a fork karbantartóinak. Ne jelentsd a Fullstra
     <value>Krumpli mód</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>Krumpli grafika</value>
+    <value>Sötét krumpli grafika</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>Korlátlan FPS</value>
@@ -1582,5 +1582,8 @@ Ha nem, jelentsd ezt a kivételt a fork karbantartóinak. Ne jelentsd a Fullstra
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Fejlesztői verzió: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>Bekapcsolva egyes játékokat játszhatatlanná tehet</value>
   </data>
 </root>

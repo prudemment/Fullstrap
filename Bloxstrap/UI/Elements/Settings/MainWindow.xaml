@@ -77,7 +77,9 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <ui:Breadcrumb Grid.Row="0" Margin="0,0,0,5" Navigation="{Binding ElementName=RootNavigation}" />
+                <Border Grid.Row="0" Margin="0,0,14,12" Padding="0,2,0,10" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource ControlElevationBorderBrush}">
+                    <TextBlock x:Name="PageTitle" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                </Border>
                 <Frame x:Name="RootFrame" Grid.Row="1" />
             </Grid>
         </Grid>

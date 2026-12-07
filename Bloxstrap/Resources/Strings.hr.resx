@@ -1436,7 +1436,7 @@ Prebacivanje na zadani {1}.</value>
     <value>Način krumpira</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>Grafika krumpira</value>
+    <value>Tamna grafika krumpira</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>Neograničen FPS</value>
@@ -1566,5 +1566,8 @@ Prebacivanje na zadani {1}.</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Razvojna verzija: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>Može neke igre učiniti neigrivima kada je uključeno</value>
   </data>
 </root>

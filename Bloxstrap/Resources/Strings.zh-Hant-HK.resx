@@ -1450,7 +1450,7 @@ Fullstrap 的安裝位置為「{1}」。</value>
     <value>薯仔模式</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>薯仔畫質</value>
+    <value>暗黑薯仔畫質</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>無限 FPS</value>
@@ -1580,5 +1580,8 @@ Fullstrap 的安裝位置為「{1}」。</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>開發版本：{0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>啟用後可能令部分遊戲無法遊玩</value>
   </data>
 </root>

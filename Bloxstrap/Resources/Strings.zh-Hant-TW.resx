@@ -1451,7 +1451,7 @@ Fullstrap 安裝位置為「{1}」。</value>
     <value>馬鈴薯模式</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>馬鈴薯畫質</value>
+    <value>暗黑馬鈴薯畫質</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>無限 FPS</value>
@@ -1581,5 +1581,8 @@ Fullstrap 安裝位置為「{1}」。</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>開發版本：{0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>啟用後可能導致部分遊戲無法遊玩</value>
   </data>
 </root>

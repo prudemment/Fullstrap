@@ -1438,7 +1438,7 @@ Setat implicit la {1}.</value>
     <value>Modul cartof</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>Grafică de cartof</value>
+    <value>Grafică de cartof întunecată</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>FPS nelimitat</value>
@@ -1568,5 +1568,8 @@ Setat implicit la {1}.</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Versiune de dezvoltare: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>Poate face unele jocuri de nejucat când este activat</value>
   </data>
 </root>

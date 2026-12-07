@@ -1451,7 +1451,7 @@ Ovo može, ali i ne mora biti problem Fullstrapa. Da biste saznali, pogledajte [
     <value>Krompir mod</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>Krompir grafika</value>
+    <value>Mračna krompir grafika</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>Neograničen FPS</value>
@@ -1581,5 +1581,8 @@ Ovo može, ali i ne mora biti problem Fullstrapa. Da biste saznali, pogledajte [
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Razvojna verzija: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>Može neke igre učiniti neigrivim kada je uključeno</value>
   </data>
 </root>

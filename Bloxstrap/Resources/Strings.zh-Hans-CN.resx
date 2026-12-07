@@ -1468,7 +1468,7 @@ Fullstrap 的安装根目录为「{1}」。</value>
     <value>土豆模式</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>土豆画质</value>
+    <value>暗黑土豆画质</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>无限 FPS</value>
@@ -1598,5 +1598,8 @@ Fullstrap 的安装根目录为「{1}」。</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>开发版本：{0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>启用后可能导致部分游戏无法游玩</value>
   </data>
 </root>

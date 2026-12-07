@@ -1438,7 +1438,7 @@ Revertendo para {1}.</value>
     <value>Modo batata</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>Gráficos de batata</value>
+    <value>Gráficos de batata escuros</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>FPS ilimitado</value>
@@ -1568,5 +1568,8 @@ Revertendo para {1}.</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Versão de desenvolvimento: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>Pode tornar alguns jogos injogáveis quando ativado</value>
   </data>
 </root>

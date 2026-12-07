@@ -1440,7 +1440,7 @@ Default {1} par ja raha hai.</value>
     <value>पोटैटो मोड</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>पोटैटो ग्राफ़िक्स</value>
+    <value>डार्क पोटैटो ग्राफ़िक्स</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>असीमित FPS</value>
@@ -1570,5 +1570,8 @@ Default {1} par ja raha hai.</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>डेवलपमेंट संस्करण: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>चालू होने पर कुछ गेम खेलने लायक नहीं रह सकते</value>
   </data>
 </root>

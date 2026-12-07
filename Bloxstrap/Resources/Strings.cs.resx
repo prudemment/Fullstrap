@@ -1438,7 +1438,7 @@ Používám motiv {1}.</value>
     <value>Bramborový režim</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>Bramborová grafika</value>
+    <value>Temná bramborová grafika</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>Neomezené FPS</value>
@@ -1568,5 +1568,8 @@ Používám motiv {1}.</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Vývojová verze: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>Po zapnutí mohou být některé hry nehratelné</value>
   </data>
 </root>

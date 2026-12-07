@@ -1439,7 +1439,7 @@ Ir nepieciešama vismaz 5GB brīvas krātuves vietas priekš šīs iespējas.</v
     <value>Kartupeļu režīms</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>Kartupeļu grafika</value>
+    <value>Tumša kartupeļu grafika</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>Neierobežots FPS</value>
@@ -1569,5 +1569,8 @@ Ir nepieciešama vismaz 5GB brīvas krātuves vietas priekš šīs iespējas.</v
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Izstrādes versija: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>Ieslēdzot dažas spēles var kļūt nespēlējamas</value>
   </data>
 </root>

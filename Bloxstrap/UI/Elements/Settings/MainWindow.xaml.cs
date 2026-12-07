@@ -36,7 +36,17 @@ namespace Bloxstrap.UI.Elements.Settings
             if (showAlreadyRunningWarning)
                 ShowAlreadyRunningSnackbar();
 
+            RootNavigation.Navigated += (_, _) => UpdatePageTitle();
+            Loaded += (_, _) => UpdatePageTitle();
+
             LoadState();
+        }
+
+        // name of the current page, shown in the top bar
+        private void UpdatePageTitle()
+        {
+            if (RootNavigation.Current?.Content is string title)
+                PageTitle.Text = title;
         }
 
         public void LoadState()

@@ -8,7 +8,7 @@
       Scrollable="True">
     <StackPanel Margin="0,0,14,14">
         <TextBlock Text="{x:Static resources:Strings.Fullstrap_Perf_PotatoSection}" FontSize="20" FontWeight="Medium" Margin="0,0,0,4" />
-        <controls:OptionControl Header="{x:Static resources:Strings.Fullstrap_Perf_PotatoGraphics}">
+        <controls:OptionControl Header="{x:Static resources:Strings.Fullstrap_Perf_PotatoGraphics}" Description="{x:Static resources:Strings.Fullstrap_Perf_PotatoGraphicsHint}">
             <ui:ToggleSwitch IsChecked="{Binding PotatoMode, Mode=TwoWay}" />
         </controls:OptionControl>
         <TextBlock Text="FPS" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />

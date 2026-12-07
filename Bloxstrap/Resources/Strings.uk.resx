@@ -1452,7 +1452,7 @@ Fullstrap було встановлено в "{1}".</value>
     <value>Режим «картоплі»</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>Графіка «картопля»</value>
+    <value>Темна графіка «картопля»</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>Необмежений FPS</value>
@@ -1582,5 +1582,8 @@ Fullstrap було встановлено в "{1}".</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Версія розробки: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>Після ввімкнення деякі ігри можуть стати неграбельними</value>
   </data>
 </root>

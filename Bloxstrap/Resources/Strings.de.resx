@@ -1438,7 +1438,7 @@ Es wurde automatisch {1} ausgewählt.</value>
     <value>Kartoffelmodus</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>Kartoffelgrafik</value>
+    <value>Dunkle Kartoffelgrafik</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>Unbegrenzte FPS</value>
@@ -1568,5 +1568,8 @@ Es wurde automatisch {1} ausgewählt.</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Entwicklungsversion: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>Kann einige Spiele unspielbar machen, wenn aktiviert</value>
   </data>
 </root>

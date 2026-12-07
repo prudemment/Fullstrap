@@ -1437,7 +1437,7 @@
     <value>حالت سیب‌زمینی</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>گرافیک سیب‌زمینی</value>
+    <value>گرافیک تاریک سیب‌زمینی</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>FPS نامحدود</value>
@@ -1567,5 +1567,8 @@
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>نسخه توسعه: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>ممکن است در صورت فعال بودن، برخی بازی‌ها غیرقابل بازی شوند</value>
   </data>
 </root>

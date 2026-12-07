@@ -1436,7 +1436,7 @@ Fullstrap был установлен в "{1}".</value>
     <value>Режим «картошка»</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>Графика «картошка»</value>
+    <value>Тёмная графика «картошка»</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>Неограниченный FPS</value>
@@ -1566,5 +1566,8 @@ Fullstrap был установлен в "{1}".</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Версия разработки: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>При включении некоторые игры могут стать неиграбельными</value>
   </data>
 </root>

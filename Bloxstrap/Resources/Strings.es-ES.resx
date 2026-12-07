@@ -1438,7 +1438,7 @@ Revirtiendo al tema {1}.</value>
     <value>Modo patata</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>Gráficos patata</value>
+    <value>Gráficos patata oscuros</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>FPS ilimitados</value>
@@ -1568,5 +1568,8 @@ Revirtiendo al tema {1}.</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Versión de desarrollo: {0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>Puede hacer que algunos juegos sean injugables al activarlo</value>
   </data>
 </root>

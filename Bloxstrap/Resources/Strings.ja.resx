@@ -1446,7 +1446,7 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
     <value>ポテトモード</value>
   </data>
   <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
-    <value>ポテト画質</value>
+    <value>ダークポテト画質</value>
   </data>
   <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
     <value>FPS無制限</value>
@@ -1576,5 +1576,8 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>開発バージョン：{0}</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphicsHint" xml:space="preserve">
+    <value>有効にすると、一部のゲームがプレイできなくなる場合があります</value>
   </data>
 </root>
