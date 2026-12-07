@@ -1408,9 +1408,6 @@ Predefinito a {1}.</value>
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Prestazioni</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>Cronologia</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>Salva e avvia Roblox</value>
   </data>
@@ -1534,23 +1531,8 @@ Predefinito a {1}.</value>
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping non disponibile</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Tempo di gioco per gioco</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>Aggiorna</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Cancella tutto</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Tempo di gioco</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Sessioni recenti</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Cancellare tutta la cronologia e il tempo di gioco?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>Gioco {0}</value>

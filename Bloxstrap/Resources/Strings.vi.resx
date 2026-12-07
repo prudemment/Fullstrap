@@ -1409,9 +1409,6 @@ Mặc định về {1}.</value>
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Hiệu năng</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>Lịch sử</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>Lưu và khởi chạy Roblox</value>
   </data>
@@ -1535,23 +1532,8 @@ Mặc định về {1}.</value>
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Không có Ping</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Thời gian chơi theo trò chơi</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>Làm mới</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Xoá tất cả</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Thời gian chơi</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Phiên chơi gần đây</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Xoá toàn bộ lịch sử và thời gian chơi?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>Trò chơi {0}</value>

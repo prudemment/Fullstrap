@@ -1401,9 +1401,6 @@ Fullstrap ถูกติดตั้งที่ "{1}"</value>
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>ประสิทธิภาพ</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>ประวัติ</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>บันทึกและเปิด Roblox</value>
   </data>
@@ -1527,23 +1524,8 @@ Fullstrap ถูกติดตั้งที่ "{1}"</value>
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>ไม่สามารถวัด Ping ได้</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>เวลาเล่นแยกตามเกม</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>รีเฟรช</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>ล้างทั้งหมด</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>เวลาเล่น</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>เซสชันล่าสุด</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>ล้างประวัติและเวลาเล่นทั้งหมดใช่หรือไม่</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>เกม {0}</value>

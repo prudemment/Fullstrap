@@ -56,7 +56,6 @@
                     <ui:NavigationItem Content="{x:Static resources:Strings.Fullstrap_Nav_Home}" PageType="{x:Type pages:HomePage}" Icon="Home24" Tag="home" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Fullstrap_Nav_Bootstrappers}" PageType="{x:Type pages:HubPage}" Icon="Briefcase24" Tag="hub" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Fullstrap_Nav_Performance}" PageType="{x:Type pages:PerformancePage}" Icon="TopSpeed24" Tag="performance" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Fullstrap_Nav_History}" PageType="{x:Type pages:HistoryPage}" Icon="History24" Tag="history" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Integrations_Title}" PageType="{x:Type pages:IntegrationsPage}" Icon="Add28" Tag="integrations" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Mods_Title}" PageType="{x:Type pages:ModsPage}" Icon="WrenchScrewdriver20" Tag="mods" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlags_Title}" PageType="{x:Type pages:FastFlagsPage}" Icon="Flag24" Tag="fastflags" />

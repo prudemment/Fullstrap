@@ -125,4 +125,17 @@
     </EmbeddedResource>
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Remove="UI\Elements\Settings\Pages\HistoryPage.xaml.cs" />
+    <Compile Remove="UI\ViewModels\Settings\HistoryViewModel.cs" />
+    <Compile Remove="UI\Elements\Settings\Pages\BootstrapperPage.xaml.cs" />
+    <Compile Remove="UI\ViewModels\Settings\BehaviourViewModel.cs" />
+    <Compile Remove="Fullstrap\FrameStats.cs" />
+    <Compile Remove="Fullstrap\PresentTracer.cs" />
+    <Compile Remove="Fullstrap\FpsPermission.cs" />
+    <Compile Remove="Fullstrap\DisplayResolution.cs" />
+    <Page Remove="UI\Elements\Settings\Pages\HistoryPage.xaml" />
+    <Page Remove="UI\Elements\Settings\Pages\BootstrapperPage.xaml" />
+  </ItemGroup>
+
 </Project>

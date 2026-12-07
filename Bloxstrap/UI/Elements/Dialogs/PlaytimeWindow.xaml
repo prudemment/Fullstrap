@@ -1,0 +1,55 @@
+<base:WpfUiWindow x:Class="Bloxstrap.UI.Elements.Dialogs.PlaytimeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:base="clr-namespace:Bloxstrap.UI.Elements.Base"
+        xmlns:resources="clr-namespace:Bloxstrap.Resources"
+        Title="{x:Static resources:Strings.Fullstrap_History_Playtime}"
+        MinWidth="640"
+        MinHeight="460"
+        Width="820"
+        Height="540"
+        Background="{ui:ThemeResource ApplicationBackgroundBrush}"
+        ExtendsContentIntoTitleBar="True"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Padding="8" Title="{x:Static resources:Strings.Fullstrap_History_Playtime}" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" Icon="pack://application:,,,/App.ico" />
+
+        <StackPanel Grid.Row="1" Margin="16,12,16,0" Orientation="Horizontal">
+            <TextBlock VerticalAlignment="Center" Margin="0,0,10,0" Text="{x:Static resources:Strings.Fullstrap_Playtime_Since}" FontSize="14" />
+            <ComboBox Width="180" ItemsSource="{Binding Ranges, Mode=OneTime}" SelectedItem="{Binding SelectedRange, Mode=TwoWay}" DisplayMemberPath="Label" />
+        </StackPanel>
+
+        <Grid Grid.Row="2" Margin="16">
+            <TextBlock Visibility="{Binding EmptyVisibility, Mode=OneWay}" Text="{x:Static resources:Strings.Fullstrap_Playtime_NoData}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <ScrollViewer Visibility="{Binding ChartVisibility, Mode=OneWay}" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding Columns}" VerticalAlignment="Bottom">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Width="104" Margin="0,0,10,0">
+                                <Grid Height="244">
+                                    <StackPanel VerticalAlignment="Bottom">
+                                        <TextBlock Text="{Binding Label, Mode=OneTime}" FontSize="12" HorizontalAlignment="Center" Margin="0,0,0,4" />
+                                        <Border Width="52" Height="{Binding BarHeight, Mode=OneTime}" CornerRadius="4,4,0,0" Background="#A8A8A8" />
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Margin="0,6,0,0" Text="{Binding Name, Mode=OneTime}" ToolTip="{Binding Name, Mode=OneTime}" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="34" HorizontalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</base:WpfUiWindow>

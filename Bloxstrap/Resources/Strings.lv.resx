@@ -1408,9 +1408,6 @@ Ir nepieciešama vismaz 5GB brīvas krātuves vietas priekš šīs iespējas.</v
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Veiktspēja</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>Vēsture</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>Saglabāt un palaist Roblox</value>
   </data>
@@ -1534,23 +1531,8 @@ Ir nepieciešama vismaz 5GB brīvas krātuves vietas priekš šīs iespējas.</v
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping nav pieejams</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Spēles laiks katrā spēlē</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>Atsvaidzināt</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Notīrīt visu</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Spēles laiks</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Pēdējās sesijas</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Notīrīt visu vēsturi un spēles laiku?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>Spēle {0}</value>

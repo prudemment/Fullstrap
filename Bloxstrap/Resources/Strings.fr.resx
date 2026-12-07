@@ -1406,9 +1406,6 @@ Retour à la valeur par défaut {1}.</value>
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Performance</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>Historique</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>Sauvegarder et lancer Roblox</value>
   </data>
@@ -1532,23 +1529,8 @@ Retour à la valeur par défaut {1}.</value>
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping indisponible</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Temps de jeu par jeu</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>Actualiser</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Tout effacer</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Temps de jeu</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Dernières parties</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Effacer tout l'historique et le temps de jeu ?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>Jeu {0}</value>

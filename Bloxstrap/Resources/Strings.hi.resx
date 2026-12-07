@@ -1409,9 +1409,6 @@ Default {1} par ja raha hai.</value>
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>परफॉर्मेंस</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>हिस्ट्री</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>सेव करें और Roblox लॉन्च करें</value>
   </data>
@@ -1535,23 +1532,8 @@ Default {1} par ja raha hai.</value>
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping उपलब्ध नहीं है</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>प्रति गेम खेलने का समय</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>रीफ़्रेश करें</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>सब साफ़ करें</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>खेलने का समय</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>हाल के सेशन</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>सारी हिस्ट्री और खेलने का समय साफ़ करें?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>गेम {0}</value>

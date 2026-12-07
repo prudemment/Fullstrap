@@ -1419,9 +1419,6 @@ Fullstrap 的安裝位置為「{1}」。</value>
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>效能</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>歷史記錄</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>儲存並啟動 Roblox</value>
   </data>
@@ -1545,23 +1542,8 @@ Fullstrap 的安裝位置為「{1}」。</value>
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping 不可用</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>各遊戲的遊玩時間</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>重新整理</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>全部清除</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>遊玩時間</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>最近的遊戲記錄</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>是否清除所有歷史記錄及遊玩時間？</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>遊戲 {0}</value>

@@ -1421,9 +1421,6 @@ Fullstrap було встановлено в "{1}".</value>
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Продуктивність</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>Історія</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>Зберегти й запустити Roblox</value>
   </data>
@@ -1547,23 +1544,8 @@ Fullstrap було встановлено в "{1}".</value>
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping недоступний</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Час гри за іграми</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>Оновити</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Очистити все</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Час гри</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Останні сеанси</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Очистити всю історію та час гри?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>Гра {0}</value>

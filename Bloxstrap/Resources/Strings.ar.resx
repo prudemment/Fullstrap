@@ -1408,9 +1408,6 @@
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>الأداء</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>السجل</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>حفظ وتشغيل Roblox</value>
   </data>
@@ -1534,23 +1531,8 @@
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping غير متاح</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>وقت اللعب لكل لعبة</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>إعادة تحميل</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>مسح الكل</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>وقت اللعب</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>الجلسات الأخيرة</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>هل تريد مسح كل السجل ووقت اللعب؟</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>اللعبة {0}</value>

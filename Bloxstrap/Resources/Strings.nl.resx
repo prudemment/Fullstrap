@@ -1406,9 +1406,6 @@ Word ingesteld op de standaard {1}.</value>
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Prestaties</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>Geschiedenis</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>Opslaan en Roblox starten</value>
   </data>
@@ -1532,23 +1529,8 @@ Word ingesteld op de standaard {1}.</value>
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping niet beschikbaar</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Speeltijd per spel</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>Vernieuwen</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Alles wissen</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Speeltijd</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Recente sessies</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Alle geschiedenis en speeltijd wissen?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>Spel {0}</value>

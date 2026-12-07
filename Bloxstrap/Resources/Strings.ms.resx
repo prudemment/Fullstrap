@@ -1412,9 +1412,6 @@ Ini mungkin atau mungkin bukan masalah Fullstrap. Untuk mengetahuinya, lihat [ha
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Prestasi</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>Sejarah</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>Simpan dan lancarkan Roblox</value>
   </data>
@@ -1538,23 +1535,8 @@ Ini mungkin atau mungkin bukan masalah Fullstrap. Untuk mengetahuinya, lihat [ha
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping tidak tersedia</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Masa bermain bagi setiap permainan</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>Muat semula</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Kosongkan semua</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Masa bermain</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Sesi terkini</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Kosongkan semua sejarah dan masa bermain?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>Permainan {0}</value>

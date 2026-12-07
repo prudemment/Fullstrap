@@ -1415,9 +1415,6 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>パフォーマンス</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>履歴</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>保存してRobloxを起動</value>
   </data>
@@ -1541,23 +1538,8 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Pingを利用できません</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>ゲームごとのプレイ時間</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>再読み込み</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>すべて消去</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>プレイ時間</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>最近のセッション</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>履歴とプレイ時間をすべて消去しますか？</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>ゲーム {0}</value>

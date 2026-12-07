@@ -1421,9 +1421,6 @@ Ha nem, jelentsd ezt a kivételt a fork karbantartóinak. Ne jelentsd a Fullstra
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Teljesítmény</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>Előzmények</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>Mentés és a Roblox indítása</value>
   </data>
@@ -1547,23 +1544,8 @@ Ha nem, jelentsd ezt a kivételt a fork karbantartóinak. Ne jelentsd a Fullstra
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>A Ping nem érhető el</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Játékidő játékonként</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>Frissítés</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Összes törlése</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Játékidő</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Legutóbbi munkamenetek</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Törlöd az összes előzményt és játékidőt?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>{0}. játék</value>

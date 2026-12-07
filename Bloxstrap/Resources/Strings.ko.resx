@@ -1407,9 +1407,6 @@ Roblox의 파일을 사용 중인 프로그램을 모두 종료하고, 다시 �
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>성능</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>기록</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>저장하고 Roblox 실행</value>
   </data>
@@ -1533,23 +1530,8 @@ Roblox의 파일을 사용 중인 프로그램을 모두 종료하고, 다시 �
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping 사용 불가</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>게임별 플레이 시간</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>새로 고침</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>모두 지우기</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>플레이 시간</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>최근 세션</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>모든 기록과 플레이 시간을 지우시겠습니까?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>게임 {0}</value>

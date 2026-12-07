@@ -1388,9 +1388,6 @@ Defaulting to {1}.</value>
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Performance</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>History</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>Save and launch Roblox</value>
   </data>
@@ -1514,23 +1511,8 @@ Defaulting to {1}.</value>
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping unavailable</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Playtime per game</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>Refresh</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Clear all</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Playtime</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Recent sessions</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Clear all history and playtime?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>Game {0}</value>
@@ -1567,5 +1549,44 @@ Defaulting to {1}.</value>
   </data>
   <data name="Fullstrap.About.DevVersion" xml:space="preserve">
     <value>Development version: {0}</value>
+  </data>
+  <data name="Fullstrap.Home.RecentlyPlayed" xml:space="preserve">
+    <value>Recently played</value>
+  </data>
+  <data name="Fullstrap.Home.Playtime" xml:space="preserve">
+    <value>Playtime &gt;</value>
+  </data>
+  <data name="Fullstrap.Home.Play" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="Fullstrap.Home.NoGames" xml:space="preserve">
+    <value>No games played recently.</value>
+  </data>
+  <data name="Fullstrap.Playtime.Since" xml:space="preserve">
+    <value>Since</value>
+  </data>
+  <data name="Fullstrap.Playtime.Range24h" xml:space="preserve">
+    <value>24 hours</value>
+  </data>
+  <data name="Fullstrap.Playtime.Range48h" xml:space="preserve">
+    <value>48 hours</value>
+  </data>
+  <data name="Fullstrap.Playtime.Range1w" xml:space="preserve">
+    <value>1 week</value>
+  </data>
+  <data name="Fullstrap.Playtime.Range1m" xml:space="preserve">
+    <value>1 month</value>
+  </data>
+  <data name="Fullstrap.Playtime.Range6m" xml:space="preserve">
+    <value>6 months</value>
+  </data>
+  <data name="Fullstrap.Playtime.Range1y" xml:space="preserve">
+    <value>1 year</value>
+  </data>
+  <data name="Fullstrap.Playtime.RangeAll" xml:space="preserve">
+    <value>All time</value>
+  </data>
+  <data name="Fullstrap.Playtime.NoData" xml:space="preserve">
+    <value>No playtime recorded for this period.</value>
   </data>
 </root>

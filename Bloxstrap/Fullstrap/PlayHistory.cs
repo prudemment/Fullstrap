@@ -17,7 +17,7 @@ namespace Bloxstrap.Fullstrap
 
     public static class PlayHistory
     {
-        public const int MaxSessions = 200;
+        public const int MaxSessions = 5000;
 
         private static readonly object Sync = new();
 

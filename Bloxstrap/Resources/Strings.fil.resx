@@ -1403,9 +1403,6 @@ Isarado muna ang kahit anong application na maaaring gamitin ang mga file ng Rob
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Performance</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>History</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>I-save at ilunsad ang Roblox</value>
   </data>
@@ -1529,23 +1526,8 @@ Isarado muna ang kahit anong application na maaaring gamitin ang mga file ng Rob
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Hindi available ang Ping</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Oras ng paglalaro bawat laro</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>I-refresh</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Burahin lahat</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Oras ng paglalaro</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Mga kamakailang session</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Burahin ang buong history at oras ng paglalaro?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>Laro {0}</value>

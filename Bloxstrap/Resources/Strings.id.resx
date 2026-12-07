@@ -1407,9 +1407,6 @@ Beralih ke {1}.</value>
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Performa</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>Riwayat</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>Simpan dan luncurkan Roblox</value>
   </data>
@@ -1533,23 +1530,8 @@ Beralih ke {1}.</value>
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping tidak tersedia</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Waktu bermain per game</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>Segarkan</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Hapus semua</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Waktu bermain</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Sesi terbaru</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Hapus semua riwayat dan waktu bermain?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>Game {0}</value>

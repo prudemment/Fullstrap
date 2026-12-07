@@ -1406,9 +1406,6 @@
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>عملکرد</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>تاریخچه</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>ذخیره و اجرای Roblox</value>
   </data>
@@ -1532,23 +1529,8 @@
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping در دسترس نیست</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>زمان بازی برای هر بازی</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>تازه‌سازی</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>پاک کردن همه</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>زمان بازی</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>جلسه‌های اخیر</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>تمام تاریخچه و زمان بازی پاک شود؟</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>بازی {0}</value>

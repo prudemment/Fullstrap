@@ -1404,9 +1404,6 @@ Otomatiklen {1}'e alınılıyor.</value>
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Performans</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>Geçmiş</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>Kaydet ve Roblox'u başlat</value>
   </data>
@@ -1530,23 +1527,8 @@ Otomatiklen {1}'e alınılıyor.</value>
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping kullanılamıyor</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Oyun başına oynama süresi</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>Yenile</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Tümünü temizle</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Oynama süresi</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Son oturumlar</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Tüm geçmiş ve oynama süresi temizlensin mi?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>Oyun {0}</value>

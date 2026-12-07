@@ -3620,15 +3620,6 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to History.
-        /// </summary>
-        public static string Fullstrap_Nav_History {
-            get {
-                return ResourceManager.GetString("Fullstrap.Nav.History", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Save and launch Roblox.
         /// </summary>
         public static string Fullstrap_SaveAndLaunch {
@@ -3998,56 +3989,11 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Playtime per game.
-        /// </summary>
-        public static string Fullstrap_History_KeepPlaytime {
-            get {
-                return ResourceManager.GetString("Fullstrap.History.KeepPlaytime", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Refresh.
-        /// </summary>
-        public static string Fullstrap_History_Refresh {
-            get {
-                return ResourceManager.GetString("Fullstrap.History.Refresh", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Clear all.
-        /// </summary>
-        public static string Fullstrap_History_ClearAll {
-            get {
-                return ResourceManager.GetString("Fullstrap.History.ClearAll", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Playtime.
         /// </summary>
         public static string Fullstrap_History_Playtime {
             get {
                 return ResourceManager.GetString("Fullstrap.History.Playtime", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Recent sessions.
-        /// </summary>
-        public static string Fullstrap_History_LastSessions {
-            get {
-                return ResourceManager.GetString("Fullstrap.History.LastSessions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Clear all history and playtime?.
-        /// </summary>
-        public static string Fullstrap_History_ConfirmClear {
-            get {
-                return ResourceManager.GetString("Fullstrap.History.ConfirmClear", resourceCulture);
             }
         }
         
@@ -4156,6 +4102,123 @@ namespace Bloxstrap.Resources {
         public static string Fullstrap_About_DevVersion {
             get {
                 return ResourceManager.GetString("Fullstrap.About.DevVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recently played.
+        /// </summary>
+        public static string Fullstrap_Home_RecentlyPlayed {
+            get {
+                return ResourceManager.GetString("Fullstrap.Home.RecentlyPlayed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Playtime >.
+        /// </summary>
+        public static string Fullstrap_Home_Playtime {
+            get {
+                return ResourceManager.GetString("Fullstrap.Home.Playtime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Play.
+        /// </summary>
+        public static string Fullstrap_Home_Play {
+            get {
+                return ResourceManager.GetString("Fullstrap.Home.Play", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No games played recently..
+        /// </summary>
+        public static string Fullstrap_Home_NoGames {
+            get {
+                return ResourceManager.GetString("Fullstrap.Home.NoGames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Since.
+        /// </summary>
+        public static string Fullstrap_Playtime_Since {
+            get {
+                return ResourceManager.GetString("Fullstrap.Playtime.Since", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 24 hours.
+        /// </summary>
+        public static string Fullstrap_Playtime_Range24h {
+            get {
+                return ResourceManager.GetString("Fullstrap.Playtime.Range24h", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 48 hours.
+        /// </summary>
+        public static string Fullstrap_Playtime_Range48h {
+            get {
+                return ResourceManager.GetString("Fullstrap.Playtime.Range48h", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 week.
+        /// </summary>
+        public static string Fullstrap_Playtime_Range1w {
+            get {
+                return ResourceManager.GetString("Fullstrap.Playtime.Range1w", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 month.
+        /// </summary>
+        public static string Fullstrap_Playtime_Range1m {
+            get {
+                return ResourceManager.GetString("Fullstrap.Playtime.Range1m", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 6 months.
+        /// </summary>
+        public static string Fullstrap_Playtime_Range6m {
+            get {
+                return ResourceManager.GetString("Fullstrap.Playtime.Range6m", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 year.
+        /// </summary>
+        public static string Fullstrap_Playtime_Range1y {
+            get {
+                return ResourceManager.GetString("Fullstrap.Playtime.Range1y", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All time.
+        /// </summary>
+        public static string Fullstrap_Playtime_RangeAll {
+            get {
+                return ResourceManager.GetString("Fullstrap.Playtime.RangeAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No playtime recorded for this period..
+        /// </summary>
+        public static string Fullstrap_Playtime_NoData {
+            get {
+                return ResourceManager.GetString("Fullstrap.Playtime.NoData", resourceCulture);
             }
         }
     }

@@ -1420,9 +1420,6 @@ Ovo može, ali i ne mora biti problem Fullstrapa. Da biste saznali, pogledajte [
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Performanse</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>Historija</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>Sačuvaj i pokreni Roblox</value>
   </data>
@@ -1546,23 +1543,8 @@ Ovo može, ali i ne mora biti problem Fullstrapa. Da biste saznali, pogledajte [
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping nije dostupan</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Vrijeme igranja po igri</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>Osvježi</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Obriši sve</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Vrijeme igranja</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Nedavne sesije</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Obrisati svu historiju i vrijeme igranja?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>Igra {0}</value>

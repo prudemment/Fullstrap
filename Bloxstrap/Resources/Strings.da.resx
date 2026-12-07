@@ -1406,9 +1406,6 @@ Luk alle programmer, der kan bruge Roblox's filer, og relancering.</value>
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>Ydeevne</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>Historik</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>Gem og start Roblox</value>
   </data>
@@ -1532,23 +1529,8 @@ Luk alle programmer, der kan bruge Roblox's filer, og relancering.</value>
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping er ikke tilgængelig</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>Spilletid pr. spil</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>Genindlæs</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>Ryd alt</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>Spilletid</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>Seneste sessioner</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>Vil du rydde al historik og spilletid?</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>Spil {0}</value>

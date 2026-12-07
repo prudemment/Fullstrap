@@ -109,7 +109,7 @@ namespace Bloxstrap
                     Left = activity.TimeLeft ?? left
                 };
 
-                PlayHistory.Record(session, App.Settings.Prop.KeepGameHistory, App.Settings.Prop.KeepPlaytime);
+                PlayHistory.Record(session, true, true);
             }
             catch (Exception ex)
             {

@@ -1437,9 +1437,6 @@ Fullstrap 的安装根目录为「{1}」。</value>
   <data name="Fullstrap.Nav.Performance" xml:space="preserve">
     <value>性能</value>
   </data>
-  <data name="Fullstrap.Nav.History" xml:space="preserve">
-    <value>历史记录</value>
-  </data>
   <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
     <value>保存并启动 Roblox</value>
   </data>
@@ -1563,23 +1560,8 @@ Fullstrap 的安装根目录为「{1}」。</value>
   <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
     <value>Ping 不可用</value>
   </data>
-  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
-    <value>各游戏的游玩时长</value>
-  </data>
-  <data name="Fullstrap.History.Refresh" xml:space="preserve">
-    <value>刷新</value>
-  </data>
-  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
-    <value>全部清除</value>
-  </data>
   <data name="Fullstrap.History.Playtime" xml:space="preserve">
     <value>游玩时长</value>
-  </data>
-  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
-    <value>最近的游戏会话</value>
-  </data>
-  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
-    <value>是否清除所有历史记录和游玩时长？</value>
   </data>
   <data name="Fullstrap.History.Game" xml:space="preserve">
     <value>游戏 {0}</value>
