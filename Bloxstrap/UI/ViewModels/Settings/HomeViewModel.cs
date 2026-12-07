@@ -12,13 +12,15 @@ namespace Bloxstrap.UI.ViewModels.Settings
     public class RecentGameCard
     {
         private readonly long _placeId;
+        private readonly Action<long> _play;
 
-        public RecentGameCard(string name, string description, string iconUrl, long placeId)
+        public RecentGameCard(string name, string description, string iconUrl, long placeId, Action<long> play)
         {
             Name = name;
             Description = description;
             IconUrl = iconUrl;
             _placeId = placeId;
+            _play = play;
             PlayCommand = new RelayCommand(Play);
         }
 
@@ -33,7 +35,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
         private void Play()
         {
             if (_placeId > 0)
-                Utilities.ShellExecute($"roblox://experiences/start?placeId={_placeId}");
+                _play(_placeId);
         }
     }
 
@@ -46,6 +48,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
         public Visibility GamesVisibility => Games.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
 
         public Visibility EmptyVisibility => Games.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
+
+        public Action<long>? PlayRequested { get; set; }
 
         public ICommand OpenPlaytimeCommand => new RelayCommand(() => new PlaytimeWindow().ShowDialog());
 
@@ -67,7 +71,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
                         info?.Name is { Length: > 0 } name ? name : String.Format(Strings.Fullstrap_History_Game, game.UniverseId),
                         info?.Description ?? "",
                         info?.IconUrl ?? "",
-                        game.PlaceId > 0 ? game.PlaceId : info?.RootPlaceId ?? 0));
+                        game.PlaceId > 0 ? game.PlaceId : info?.RootPlaceId ?? 0,
+                        placeId => PlayRequested?.Invoke(placeId)));
                 }
 
                 OnPropertyChanged(nameof(GamesVisibility));

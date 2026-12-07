@@ -4142,6 +4142,15 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You have unsaved changes. Save them before launching?.
+        /// </summary>
+        public static string Fullstrap_Home_UnsavedBeforeLaunch {
+            get {
+                return ResourceManager.GetString("Fullstrap.Home.UnsavedBeforeLaunch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Since.
         /// </summary>
         public static string Fullstrap_Playtime_Since {

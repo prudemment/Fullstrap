@@ -51,6 +51,8 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
+            <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Width="1" HorizontalAlignment="Right" Margin="0,0,0,0" Background="{DynamicResource ControlElevationBorderBrush}" Panel.ZIndex="5" />
+
             <ui:NavigationFluent x:Name="RootNavigation" Grid.Row="1" Grid.Column="0" Margin="0,0,12,0" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0">
                 <ui:NavigationFluent.Items>
                     <ui:NavigationItem Content="{x:Static resources:Strings.Fullstrap_Nav_Home}" PageType="{x:Type pages:HomePage}" Icon="Home24" Tag="home" />
@@ -70,7 +72,7 @@
                 </ui:NavigationFluent.Footer>
             </ui:NavigationFluent>
 
-            <Grid Grid.Row="0" Grid.RowSpan="2" Grid.Column="1">
+            <Grid Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="12,0,0,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />

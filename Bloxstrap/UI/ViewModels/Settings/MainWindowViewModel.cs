@@ -23,6 +23,10 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public bool LaunchRequested { get; private set; }
 
+        public string? LaunchArguments { get; private set; }
+
+        public bool SkipUnsavedCheck { get; private set; }
+
         private Task _downloads = Task.CompletedTask;
 
         public bool TestModeEnabled
@@ -53,6 +57,33 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
             await _downloads;
 
+            LaunchRequested = true;
+            CloseWindow();
+        }
+
+        public async Task LaunchGame(long placeId)
+        {
+            if (App.FastFlags.Changed || FlagDraft.Pending || App.PendingSettingTasks.Any())
+            {
+                var result = Frontend.ShowMessageBox(Strings.Fullstrap_Home_UnsavedBeforeLaunch, MessageBoxImage.Warning, MessageBoxButton.YesNoCancel);
+
+                if (result == MessageBoxResult.Cancel || result == MessageBoxResult.None)
+                    return;
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    if (!Save())
+                        return;
+
+                    await _downloads;
+                }
+                else
+                {
+                    SkipUnsavedCheck = true;
+                }
+            }
+
+            LaunchArguments = $"roblox://experiences/start?placeId={placeId}";
             LaunchRequested = true;
             CloseWindow();
         }

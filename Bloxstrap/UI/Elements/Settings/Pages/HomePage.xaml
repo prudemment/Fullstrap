@@ -7,7 +7,13 @@
       Scrollable="True">
     <StackPanel Margin="0,0,14,14">
         <TextBlock Text="{x:Static resources:Strings.Fullstrap_Home_RecentlyPlayed}" FontSize="24" FontWeight="SemiBold" />
-        <ui:Button Appearance="Transparent" Padding="0,2" Margin="0,2,0,12" FontSize="14" Content="{x:Static resources:Strings.Fullstrap_Home_Playtime}" Command="{Binding OpenPlaytimeCommand, Mode=OneTime}" />
+        <Button Margin="0,2,0,12" FontSize="14" HorizontalAlignment="Left" Cursor="Hand" Focusable="False" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Content="{x:Static resources:Strings.Fullstrap_Home_Playtime}" Command="{Binding OpenPlaytimeCommand, Mode=OneTime}">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <ContentPresenter Margin="0,2" />
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
 
         <TextBlock Visibility="{Binding EmptyVisibility, Mode=OneWay}" Text="{x:Static resources:Strings.Fullstrap_Home_NoGames}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
 

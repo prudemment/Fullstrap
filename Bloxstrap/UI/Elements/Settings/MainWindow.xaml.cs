@@ -85,7 +85,7 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private void WpfUiWindow_Closing(object sender, CancelEventArgs e)
         {
-            if (App.FastFlags.Changed || FlagDraft.Pending || App.PendingSettingTasks.Any())
+            if (!_viewModel.SkipUnsavedCheck && (App.FastFlags.Changed || FlagDraft.Pending || App.PendingSettingTasks.Any()))
             {
                 var result = Frontend.ShowMessageBox(Strings.Menu_UnsavedChanges, MessageBoxImage.Warning, MessageBoxButton.YesNo);
 
@@ -111,7 +111,7 @@ namespace Bloxstrap.UI.Elements.Settings
             }
 
             if (_viewModel.LaunchRequested)
-                Process.Start(Paths.Process, "-player");
+                Process.Start(Paths.Process, _viewModel.LaunchArguments ?? "-player");
 
             App.SoftTerminate();
         }
