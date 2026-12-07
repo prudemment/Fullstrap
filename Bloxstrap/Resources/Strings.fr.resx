@@ -242,7 +242,7 @@
     <value>Fermer Roblox</value>
   </data>
   <data name="ContextMenu.CloseRobloxMessage" xml:space="preserve">
-    <value>Êtes-vous sûr de vouloir fermer Roblox? Cela forcera l'arrêt du processus.</value>
+    <value>Êtes-vous sûr de vouloir fermer Roblox ? Cela forcera l'arrêt du processus.</value>
   </data>
   <data name="ContextMenu.CopyDeeplinkInvite" xml:space="preserve">
     <value>Copier l'invitation deeplink</value>
@@ -257,8 +257,8 @@
     <value>Emplacement</value>
   </data>
   <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Emplacement : {0} 
-Cliquez pour plus d'information</value>
+    <value>Emplacement : {0}
+Cliquez pour plus d'informations</value>
   </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Connecté au serveur public</value>
@@ -439,7 +439,7 @@ Si ce n'est pas le cas, veuillez signaler cette exception via un [problème GitH
     <value>Doit être un fichier .ico multi-taille avec les dimensions de 16 à 128 px. Choisissez l'option "Custom" dans "Icône" pour l'utiliser.</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
-    <value>Icône Custom</value>
+    <value>Icône personnalisée</value>
   </data>
   <data name="Menu.Appearance.CustomisationTitle.Description" xml:space="preserve">
     <value>Le texte qui apparaît en tant que titre du bootstrapper.</value>
@@ -484,7 +484,7 @@ Si ce n'est pas le cas, veuillez signaler cette exception via un [problème GitH
     <value>Demande de confirmation lors du lancement d'une autre instance de Roblox</value>
   </data>
   <data name="Menu.Behaviour.Description" xml:space="preserve">
-    <value>Configure ce que Fullstrap doit faire en lançant Roblox.</value>
+    <value>Configurez ce que Fullstrap doit faire lors du lancement de Roblox.</value>
   </data>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Description" xml:space="preserve">
     <value>Roblox sera installé à neuf au prochain démarrage.</value>
@@ -644,7 +644,7 @@ Sélectionner 'Non' ignorera cet avertissement et continuera l'installation.</va
     <value>Configurer des fonctionnalités supplémentaires à utiliser avec Roblox.</value>
   </data>
   <data name="Menu.Integrations.DesktopApp.Description" xml:space="preserve">
-    <value>Roblox va complètement fermer quand vous quittez un jeu au lieu de retourner à l'application. [Va casser certaines choses!]({0})</value>
+    <value>Roblox se fermera complètement quand vous quittez un jeu, au lieu de retourner à l'application. [Peut casser certaines choses !]({0})</value>
   </data>
   <data name="Menu.Integrations.DesktopApp.Title" xml:space="preserve">
     <value>Ne pas quitter vers l'application</value>
@@ -659,7 +659,7 @@ Sélectionner 'Non' ignorera cet avertissement et continuera l'installation.</va
     <value>Cette fonctionnalité nécessite que le suivi d'activité soit activé et que l'application Discord soit installée et en cours d'exécution. [En savoir plus]({0}).</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Description" xml:space="preserve">
-    <value>Le jeu Roblox auquel vous jouez sera affiché sur votre profil Discord. [Ne fonctionne pas?]({0})</value>
+    <value>Le jeu Roblox auquel vous jouez sera affiché sur votre profil Discord. [Ça ne fonctionne pas ?]({0})</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Title" xml:space="preserve">
     <value>Afficher l'activité de jeu</value>
@@ -690,7 +690,7 @@ Sélectionner 'Non' ignorera cet avertissement et continuera l'installation.</va
     <value>Retirer la police d'écriture appliquée</value>
   </data>
   <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Utiliser une police d'écriture customisée</value>
+    <value>Utiliser une police d'écriture personnalisée</value>
   </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Gérez vos mods pour Roblox ici.</value>
@@ -711,13 +711,13 @@ Sélectionner 'Non' ignorera cet avertissement et continuera l'installation.</va
     <value>Curseur de la souris</value>
   </data>
   <data name="Menu.Mods.Presets.OldAvatarEditor.Description" xml:space="preserve">
-    <value>Remplacez l'ancien arrière-plan de l'éditeur d'avatar par celui utilisé dans l'appli Roblox avant 2020.</value>
+    <value>Rétablit l'ancien arrière-plan de l'éditeur d'avatar, utilisé dans l'appli Roblox avant 2020.</value>
   </data>
   <data name="Menu.Mods.Presets.OldAvatarEditor.Title" xml:space="preserve">
     <value>Utiliser l'ancien arrière-plan de l'éditeur d'avatar</value>
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Description" xml:space="preserve">
-    <value>Une tentative pour remplacer approximativement les sons de personnage par ceux utilisés avant 2014.</value>
+    <value>Tente de rétablir approximativement les sons de personnage utilisés avant 2014.</value>
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Émuler les anciens sons de personnage</value>
@@ -780,10 +780,10 @@ Sélectionner 'Non' ignorera cet avertissement et continuera l'installation.</va
     <value>Niveau 3 (Plus haut)</value>
   </data>
   <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Fullstrap est incapable de télécharger Roblox</value>
+    <value>Fullstrap n'arrive pas à télécharger Roblox</value>
   </data>
   <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox ne peut pas être téléchargé actuellement. Veuillez lire la page d'aide suivante pour plus d'informations: {0}</value>
+    <value>Roblox ne peut pas être téléchargé actuellement. Veuillez lire la page d'aide suivante pour plus d'informations : {0}</value>
     <comment>{0} is a URL</comment>
   </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
@@ -810,7 +810,7 @@ Sélectionner 'Non' ignorera cet avertissement et continuera l'installation.</va
     <value>Automatique</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
-    <value>Système par défaut</value>
+    <value>Par défaut du système</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
     <value>L'entrée pour '{0}' n'est pas valide car le filtre de lieu n'est pas formaté correctement.</value>
@@ -1038,7 +1038,7 @@ Veuillez supprimer manuellement Fullstrap.exe de l'emplacement d'installation ou
     <value>Êtes-vous sûr de vouloir annuler l'installation ?</value>
   </data>
   <data name="Bootstrapper.JsonManagerSaveFailed" xml:space="preserve">
-    <value>Impossible d'enregistrer {0}: {1}</value>
+    <value>Impossible d'enregistrer {0} : {1}</value>
   </data>
   <data name="Dialog.IconLoadFailed" xml:space="preserve">
     <value>L'icône de bootstrapper choisie n'a pas pu être chargée.
@@ -1077,7 +1077,7 @@ Veuillez supprimer manuellement Fullstrap.exe de l'emplacement d'installation ou
     <value>Tout remettre par défaut</value>
   </data>
   <data name="Dialog.Exception.Report" xml:space="preserve">
-    <value>Effectuer un rapport</value>
+    <value>Créer un rapport</value>
   </data>
   <data name="Menu.TestMode" xml:space="preserve">
     <value>Mode test</value>
@@ -1167,7 +1167,7 @@ Veuillez fermer toutes les applications qui pourraient utiliser les fichiers de 
     <value>Le dialogue personnalisé a déjà été initialisé</value>
   </data>
   <data name="CustomTheme.Errors.TooManyElements" xml:space="preserve">
-    <value>Les bootstrappers personnalisés ne peuvent seulement avoir qu'un maximum de {0} éléments, il y en a {1}</value>
+    <value>Les bootstrappers personnalisés ne peuvent avoir qu'un maximum de {0} éléments, il y en a {1}</value>
     <comment>{0} and {1} are numbers</comment>
   </data>
   <data name="CustomTheme.Errors.VersionNotSet" xml:space="preserve">
@@ -1234,7 +1234,7 @@ Veuillez fermer toutes les applications qui pourraient utiliser les fichiers de 
     <comment>{0} is the element name (e.g. Button)</comment>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeMissingChild" xml:space="preserve">
-    <value>{0}.{1} manque son enfant</value>
+    <value>{0}.{1} n'a pas d'enfant</value>
     <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text)</comment>
   </data>
   <data name="CustomTheme.Errors.ElementAttributeParseError" xml:space="preserve">
@@ -1250,7 +1250,7 @@ Veuillez fermer toutes les applications qui pourraient utiliser les fichiers de 
     <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text), {2} is the URI scheme (e.g. http)</comment>
   </data>
   <data name="CustomTheme.Errors.ElementTypeCreationFailed" xml:space="preserve">
-    <value>{0} n'a pas réussi à créer {1}: {2}</value>
+    <value>{0} n'a pas réussi à créer {1} : {2}</value>
     <comment>{0} is the element name (e.g. Button), {1} is the attribute name (e.g. Text), {2} is the error reason</comment>
   </data>
   <data name="CustomTheme.Editor.Title" xml:space="preserve">
@@ -1328,10 +1328,10 @@ Retour à la valeur par défaut {1}.</value>
     <value>Modifier</value>
   </data>
   <data name="Menu.Appearance.CustomThemes.DeleteFailed" xml:space="preserve">
-    <value>Échec de la suppression du thème personnalisé {0}: {1}</value>
+    <value>Échec de la suppression du thème personnalisé {0} : {1}</value>
   </data>
   <data name="Menu.Appearance.CustomThemes.RenameFailed" xml:space="preserve">
-    <value>Impossible de renommer le thème personnalisé {0}: {1}</value>
+    <value>Impossible de renommer le thème personnalisé {0} : {1}</value>
   </data>
   <data name="Menu.Behaviour.BackgroundUpdates.Title" xml:space="preserve">
     <value>Mises à jour en arrière-plan</value>
@@ -1365,7 +1365,7 @@ Retour à la valeur par défaut {1}.</value>
     <value>Communauté Roblox</value>
   </data>
   <data name="Menu.FastFlagEditor.AllowlistInformation" xml:space="preserve">
-    <value>En raison de la [mise à jour rapide de la liste des drapeaux rapide]({0}), la plupart des Fast Flags personnalisés n'auront aucun effet sur le client Roblox.</value>
+    <value>En raison de la [mise à jour de la liste d'autorisation des Fast Flags]({0}), la plupart des Fast Flags personnalisés n'auront aucun effet sur le client Roblox.</value>
   </data>
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Lancer Roblox</value>
@@ -1393,5 +1393,197 @@ Retour à la valeur par défaut {1}.</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Nouvelle UI)</value>
+  </data>
+  <data name="Common.Settings" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="Fullstrap.Nav.Home" xml:space="preserve">
+    <value>Accueil</value>
+  </data>
+  <data name="Fullstrap.Nav.Bootstrappers" xml:space="preserve">
+    <value>Bootstrappers</value>
+  </data>
+  <data name="Fullstrap.Nav.Performance" xml:space="preserve">
+    <value>Performance</value>
+  </data>
+  <data name="Fullstrap.Nav.History" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
+    <value>Sauvegarder et lancer Roblox</value>
+  </data>
+  <data name="Fullstrap.Hub.StartupBootstrapper" xml:space="preserve">
+    <value>Bootstrapper ouvert au démarrage</value>
+  </data>
+  <data name="Fullstrap.Hub.Fullstrap.Description" xml:space="preserve">
+    <value>Le bootstrapper avec tout ce dont tu as besoin, et encore plus.</value>
+  </data>
+  <data name="Fullstrap.Hub.Bladstrap.Description" xml:space="preserve">
+    <value>L'extension de qualité dédiée à blade ball.</value>
+  </data>
+  <data name="Fullstrap.Hub.Traderstrap.Description" xml:space="preserve">
+    <value>L'extension dédiée aux traders pros et débutants.</value>
+  </data>
+  <data name="Fullstrap.Hub.Designstrap.Description" xml:space="preserve">
+    <value>L'extension dédiée aux créateurs Roblox.</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Free" xml:space="preserve">
+    <value>Gratuit</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.FreeMonth" xml:space="preserve">
+    <value>Gratuit 1 mois</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Robux" xml:space="preserve">
+    <value>Achat via robux</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoSection" xml:space="preserve">
+    <value>Mode patate</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
+    <value>Potato graphics</value>
+  </data>
+  <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
+    <value>FPS illimités</value>
+  </data>
+  <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
+    <value>Priorité Windows supérieure à la normale</value>
+  </data>
+  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
+    <value>Utiliser la carte graphique haute performance</value>
+  </data>
+  <data name="Fullstrap.Perf.InGame" xml:space="preserve">
+    <value>Affichage en jeu</value>
+  </data>
+  <data name="Fullstrap.Perf.ShowPing" xml:space="preserve">
+    <value>Afficher le ping</value>
+  </data>
+  <data name="Fullstrap.Page.AutoUpdate" xml:space="preserve">
+    <value>Mise à jour automatique de Fullstrap</value>
+  </data>
+  <data name="Fullstrap.Page.Update" xml:space="preserve">
+    <value>Mettre à jour Fullstrap</value>
+  </data>
+  <data name="Fullstrap.Page.UpdateButton" xml:space="preserve">
+    <value>Mettre à jour</value>
+  </data>
+  <data name="Fullstrap.Page.ResetAll" xml:space="preserve">
+    <value>Réinitialiser tous les paramètres de Fullstrap</value>
+  </data>
+  <data name="Fullstrap.Update.Current" xml:space="preserve">
+    <value>Version actuelle : {0}</value>
+  </data>
+  <data name="Fullstrap.Update.Checking" xml:space="preserve">
+    <value>Recherche d'une mise à jour...</value>
+  </data>
+  <data name="Fullstrap.Update.Available" xml:space="preserve">
+    <value>Version {0} disponible</value>
+  </data>
+  <data name="Fullstrap.Update.UpToDate" xml:space="preserve">
+    <value>Tu as la dernière version ({0})</value>
+  </data>
+  <data name="Fullstrap.Update.NotReady" xml:space="preserve">
+    <value>La version {0} n'est pas encore prête</value>
+  </data>
+  <data name="Fullstrap.Update.NoRelease" xml:space="preserve">
+    <value>Aucune version publiée (version actuelle : {0})</value>
+  </data>
+  <data name="Fullstrap.Update.CheckFailed" xml:space="preserve">
+    <value>Impossible de vérifier les mises à jour</value>
+  </data>
+  <data name="Fullstrap.Update.CloseFirst" xml:space="preserve">
+    <value>Ferme Roblox et les autres fenêtres de Fullstrap avant de mettre à jour.</value>
+  </data>
+  <data name="Fullstrap.Update.Confirm" xml:space="preserve">
+    <value>Installer la version {0} ? Fullstrap va redémarrer et les modifications non enregistrées seront perdues.</value>
+  </data>
+  <data name="Fullstrap.Update.Downloading" xml:space="preserve">
+    <value>Téléchargement de la version {0}...</value>
+  </data>
+  <data name="Fullstrap.Update.Updating" xml:space="preserve">
+    <value>Mise à jour vers la version {0}...</value>
+  </data>
+  <data name="Fullstrap.Update.Failed" xml:space="preserve">
+    <value>La mise à jour a échoué</value>
+  </data>
+  <data name="Fullstrap.Update.BadDownload" xml:space="preserve">
+    <value>Le fichier téléchargé est incomplet ou invalide.</value>
+  </data>
+  <data name="Fullstrap.Reset.CloseRoblox" xml:space="preserve">
+    <value>Ferme Roblox avant de réinitialiser.</value>
+  </data>
+  <data name="Fullstrap.Reset.Confirm" xml:space="preserve">
+    <value>Remettre tous les paramètres de Fullstrap à zéro, y compris les fast flags, les curseurs et la police ? L'historique est conservé.</value>
+  </data>
+  <data name="Fullstrap.Reset.Done" xml:space="preserve">
+    <value>Paramètres réinitialisés. Fullstrap va se fermer.</value>
+  </data>
+  <data name="Fullstrap.Flags.Allow" xml:space="preserve">
+    <value>Autoriser Fullstrap à utiliser les fastflags</value>
+  </data>
+  <data name="Fullstrap.Flags.Saved" xml:space="preserve">
+    <value>Enregistré</value>
+  </data>
+  <data name="Fullstrap.Ping.Value" xml:space="preserve">
+    <value>Ping {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Partial" xml:space="preserve">
+    <value>Ping ≥ {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Loss" xml:space="preserve">
+    <value>perte {0}%</value>
+  </data>
+  <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
+    <value>Ping indisponible</value>
+  </data>
+  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
+    <value>Temps de jeu par jeu</value>
+  </data>
+  <data name="Fullstrap.History.Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
+    <value>Tout effacer</value>
+  </data>
+  <data name="Fullstrap.History.Playtime" xml:space="preserve">
+    <value>Temps de jeu</value>
+  </data>
+  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
+    <value>Dernières parties</value>
+  </data>
+  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
+    <value>Effacer tout l'historique et le temps de jeu ?</value>
+  </data>
+  <data name="Fullstrap.History.Game" xml:space="preserve">
+    <value>Jeu {0}</value>
+  </data>
+  <data name="Fullstrap.Cursors.Title" xml:space="preserve">
+    <value>Curseurs</value>
+  </data>
+  <data name="Fullstrap.Cursors.Arrow" xml:space="preserve">
+    <value>Flèche</value>
+  </data>
+  <data name="Fullstrap.Cursors.ArrowFar" xml:space="preserve">
+    <value>Flèche (objet éloigné)</value>
+  </data>
+  <data name="Fullstrap.Cursors.TextBeam" xml:space="preserve">
+    <value>Saisie de texte</value>
+  </data>
+  <data name="Fullstrap.Cursors.ShiftLock" xml:space="preserve">
+    <value>Shift lock</value>
+  </data>
+  <data name="Fullstrap.Cursors.Choose" xml:space="preserve">
+    <value>Choisir</value>
+  </data>
+  <data name="Fullstrap.Cursors.Custom" xml:space="preserve">
+    <value>Personnalisé</value>
+  </data>
+  <data name="Fullstrap.Cursors.PngImage" xml:space="preserve">
+    <value>Image PNG</value>
+  </data>
+  <data name="Fullstrap.Cursors.NotPng" xml:space="preserve">
+    <value>Ce fichier n'est pas une image PNG.</value>
+  </data>
+  <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
+    <value>Format du fichier de réglages Roblox non reconnu, rien n'a été modifié.</value>
   </data>
 </root>

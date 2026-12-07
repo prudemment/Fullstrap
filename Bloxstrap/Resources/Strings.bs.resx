@@ -998,7 +998,7 @@ Molimo ručno izbrišite Fullstrap.exe sa lokacije za instalaciju ili pokušajte
     <value>Upravljajte postavkama kompatibilnosti</value>
   </data>
   <data name="Menu.Mods.Misc.CompatibilitySettings.Description" xml:space="preserve">
-    <value>Konfigurirajte parametre aplikacije kao što su ponašanje DPI skaliranja i [optimizacije preko cijelog ekrana] ({0}).</value>
+    <value>Konfigurirajte parametre aplikacije kao što su ponašanje DPI skaliranja i [optimizacije preko cijelog ekrana]({0}).</value>
   </data>
   <data name="Common.RobloxNotInstalled" xml:space="preserve">
     <value>Roblox još nije instaliran. Pokrenite Roblox koristeći Fullstrap barem jednom prije nego što pokušate koristiti ovu opciju.</value>
@@ -1127,7 +1127,7 @@ Neće sve modifikacije biti prisutne u trenutnom lansiranju.</value>
     <value>Jednostavno</value>
   </data>
   <data name="CustomTheme.Errors.InvalidRoot" xml:space="preserve">
-    <value>XML koriXML korijen teme nije {0}jen teme nije {0}</value>
+    <value>XML korijen teme nije {0}</value>
     <comment>{0} is the element name (e.g. Button)</comment>
   </data>
   <data name="CustomTheme.Errors.DialogAlreadyInitialised" xml:space="preserve">
@@ -1349,5 +1349,255 @@ Zadano na {1}.</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Novi UI)</value>
+  </data>
+  <data name="Dialog.Exception.Info.1" xml:space="preserve">
+    <value>Došlo je do izuzetka</value>
+  </data>
+  <data name="Dialog.Exception.Info.2" xml:space="preserve">
+    <value>Ovaj problem je možda već riješen na [Wikiju]({0}).
+
+Ako nije, prijavite ovaj izuzetak putem [GitHub issuea]({1}) zajedno s log datotekom.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
+    <value>Unos za '{0}' nije valjan jer vrijednost mora biti cijeli broj</value>
+  </data>
+  <data name="Uninstaller.Text" xml:space="preserve">
+    <value>Deinstalacija će ukloniti Fullstrap s vašeg sistema i automatski ponovo konfigurirati zadani Roblox launcher ako je još instaliran.
+
+Proces deinstalacije može ostaviti neke stvari iza sebe, pa ćete možda morati ručno očistiti preostale datoteke na mjestu gdje je Fullstrap bio instaliran.
+
+Fullstrap je instaliran u "{1}".</value>
+  </data>
+  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
+    <value>Prvo provjerite [Fullstrap Wiki]({0}) da vidite je li ovaj problem već riješen.
+
+Ako nije, prijavite ovaj izuzetak održavaocima ovog forka. Nemojte ga prijavljivati na Fullstrap GitHub issues jer je ovo neslužbena verzija.</value>
+  </data>
+  <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
+    <value>Pokretanje Roblox-a nije uspjelo.
+
+Ovo može, ali i ne mora biti problem Fullstrapa. Da biste saznali, pogledajte [ovu stranicu pomoći]({0}).</value>
+  </data>
+  <data name="Dialog.Exception.Report" xml:space="preserve">
+    <value>Napravi izvještaj</value>
+  </data>
+  <data name="Menu.Behaviour.BackgroundUpdates.Description" xml:space="preserve">
+    <value>Ažurirajte Roblox u pozadini umjesto blokiranja pokretanja kada je ažuriranje dostupno. Za ovu funkciju potrebno je najmanje 5 GB slobodnog prostora.</value>
+  </data>
+  <data name="Bootstrapper.Status.ShuttingDown" xml:space="preserve">
+    <value>Gašenje {product}</value>
+  </data>
+  <data name="LaunchMenu.RobloxCommunity" xml:space="preserve">
+    <value>Roblox zajednica</value>
+  </data>
+  <data name="Menu.FastFlagEditor.AllowlistInformation" xml:space="preserve">
+    <value>Zbog [ažuriranja liste dozvoljenih Fast Flagova]({0}), većina prilagođenih Fast Flagova neće imati učinka na Roblox player.</value>
+  </data>
+  <data name="Common.RobloxPlayer" xml:space="preserve">
+    <value>Roblox Player</value>
+  </data>
+  <data name="Common.RobloxStudio" xml:space="preserve">
+    <value>Roblox Studio</value>
+  </data>
+  <data name="Common.Settings" xml:space="preserve">
+    <value>Postavke</value>
+  </data>
+  <data name="LaunchMenu.News.WhatsNew" xml:space="preserve">
+    <value>Šta je novo</value>
+  </data>
+  <data name="LaunchMenu.News.More" xml:space="preserve">
+    <value>Više vijesti</value>
+  </data>
+  <data name="Menu.Bloxstrap.Newsfeed.Title" xml:space="preserve">
+    <value>Prikaži novosti</value>
+  </data>
+  <data name="Fullstrap.Nav.Home" xml:space="preserve">
+    <value>Početna</value>
+  </data>
+  <data name="Fullstrap.Nav.Bootstrappers" xml:space="preserve">
+    <value>Bootstrappers</value>
+  </data>
+  <data name="Fullstrap.Nav.Performance" xml:space="preserve">
+    <value>Performanse</value>
+  </data>
+  <data name="Fullstrap.Nav.History" xml:space="preserve">
+    <value>Historija</value>
+  </data>
+  <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
+    <value>Sačuvaj i pokreni Roblox</value>
+  </data>
+  <data name="Fullstrap.Hub.StartupBootstrapper" xml:space="preserve">
+    <value>Bootstrapper otvoren pri pokretanju</value>
+  </data>
+  <data name="Fullstrap.Hub.Fullstrap.Description" xml:space="preserve">
+    <value>Bootstrapper sa svime što ti treba, i više od toga.</value>
+  </data>
+  <data name="Fullstrap.Hub.Bladstrap.Description" xml:space="preserve">
+    <value>Kvalitetna ekstenzija posvećena igri Blade Ball.</value>
+  </data>
+  <data name="Fullstrap.Hub.Traderstrap.Description" xml:space="preserve">
+    <value>Ekstenzija posvećena profesionalnim i početnim tradericima.</value>
+  </data>
+  <data name="Fullstrap.Hub.Designstrap.Description" xml:space="preserve">
+    <value>Ekstenzija posvećena Roblox kreatorima.</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Free" xml:space="preserve">
+    <value>Besplatno</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.FreeMonth" xml:space="preserve">
+    <value>Besplatno 1 mjesec</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Robux" xml:space="preserve">
+    <value>Kupi za Robux</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoSection" xml:space="preserve">
+    <value>Krompir mod</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
+    <value>Krompir grafika</value>
+  </data>
+  <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
+    <value>Neograničen FPS</value>
+  </data>
+  <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
+    <value>Windows prioritet iznad normalnog</value>
+  </data>
+  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
+    <value>Koristi grafičku karticu visokih performansi</value>
+  </data>
+  <data name="Fullstrap.Perf.InGame" xml:space="preserve">
+    <value>Prikaz u igri</value>
+  </data>
+  <data name="Fullstrap.Perf.ShowPing" xml:space="preserve">
+    <value>Prikaži Ping</value>
+  </data>
+  <data name="Fullstrap.Page.AutoUpdate" xml:space="preserve">
+    <value>Automatski ažuriraj Fullstrap</value>
+  </data>
+  <data name="Fullstrap.Page.Update" xml:space="preserve">
+    <value>Ažuriraj Fullstrap</value>
+  </data>
+  <data name="Fullstrap.Page.UpdateButton" xml:space="preserve">
+    <value>Ažuriraj</value>
+  </data>
+  <data name="Fullstrap.Page.ResetAll" xml:space="preserve">
+    <value>Resetuj sve postavke za Fullstrap</value>
+  </data>
+  <data name="Fullstrap.Update.Current" xml:space="preserve">
+    <value>Trenutna verzija: {0}</value>
+  </data>
+  <data name="Fullstrap.Update.Checking" xml:space="preserve">
+    <value>Provjera ažuriranja...</value>
+  </data>
+  <data name="Fullstrap.Update.Available" xml:space="preserve">
+    <value>Verzija {0} je dostupna</value>
+  </data>
+  <data name="Fullstrap.Update.UpToDate" xml:space="preserve">
+    <value>Imaš najnoviju verziju ({0})</value>
+  </data>
+  <data name="Fullstrap.Update.NotReady" xml:space="preserve">
+    <value>Verzija {0} još nije spremna</value>
+  </data>
+  <data name="Fullstrap.Update.NoRelease" xml:space="preserve">
+    <value>Nema objavljene verzije (trenutna verzija: {0})</value>
+  </data>
+  <data name="Fullstrap.Update.CheckFailed" xml:space="preserve">
+    <value>Nije moguće provjeriti ažuriranja</value>
+  </data>
+  <data name="Fullstrap.Update.CloseFirst" xml:space="preserve">
+    <value>Zatvori Roblox i ostale Fullstrap prozore prije ažuriranja.</value>
+  </data>
+  <data name="Fullstrap.Update.Confirm" xml:space="preserve">
+    <value>Instalirati verziju {0}? Fullstrap će se ponovo pokrenuti, a nesačuvane promjene bit će izgubljene.</value>
+  </data>
+  <data name="Fullstrap.Update.Downloading" xml:space="preserve">
+    <value>Preuzimanje verzije {0}...</value>
+  </data>
+  <data name="Fullstrap.Update.Updating" xml:space="preserve">
+    <value>Ažuriranje na verziju {0}...</value>
+  </data>
+  <data name="Fullstrap.Update.Failed" xml:space="preserve">
+    <value>Ažuriranje nije uspjelo</value>
+  </data>
+  <data name="Fullstrap.Update.BadDownload" xml:space="preserve">
+    <value>Preuzeta datoteka je nepotpuna ili nevažeća.</value>
+  </data>
+  <data name="Fullstrap.Reset.CloseRoblox" xml:space="preserve">
+    <value>Zatvori Roblox prije resetovanja.</value>
+  </data>
+  <data name="Fullstrap.Reset.Confirm" xml:space="preserve">
+    <value>Resetovati sve postavke za Fullstrap, uključujući fast flagove, kursore i font? Historija se čuva.</value>
+  </data>
+  <data name="Fullstrap.Reset.Done" xml:space="preserve">
+    <value>Postavke su resetovane. Fullstrap će se zatvoriti.</value>
+  </data>
+  <data name="Fullstrap.Flags.Allow" xml:space="preserve">
+    <value>Dozvoli Fullstrapu da koristi fast flagove</value>
+  </data>
+  <data name="Fullstrap.Flags.Saved" xml:space="preserve">
+    <value>Sačuvano</value>
+  </data>
+  <data name="Fullstrap.Ping.Value" xml:space="preserve">
+    <value>Ping {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Partial" xml:space="preserve">
+    <value>Ping ≥ {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Loss" xml:space="preserve">
+    <value>gubitak {0}%</value>
+  </data>
+  <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
+    <value>Ping nije dostupan</value>
+  </data>
+  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
+    <value>Vrijeme igranja po igri</value>
+  </data>
+  <data name="Fullstrap.History.Refresh" xml:space="preserve">
+    <value>Osvježi</value>
+  </data>
+  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
+    <value>Obriši sve</value>
+  </data>
+  <data name="Fullstrap.History.Playtime" xml:space="preserve">
+    <value>Vrijeme igranja</value>
+  </data>
+  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
+    <value>Nedavne sesije</value>
+  </data>
+  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
+    <value>Obrisati svu historiju i vrijeme igranja?</value>
+  </data>
+  <data name="Fullstrap.History.Game" xml:space="preserve">
+    <value>Igra {0}</value>
+  </data>
+  <data name="Fullstrap.Cursors.Title" xml:space="preserve">
+    <value>Kursori</value>
+  </data>
+  <data name="Fullstrap.Cursors.Arrow" xml:space="preserve">
+    <value>Strelica</value>
+  </data>
+  <data name="Fullstrap.Cursors.ArrowFar" xml:space="preserve">
+    <value>Strelica (udaljeni objekat)</value>
+  </data>
+  <data name="Fullstrap.Cursors.TextBeam" xml:space="preserve">
+    <value>Unos teksta</value>
+  </data>
+  <data name="Fullstrap.Cursors.ShiftLock" xml:space="preserve">
+    <value>Shift lock</value>
+  </data>
+  <data name="Fullstrap.Cursors.Choose" xml:space="preserve">
+    <value>Odaberi</value>
+  </data>
+  <data name="Fullstrap.Cursors.Custom" xml:space="preserve">
+    <value>Prilagođeno</value>
+  </data>
+  <data name="Fullstrap.Cursors.PngImage" xml:space="preserve">
+    <value>PNG slika</value>
+  </data>
+  <data name="Fullstrap.Cursors.NotPng" xml:space="preserve">
+    <value>Ova datoteka nije PNG slika.</value>
+  </data>
+  <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
+    <value>Nepoznat format Roblox datoteke s postavkama, ništa nije promijenjeno.</value>
   </data>
 </root>

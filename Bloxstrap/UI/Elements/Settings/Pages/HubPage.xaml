@@ -3,6 +3,7 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+      xmlns:resources="clr-namespace:Bloxstrap.Resources"
       Title="HubPage"
       Scrollable="True">
     <ui:UiPage.Resources>
@@ -76,7 +77,7 @@
                                 <TextBlock Text="{Binding Description, Mode=OneTime}" Height="50" FontSize="12" TextWrapping="Wrap" />
                                 <TextBlock Margin="0,4,0,6" Text="{Binding Price, Mode=OneTime}" Height="30" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                                 <Grid Height="30">
-                                    <ui:Button Content="Installer" IsEnabled="False" HorizontalAlignment="Left" Padding="14,4" FontSize="12" Visibility="{Binding UnavailableVisibility, Mode=OneTime}" />
+                                    <ui:Button Content="{x:Static resources:Strings.Common_Navigation_Install}" IsEnabled="False" HorizontalAlignment="Left" Padding="14,4" FontSize="12" Visibility="{Binding UnavailableVisibility, Mode=OneTime}" />
                                     <Grid Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Visibility="{Binding InstalledVisibility, Mode=OneTime}">
                                         <Ellipse Fill="#2EA65A" />
                                         <Path Data="M 7,12.5 L 10.5,16 L 17,8.5" Stroke="White" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />

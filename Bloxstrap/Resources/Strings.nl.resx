@@ -1068,7 +1068,7 @@ Verwijder handmatig Fullstrap.EXE van de installatielocatie of probeer je systee
     <value>Het verzenden van analytics inschakelen</value>
   </data>
   <data name="Menu.Bloxstrap.Analytics.Description" xml:space="preserve">
-    <value>Het is anoniem en niets slecht, beloofd. Voor inzicht in wat we verzamelen en waarom, zie ons ({0}).</value>
+    <value>Het is anoniem en niets slecht, beloofd. Voor inzicht in wat we verzamelen en waarom, zie ons [privacybeleid]({0}).</value>
   </data>
   <data name="Common.Analytics" xml:space="preserve">
     <value>Statistieken</value>
@@ -1393,5 +1393,197 @@ Word ingesteld op de standaard {1}.</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Nieuw gebruikersinterface)</value>
+  </data>
+  <data name="Common.Settings" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="Fullstrap.Nav.Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Fullstrap.Nav.Bootstrappers" xml:space="preserve">
+    <value>Bootstrappers</value>
+  </data>
+  <data name="Fullstrap.Nav.Performance" xml:space="preserve">
+    <value>Prestaties</value>
+  </data>
+  <data name="Fullstrap.Nav.History" xml:space="preserve">
+    <value>Geschiedenis</value>
+  </data>
+  <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
+    <value>Opslaan en Roblox starten</value>
+  </data>
+  <data name="Fullstrap.Hub.StartupBootstrapper" xml:space="preserve">
+    <value>Bootstrapper geopend bij het opstarten</value>
+  </data>
+  <data name="Fullstrap.Hub.Fullstrap.Description" xml:space="preserve">
+    <value>De Bootstrapper met alles wat je nodig hebt, en meer.</value>
+  </data>
+  <data name="Fullstrap.Hub.Bladstrap.Description" xml:space="preserve">
+    <value>De kwaliteitsextensie voor Blade Ball.</value>
+  </data>
+  <data name="Fullstrap.Hub.Traderstrap.Description" xml:space="preserve">
+    <value>De extensie voor professionele en beginnende traders.</value>
+  </data>
+  <data name="Fullstrap.Hub.Designstrap.Description" xml:space="preserve">
+    <value>De extensie voor Roblox-makers.</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Free" xml:space="preserve">
+    <value>Gratis</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.FreeMonth" xml:space="preserve">
+    <value>1 maand gratis</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Robux" xml:space="preserve">
+    <value>Kopen met Robux</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoSection" xml:space="preserve">
+    <value>Aardappelmodus</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
+    <value>Aardappelgrafiek</value>
+  </data>
+  <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
+    <value>Onbeperkte FPS</value>
+  </data>
+  <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
+    <value>Windows-prioriteit boven normaal</value>
+  </data>
+  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
+    <value>Gebruik de krachtige grafische kaart</value>
+  </data>
+  <data name="Fullstrap.Perf.InGame" xml:space="preserve">
+    <value>Weergave in het spel</value>
+  </data>
+  <data name="Fullstrap.Perf.ShowPing" xml:space="preserve">
+    <value>Ping tonen</value>
+  </data>
+  <data name="Fullstrap.Page.AutoUpdate" xml:space="preserve">
+    <value>Fullstrap automatisch bijwerken</value>
+  </data>
+  <data name="Fullstrap.Page.Update" xml:space="preserve">
+    <value>Fullstrap bijwerken</value>
+  </data>
+  <data name="Fullstrap.Page.UpdateButton" xml:space="preserve">
+    <value>Bijwerken</value>
+  </data>
+  <data name="Fullstrap.Page.ResetAll" xml:space="preserve">
+    <value>Alle Fullstrap-instellingen terugzetten</value>
+  </data>
+  <data name="Fullstrap.Update.Current" xml:space="preserve">
+    <value>Huidige versie: {0}</value>
+  </data>
+  <data name="Fullstrap.Update.Checking" xml:space="preserve">
+    <value>Zoeken naar een update...</value>
+  </data>
+  <data name="Fullstrap.Update.Available" xml:space="preserve">
+    <value>Versie {0} beschikbaar</value>
+  </data>
+  <data name="Fullstrap.Update.UpToDate" xml:space="preserve">
+    <value>Je hebt de nieuwste versie ({0})</value>
+  </data>
+  <data name="Fullstrap.Update.NotReady" xml:space="preserve">
+    <value>Versie {0} is nog niet klaar</value>
+  </data>
+  <data name="Fullstrap.Update.NoRelease" xml:space="preserve">
+    <value>Geen release gepubliceerd (huidige versie: {0})</value>
+  </data>
+  <data name="Fullstrap.Update.CheckFailed" xml:space="preserve">
+    <value>Kan niet controleren op updates</value>
+  </data>
+  <data name="Fullstrap.Update.CloseFirst" xml:space="preserve">
+    <value>Sluit Roblox en de andere vensters van Fullstrap voordat je bijwerkt.</value>
+  </data>
+  <data name="Fullstrap.Update.Confirm" xml:space="preserve">
+    <value>Versie {0} installeren? Fullstrap wordt opnieuw gestart en niet-opgeslagen wijzigingen gaan verloren.</value>
+  </data>
+  <data name="Fullstrap.Update.Downloading" xml:space="preserve">
+    <value>Versie {0} downloaden...</value>
+  </data>
+  <data name="Fullstrap.Update.Updating" xml:space="preserve">
+    <value>Bijwerken naar versie {0}...</value>
+  </data>
+  <data name="Fullstrap.Update.Failed" xml:space="preserve">
+    <value>De update is mislukt</value>
+  </data>
+  <data name="Fullstrap.Update.BadDownload" xml:space="preserve">
+    <value>Het gedownloade bestand is onvolledig of ongeldig.</value>
+  </data>
+  <data name="Fullstrap.Reset.CloseRoblox" xml:space="preserve">
+    <value>Sluit Roblox voordat je terugzet.</value>
+  </data>
+  <data name="Fullstrap.Reset.Confirm" xml:space="preserve">
+    <value>Alle Fullstrap-instellingen terugzetten, inclusief fast flags, cursors en lettertype? Je geschiedenis blijft bewaard.</value>
+  </data>
+  <data name="Fullstrap.Reset.Done" xml:space="preserve">
+    <value>Instellingen teruggezet. Fullstrap wordt gesloten.</value>
+  </data>
+  <data name="Fullstrap.Flags.Allow" xml:space="preserve">
+    <value>Fullstrap toestaan fast flags te gebruiken</value>
+  </data>
+  <data name="Fullstrap.Flags.Saved" xml:space="preserve">
+    <value>Opgeslagen</value>
+  </data>
+  <data name="Fullstrap.Ping.Value" xml:space="preserve">
+    <value>Ping {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Partial" xml:space="preserve">
+    <value>Ping ≥ {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Loss" xml:space="preserve">
+    <value>verlies {0}%</value>
+  </data>
+  <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
+    <value>Ping niet beschikbaar</value>
+  </data>
+  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
+    <value>Speeltijd per spel</value>
+  </data>
+  <data name="Fullstrap.History.Refresh" xml:space="preserve">
+    <value>Vernieuwen</value>
+  </data>
+  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
+    <value>Alles wissen</value>
+  </data>
+  <data name="Fullstrap.History.Playtime" xml:space="preserve">
+    <value>Speeltijd</value>
+  </data>
+  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
+    <value>Recente sessies</value>
+  </data>
+  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
+    <value>Alle geschiedenis en speeltijd wissen?</value>
+  </data>
+  <data name="Fullstrap.History.Game" xml:space="preserve">
+    <value>Spel {0}</value>
+  </data>
+  <data name="Fullstrap.Cursors.Title" xml:space="preserve">
+    <value>Cursors</value>
+  </data>
+  <data name="Fullstrap.Cursors.Arrow" xml:space="preserve">
+    <value>Pijl</value>
+  </data>
+  <data name="Fullstrap.Cursors.ArrowFar" xml:space="preserve">
+    <value>Pijl (ver object)</value>
+  </data>
+  <data name="Fullstrap.Cursors.TextBeam" xml:space="preserve">
+    <value>Tekstinvoer</value>
+  </data>
+  <data name="Fullstrap.Cursors.ShiftLock" xml:space="preserve">
+    <value>Shift lock</value>
+  </data>
+  <data name="Fullstrap.Cursors.Choose" xml:space="preserve">
+    <value>Kiezen</value>
+  </data>
+  <data name="Fullstrap.Cursors.Custom" xml:space="preserve">
+    <value>Aangepast</value>
+  </data>
+  <data name="Fullstrap.Cursors.PngImage" xml:space="preserve">
+    <value>PNG-afbeelding</value>
+  </data>
+  <data name="Fullstrap.Cursors.NotPng" xml:space="preserve">
+    <value>Dit bestand is geen PNG-afbeelding.</value>
+  </data>
+  <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
+    <value>Roblox-instellingenbestand niet herkend, er is niets gewijzigd.</value>
   </data>
 </root>

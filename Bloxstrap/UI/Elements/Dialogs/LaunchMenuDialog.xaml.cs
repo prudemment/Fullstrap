@@ -51,7 +51,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
                 if (_closed || update.State != UpdateState.Available)
                     return;
 
-                viewModel.UpdateStatus = $"Mise à jour vers la version {update.Version}...";
+                viewModel.UpdateStatus = String.Format(Strings.Fullstrap_Update_Updating, update.Version);
 
                 string path = await Updater.Download(update);
 
@@ -64,7 +64,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
             catch (Exception ex)
             {
                 App.Logger.WriteException("LaunchMenuDialog::AutoUpdate", ex);
-                viewModel.UpdateStatus = "La mise à jour a échoué";
+                viewModel.UpdateStatus = Strings.Fullstrap_Update_Failed;
             }
         }
     }

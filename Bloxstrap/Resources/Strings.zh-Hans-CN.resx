@@ -1425,4 +1425,196 @@ Fullstrap 的安装根目录为「{1}」。</value>
   <data name="Menu.FastFlagEditor.AllowlistInformation" xml:space="preserve">
     <value>由于 [FFlag 白名单更新]({0})，大多数自定义 Fast Flags 将不会对 Roblox 游戏本体产生任何效果。</value>
   </data>
+  <data name="Common.Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Fullstrap.Nav.Home" xml:space="preserve">
+    <value>主页</value>
+  </data>
+  <data name="Fullstrap.Nav.Bootstrappers" xml:space="preserve">
+    <value>Bootstrapper</value>
+  </data>
+  <data name="Fullstrap.Nav.Performance" xml:space="preserve">
+    <value>性能</value>
+  </data>
+  <data name="Fullstrap.Nav.History" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
+    <value>保存并启动 Roblox</value>
+  </data>
+  <data name="Fullstrap.Hub.StartupBootstrapper" xml:space="preserve">
+    <value>启动时打开的 Bootstrapper</value>
+  </data>
+  <data name="Fullstrap.Hub.Fullstrap.Description" xml:space="preserve">
+    <value>功能齐全、应有尽有的 Bootstrapper。</value>
+  </data>
+  <data name="Fullstrap.Hub.Bladstrap.Description" xml:space="preserve">
+    <value>专为 Blade Ball 打造的优质扩展。</value>
+  </data>
+  <data name="Fullstrap.Hub.Traderstrap.Description" xml:space="preserve">
+    <value>专为专业和新手交易者打造的扩展。</value>
+  </data>
+  <data name="Fullstrap.Hub.Designstrap.Description" xml:space="preserve">
+    <value>专为 Roblox 创作者打造的扩展。</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Free" xml:space="preserve">
+    <value>免费</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.FreeMonth" xml:space="preserve">
+    <value>免费 1 个月</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Robux" xml:space="preserve">
+    <value>使用 Robux 购买</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoSection" xml:space="preserve">
+    <value>土豆模式</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
+    <value>土豆画质</value>
+  </data>
+  <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
+    <value>无限 FPS</value>
+  </data>
+  <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
+    <value>Windows 优先级高于正常</value>
+  </data>
+  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
+    <value>使用高性能显卡</value>
+  </data>
+  <data name="Fullstrap.Perf.InGame" xml:space="preserve">
+    <value>游戏内显示</value>
+  </data>
+  <data name="Fullstrap.Perf.ShowPing" xml:space="preserve">
+    <value>显示 Ping</value>
+  </data>
+  <data name="Fullstrap.Page.AutoUpdate" xml:space="preserve">
+    <value>自动更新 Fullstrap</value>
+  </data>
+  <data name="Fullstrap.Page.Update" xml:space="preserve">
+    <value>更新 Fullstrap</value>
+  </data>
+  <data name="Fullstrap.Page.UpdateButton" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Fullstrap.Page.ResetAll" xml:space="preserve">
+    <value>重置所有 Fullstrap 设置</value>
+  </data>
+  <data name="Fullstrap.Update.Current" xml:space="preserve">
+    <value>当前版本：{0}</value>
+  </data>
+  <data name="Fullstrap.Update.Checking" xml:space="preserve">
+    <value>正在检查更新...</value>
+  </data>
+  <data name="Fullstrap.Update.Available" xml:space="preserve">
+    <value>有可用的 {0} 版本</value>
+  </data>
+  <data name="Fullstrap.Update.UpToDate" xml:space="preserve">
+    <value>您使用的已是最新版本（{0}）</value>
+  </data>
+  <data name="Fullstrap.Update.NotReady" xml:space="preserve">
+    <value>{0} 版本尚未就绪</value>
+  </data>
+  <data name="Fullstrap.Update.NoRelease" xml:space="preserve">
+    <value>尚未发布任何版本（当前版本：{0}）</value>
+  </data>
+  <data name="Fullstrap.Update.CheckFailed" xml:space="preserve">
+    <value>无法检查更新</value>
+  </data>
+  <data name="Fullstrap.Update.CloseFirst" xml:space="preserve">
+    <value>更新前请关闭 Roblox 和 Fullstrap 的其他窗口。</value>
+  </data>
+  <data name="Fullstrap.Update.Confirm" xml:space="preserve">
+    <value>是否安装 {0} 版本？Fullstrap 将重新启动，未保存的更改将丢失。</value>
+  </data>
+  <data name="Fullstrap.Update.Downloading" xml:space="preserve">
+    <value>正在下载 {0} 版本...</value>
+  </data>
+  <data name="Fullstrap.Update.Updating" xml:space="preserve">
+    <value>正在更新到 {0} 版本...</value>
+  </data>
+  <data name="Fullstrap.Update.Failed" xml:space="preserve">
+    <value>更新失败</value>
+  </data>
+  <data name="Fullstrap.Update.BadDownload" xml:space="preserve">
+    <value>下载的文件不完整或无效。</value>
+  </data>
+  <data name="Fullstrap.Reset.CloseRoblox" xml:space="preserve">
+    <value>重置前请关闭 Roblox。</value>
+  </data>
+  <data name="Fullstrap.Reset.Confirm" xml:space="preserve">
+    <value>是否重置所有 Fullstrap 设置，包括 fast flags、鼠标指针和字体？您的历史记录将被保留。</value>
+  </data>
+  <data name="Fullstrap.Reset.Done" xml:space="preserve">
+    <value>设置已重置。Fullstrap 将关闭。</value>
+  </data>
+  <data name="Fullstrap.Flags.Allow" xml:space="preserve">
+    <value>允许 Fullstrap 使用 fast flags</value>
+  </data>
+  <data name="Fullstrap.Flags.Saved" xml:space="preserve">
+    <value>已保存</value>
+  </data>
+  <data name="Fullstrap.Ping.Value" xml:space="preserve">
+    <value>Ping {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Partial" xml:space="preserve">
+    <value>Ping ≥ {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Loss" xml:space="preserve">
+    <value>丢包 {0}%</value>
+  </data>
+  <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
+    <value>Ping 不可用</value>
+  </data>
+  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
+    <value>各游戏的游玩时长</value>
+  </data>
+  <data name="Fullstrap.History.Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
+    <value>全部清除</value>
+  </data>
+  <data name="Fullstrap.History.Playtime" xml:space="preserve">
+    <value>游玩时长</value>
+  </data>
+  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
+    <value>最近的游戏会话</value>
+  </data>
+  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
+    <value>是否清除所有历史记录和游玩时长？</value>
+  </data>
+  <data name="Fullstrap.History.Game" xml:space="preserve">
+    <value>游戏 {0}</value>
+  </data>
+  <data name="Fullstrap.Cursors.Title" xml:space="preserve">
+    <value>鼠标指针</value>
+  </data>
+  <data name="Fullstrap.Cursors.Arrow" xml:space="preserve">
+    <value>箭头</value>
+  </data>
+  <data name="Fullstrap.Cursors.ArrowFar" xml:space="preserve">
+    <value>箭头（远处物体）</value>
+  </data>
+  <data name="Fullstrap.Cursors.TextBeam" xml:space="preserve">
+    <value>文本输入</value>
+  </data>
+  <data name="Fullstrap.Cursors.ShiftLock" xml:space="preserve">
+    <value>Shift lock</value>
+  </data>
+  <data name="Fullstrap.Cursors.Choose" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="Fullstrap.Cursors.Custom" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="Fullstrap.Cursors.PngImage" xml:space="preserve">
+    <value>PNG 图片</value>
+  </data>
+  <data name="Fullstrap.Cursors.NotPng" xml:space="preserve">
+    <value>此文件不是 PNG 图片。</value>
+  </data>
+  <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
+    <value>无法识别 Roblox 设置文件格式，未做任何更改。</value>
+  </data>
 </root>

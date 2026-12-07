@@ -1045,7 +1045,7 @@ Fullstrap ถูกติดตั้งที่ "{1}"</value>
     <value>แตกไฟล์ไอคอน Roblox ไปยังโฟลเดอร์</value>
   </data>
   <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
-    <value>อนุญาตให้คุณใช้ไอคอน Roblox จาก Fullstrap สำหรับการสร้างทางลัดของคุณ [ดูวิธีการ] ({0})</value>
+    <value>อนุญาตให้คุณใช้ไอคอน Roblox จาก Fullstrap สำหรับการสร้างทางลัดของคุณ [ดูวิธีการ]({0})</value>
   </data>
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Fullstrap ไม่สามารถเขียนลงใน Windows Registry ได้ อาจมีซอฟต์เเวร์ป้องกันไวรัสที่เข้ามาขัดขวางเเละทำให้เกิดปัญหา กรุณาตรวจสอบเพื่อให้เเน่ใจว่าไม่มีอะไรที่จำกัดการทำงานของ Fullstrap</value>
@@ -1388,5 +1388,197 @@ Fullstrap ถูกติดตั้งที่ "{1}"</value>
   </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + UI ใหม่)</value>
+  </data>
+  <data name="Common.Settings" xml:space="preserve">
+    <value>การตั้งค่า</value>
+  </data>
+  <data name="Fullstrap.Nav.Home" xml:space="preserve">
+    <value>หน้าหลัก</value>
+  </data>
+  <data name="Fullstrap.Nav.Bootstrappers" xml:space="preserve">
+    <value>Bootstrapper</value>
+  </data>
+  <data name="Fullstrap.Nav.Performance" xml:space="preserve">
+    <value>ประสิทธิภาพ</value>
+  </data>
+  <data name="Fullstrap.Nav.History" xml:space="preserve">
+    <value>ประวัติ</value>
+  </data>
+  <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
+    <value>บันทึกและเปิด Roblox</value>
+  </data>
+  <data name="Fullstrap.Hub.StartupBootstrapper" xml:space="preserve">
+    <value>Bootstrapper ที่เปิดเมื่อเริ่มต้นระบบ</value>
+  </data>
+  <data name="Fullstrap.Hub.Fullstrap.Description" xml:space="preserve">
+    <value>Bootstrapper ที่มีทุกสิ่งที่คุณต้องการ และอื่น ๆ อีกมากมาย</value>
+  </data>
+  <data name="Fullstrap.Hub.Bladstrap.Description" xml:space="preserve">
+    <value>ส่วนขยายคุณภาพสำหรับ Blade Ball โดยเฉพาะ</value>
+  </data>
+  <data name="Fullstrap.Hub.Traderstrap.Description" xml:space="preserve">
+    <value>ส่วนขยายสำหรับเทรดเดอร์มืออาชีพและมือใหม่</value>
+  </data>
+  <data name="Fullstrap.Hub.Designstrap.Description" xml:space="preserve">
+    <value>ส่วนขยายสำหรับผู้สร้างบน Roblox</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Free" xml:space="preserve">
+    <value>ฟรี</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.FreeMonth" xml:space="preserve">
+    <value>ฟรี 1 เดือน</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Robux" xml:space="preserve">
+    <value>ซื้อด้วย Robux</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoSection" xml:space="preserve">
+    <value>โหมดมันฝรั่ง</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
+    <value>กราฟิกมันฝรั่ง</value>
+  </data>
+  <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
+    <value>FPS ไม่จำกัด</value>
+  </data>
+  <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
+    <value>ระดับความสำคัญของ Windows สูงกว่าปกติ</value>
+  </data>
+  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
+    <value>ใช้การ์ดจอประสิทธิภาพสูง</value>
+  </data>
+  <data name="Fullstrap.Perf.InGame" xml:space="preserve">
+    <value>การแสดงผลในเกม</value>
+  </data>
+  <data name="Fullstrap.Perf.ShowPing" xml:space="preserve">
+    <value>แสดง Ping</value>
+  </data>
+  <data name="Fullstrap.Page.AutoUpdate" xml:space="preserve">
+    <value>อัปเดต Fullstrap อัตโนมัติ</value>
+  </data>
+  <data name="Fullstrap.Page.Update" xml:space="preserve">
+    <value>อัปเดต Fullstrap</value>
+  </data>
+  <data name="Fullstrap.Page.UpdateButton" xml:space="preserve">
+    <value>อัปเดต</value>
+  </data>
+  <data name="Fullstrap.Page.ResetAll" xml:space="preserve">
+    <value>รีเซ็ตการตั้งค่า Fullstrap ทั้งหมด</value>
+  </data>
+  <data name="Fullstrap.Update.Current" xml:space="preserve">
+    <value>เวอร์ชันปัจจุบัน: {0}</value>
+  </data>
+  <data name="Fullstrap.Update.Checking" xml:space="preserve">
+    <value>กำลังตรวจหาอัปเดต...</value>
+  </data>
+  <data name="Fullstrap.Update.Available" xml:space="preserve">
+    <value>มีเวอร์ชัน {0} พร้อมใช้งาน</value>
+  </data>
+  <data name="Fullstrap.Update.UpToDate" xml:space="preserve">
+    <value>คุณใช้เวอร์ชันล่าสุดอยู่แล้ว ({0})</value>
+  </data>
+  <data name="Fullstrap.Update.NotReady" xml:space="preserve">
+    <value>เวอร์ชัน {0} ยังไม่พร้อมใช้งาน</value>
+  </data>
+  <data name="Fullstrap.Update.NoRelease" xml:space="preserve">
+    <value>ยังไม่มีการเผยแพร่เวอร์ชัน (เวอร์ชันปัจจุบัน: {0})</value>
+  </data>
+  <data name="Fullstrap.Update.CheckFailed" xml:space="preserve">
+    <value>ไม่สามารถตรวจหาอัปเดตได้</value>
+  </data>
+  <data name="Fullstrap.Update.CloseFirst" xml:space="preserve">
+    <value>ปิด Roblox และหน้าต่างอื่นของ Fullstrap ก่อนอัปเดต</value>
+  </data>
+  <data name="Fullstrap.Update.Confirm" xml:space="preserve">
+    <value>ติดตั้งเวอร์ชัน {0} หรือไม่ Fullstrap จะรีสตาร์ท และการเปลี่ยนแปลงที่ยังไม่ได้บันทึกจะหายไป</value>
+  </data>
+  <data name="Fullstrap.Update.Downloading" xml:space="preserve">
+    <value>กำลังดาวน์โหลดเวอร์ชัน {0}...</value>
+  </data>
+  <data name="Fullstrap.Update.Updating" xml:space="preserve">
+    <value>กำลังอัปเดตเป็นเวอร์ชัน {0}...</value>
+  </data>
+  <data name="Fullstrap.Update.Failed" xml:space="preserve">
+    <value>การอัปเดตล้มเหลว</value>
+  </data>
+  <data name="Fullstrap.Update.BadDownload" xml:space="preserve">
+    <value>ไฟล์ที่ดาวน์โหลดไม่สมบูรณ์หรือไม่ถูกต้อง</value>
+  </data>
+  <data name="Fullstrap.Reset.CloseRoblox" xml:space="preserve">
+    <value>ปิด Roblox ก่อนทำการรีเซ็ต</value>
+  </data>
+  <data name="Fullstrap.Reset.Confirm" xml:space="preserve">
+    <value>รีเซ็ตการตั้งค่า Fullstrap ทั้งหมด รวมถึง fast flag เคอร์เซอร์ และฟอนต์ใช่หรือไม่ ประวัติของคุณจะยังคงอยู่</value>
+  </data>
+  <data name="Fullstrap.Reset.Done" xml:space="preserve">
+    <value>รีเซ็ตการตั้งค่าแล้ว Fullstrap จะปิดลง</value>
+  </data>
+  <data name="Fullstrap.Flags.Allow" xml:space="preserve">
+    <value>อนุญาตให้ Fullstrap ใช้ fast flag</value>
+  </data>
+  <data name="Fullstrap.Flags.Saved" xml:space="preserve">
+    <value>บันทึกแล้ว</value>
+  </data>
+  <data name="Fullstrap.Ping.Value" xml:space="preserve">
+    <value>Ping {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Partial" xml:space="preserve">
+    <value>Ping ≥ {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Loss" xml:space="preserve">
+    <value>สูญหาย {0}%</value>
+  </data>
+  <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
+    <value>ไม่สามารถวัด Ping ได้</value>
+  </data>
+  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
+    <value>เวลาเล่นแยกตามเกม</value>
+  </data>
+  <data name="Fullstrap.History.Refresh" xml:space="preserve">
+    <value>รีเฟรช</value>
+  </data>
+  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
+    <value>ล้างทั้งหมด</value>
+  </data>
+  <data name="Fullstrap.History.Playtime" xml:space="preserve">
+    <value>เวลาเล่น</value>
+  </data>
+  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
+    <value>เซสชันล่าสุด</value>
+  </data>
+  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
+    <value>ล้างประวัติและเวลาเล่นทั้งหมดใช่หรือไม่</value>
+  </data>
+  <data name="Fullstrap.History.Game" xml:space="preserve">
+    <value>เกม {0}</value>
+  </data>
+  <data name="Fullstrap.Cursors.Title" xml:space="preserve">
+    <value>เคอร์เซอร์</value>
+  </data>
+  <data name="Fullstrap.Cursors.Arrow" xml:space="preserve">
+    <value>ลูกศร</value>
+  </data>
+  <data name="Fullstrap.Cursors.ArrowFar" xml:space="preserve">
+    <value>ลูกศร (วัตถุที่อยู่ไกล)</value>
+  </data>
+  <data name="Fullstrap.Cursors.TextBeam" xml:space="preserve">
+    <value>การป้อนข้อความ</value>
+  </data>
+  <data name="Fullstrap.Cursors.ShiftLock" xml:space="preserve">
+    <value>Shift lock</value>
+  </data>
+  <data name="Fullstrap.Cursors.Choose" xml:space="preserve">
+    <value>เลือก</value>
+  </data>
+  <data name="Fullstrap.Cursors.Custom" xml:space="preserve">
+    <value>กำหนดเอง</value>
+  </data>
+  <data name="Fullstrap.Cursors.PngImage" xml:space="preserve">
+    <value>รูปภาพ PNG</value>
+  </data>
+  <data name="Fullstrap.Cursors.NotPng" xml:space="preserve">
+    <value>ไฟล์นี้ไม่ใช่รูปภาพ PNG</value>
+  </data>
+  <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
+    <value>ไม่รู้จักรูปแบบไฟล์การตั้งค่าของ Roblox จึงไม่มีการเปลี่ยนแปลงใด ๆ</value>
   </data>
 </root>

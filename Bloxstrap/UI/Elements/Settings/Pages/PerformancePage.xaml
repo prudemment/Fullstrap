@@ -3,25 +3,26 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+      xmlns:resources="clr-namespace:Bloxstrap.Resources"
       Title="PerformancePage"
       Scrollable="True">
     <StackPanel Margin="0,0,14,14">
-        <TextBlock Text="Mode patate" FontSize="20" FontWeight="Medium" Margin="0,0,0,4" />
-        <controls:OptionControl Header="Potato graphics">
+        <TextBlock Text="{x:Static resources:Strings.Fullstrap_Perf_PotatoSection}" FontSize="20" FontWeight="Medium" Margin="0,0,0,4" />
+        <controls:OptionControl Header="{x:Static resources:Strings.Fullstrap_Perf_PotatoGraphics}">
             <ui:ToggleSwitch IsChecked="{Binding PotatoMode, Mode=TwoWay}" />
         </controls:OptionControl>
         <TextBlock Text="FPS" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
-        <controls:OptionControl Header="FPS illimités">
+        <controls:OptionControl Header="{x:Static resources:Strings.Fullstrap_Perf_UnlockFps}">
             <ui:ToggleSwitch IsChecked="{Binding UnlockFps, Mode=TwoWay}" />
         </controls:OptionControl>
-        <controls:OptionControl Header="Priorité Windows supérieure à la normale">
+        <controls:OptionControl Header="{x:Static resources:Strings.Fullstrap_Perf_HighPriority}">
             <ui:ToggleSwitch IsChecked="{Binding BoostHighPriority, Mode=TwoWay}" />
         </controls:OptionControl>
-        <controls:OptionControl Header="Utiliser la carte graphique haute performance">
+        <controls:OptionControl Header="{x:Static resources:Strings.Fullstrap_Perf_HighGpu}">
             <ui:ToggleSwitch IsChecked="{Binding BoostHighPerformanceGpu, Mode=TwoWay}" />
         </controls:OptionControl>
-        <TextBlock Text="Affichage en jeu" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
-        <controls:OptionControl Header="Afficher le ping">
+        <TextBlock Text="{x:Static resources:Strings.Fullstrap_Perf_InGame}" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
+        <controls:OptionControl Header="{x:Static resources:Strings.Fullstrap_Perf_ShowPing}">
             <ui:ToggleSwitch IsChecked="{Binding ShowPingOverlay, Mode=TwoWay}" />
         </controls:OptionControl>
     </StackPanel>

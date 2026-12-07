@@ -25,7 +25,7 @@ namespace Bloxstrap.Fullstrap
             if (!System.Version.TryParse(parts[0], out var version))
                 return null;
 
-            return new Version(version.Major, version.Minor, Math.Max(version.Build, 0), parts.Length > 1 ? 0 : 1);
+            return new Version(version.Major, version.Minor, Math.Max(version.Build, 0), Math.Max(version.Revision, 0) * 2 + (parts.Length > 1 ? 0 : 1));
         }
 
         public static GithubRelease? Newest(IEnumerable<GithubRelease> releases) =>
@@ -99,7 +99,7 @@ namespace Bloxstrap.Fullstrap
                     await response.Content.CopyToAsync(file, timeout.Token);
 
                 if (!IsExecutable(partial, response.Content.Headers.ContentLength))
-                    throw new InvalidDataException("Le fichier téléchargé est incomplet ou invalide.");
+                    throw new InvalidDataException(Strings.Fullstrap_Update_BadDownload);
 
                 File.Move(partial, target, true);
 

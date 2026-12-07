@@ -62,32 +62,32 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 new(StarChanged)
                 {
                     Name = "Fullstrap",
-                    Description = "Le bootstrapper avec tout ce dont tu as besoin, et encore plus.",
-                    Price = "Gratuit",
+                    Description = Strings.Fullstrap_Hub_Fullstrap_Description,
+                    Price = Strings.Fullstrap_Hub_Price_Free,
                     IsInstalled = true
                 },
                 new(StarChanged)
                 {
                     Name = "Bladstrap",
-                    Description = "L'extension de qualité dédiée à blade ball.",
-                    Price = "Gratuit 1 mois"
+                    Description = Strings.Fullstrap_Hub_Bladstrap_Description,
+                    Price = Strings.Fullstrap_Hub_Price_FreeMonth
                 },
                 new(StarChanged)
                 {
                     Name = "Traderstrap",
-                    Description = "L'extension dédiée aux traders pros et débutants.",
-                    Price = "Gratuit"
+                    Description = Strings.Fullstrap_Hub_Traderstrap_Description,
+                    Price = Strings.Fullstrap_Hub_Price_Free
                 },
                 new(StarChanged)
                 {
                     Name = "Designstrap",
-                    Description = "L'extension dédiée aux créateurs Roblox.",
-                    Price = "Achat via robux"
+                    Description = Strings.Fullstrap_Hub_Designstrap_Description,
+                    Price = Strings.Fullstrap_Hub_Price_Robux
                 },
                 new(StarChanged)
                 {
                     Name = "Korblestrap",
-                    Price = "Achat via robux"
+                    Price = Strings.Fullstrap_Hub_Price_Robux
                 },
             };
 

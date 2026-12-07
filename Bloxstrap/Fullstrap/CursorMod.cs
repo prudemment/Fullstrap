@@ -23,7 +23,7 @@ namespace Bloxstrap.Fullstrap
         public static void Install(string source, string relative)
         {
             if (!IsPng(source))
-                throw new InvalidDataException("Ce fichier n'est pas une image PNG.");
+                throw new InvalidDataException(Strings.Fullstrap_Cursors_NotPng);
 
             string target = TargetPath(relative);
             Directory.CreateDirectory(Path.GetDirectoryName(target)!);

@@ -65,7 +65,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         private async Task Clear()
         {
-            var result = Frontend.ShowMessageBox("Effacer tout l'historique et le temps de jeu ?", MessageBoxImage.Question, MessageBoxButton.YesNo);
+            var result = Frontend.ShowMessageBox(Strings.Fullstrap_History_ConfirmClear, MessageBoxImage.Question, MessageBoxButton.YesNo);
 
             if (result != MessageBoxResult.Yes)
                 return;
@@ -74,7 +74,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
             await Load();
         }
 
-        private string Name(long id) => _names.TryGetValue(id, out string? name) ? name : $"Jeu {id}";
+        private string Name(long id) => _names.TryGetValue(id, out string? name) ? name : String.Format(Strings.Fullstrap_History_Game, id);
 
         private void Show(PlayData data)
         {

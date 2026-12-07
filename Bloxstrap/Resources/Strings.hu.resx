@@ -1368,4 +1368,237 @@ Alapértelmezés szerint {1}.</value>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (4. verzió + új felület)</value>
   </data>
+  <data name="Dialog.Exception.Info.1" xml:space="preserve">
+    <value>Kivétel történt</value>
+  </data>
+  <data name="Dialog.Exception.Info.2" xml:space="preserve">
+    <value>Ez a probléma már szerepelhet a [Wikiben]({0}).
+
+Ha nem, kérjük, jelentsd ezt a kivételt egy [GitHub-hibajegyen]({1}) keresztül, a naplófájllal együtt.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
+    <value>A(z) '{0}' bejegyzés érvénytelen, mert az értéknek egész számnak kell lennie</value>
+  </data>
+  <data name="Uninstaller.Text" xml:space="preserve">
+    <value>Az eltávolítás törli a Fullstrapet a rendszeredről, és automatikusan újrakonfigurálja az alapértelmezett Roblox-indítót, ha az még telepítve van.
+
+Az eltávolítási folyamat hátrahagyhat néhány dolgot, ezért előfordulhat, hogy manuálisan kell törölnöd a maradék fájlokat ott, ahová a Fullstrap telepítve volt.
+
+A Fullstrap a következő helyre volt telepítve: "{1}".</value>
+  </data>
+  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
+    <value>Először nézd meg a [Fullstrap Wikit]({0}), hogy a probléma megoldása szerepel-e már ott.
+
+Ha nem, jelentsd ezt a kivételt a fork karbantartóinak. Ne jelentsd a Fullstrap GitHub-hibajegyei között, mivel ez nem hivatalos build.</value>
+  </data>
+  <data name="LaunchMenu.RobloxCommunity" xml:space="preserve">
+    <value>Roblox-közösség</value>
+  </data>
+  <data name="Common.RobloxPlayer" xml:space="preserve">
+    <value>Roblox Player</value>
+  </data>
+  <data name="Common.RobloxStudio" xml:space="preserve">
+    <value>Roblox Studio</value>
+  </data>
+  <data name="Common.Settings" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="LaunchMenu.News.WhatsNew" xml:space="preserve">
+    <value>Újdonságok</value>
+  </data>
+  <data name="LaunchMenu.News.More" xml:space="preserve">
+    <value>További hírek</value>
+  </data>
+  <data name="Menu.Bloxstrap.Newsfeed.Title" xml:space="preserve">
+    <value>Hírfolyam megjelenítése</value>
+  </data>
+  <data name="Fullstrap.Nav.Home" xml:space="preserve">
+    <value>Főoldal</value>
+  </data>
+  <data name="Fullstrap.Nav.Bootstrappers" xml:space="preserve">
+    <value>Bootstrapperek</value>
+  </data>
+  <data name="Fullstrap.Nav.Performance" xml:space="preserve">
+    <value>Teljesítmény</value>
+  </data>
+  <data name="Fullstrap.Nav.History" xml:space="preserve">
+    <value>Előzmények</value>
+  </data>
+  <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
+    <value>Mentés és a Roblox indítása</value>
+  </data>
+  <data name="Fullstrap.Hub.StartupBootstrapper" xml:space="preserve">
+    <value>Bootstrapper megnyitva indításkor</value>
+  </data>
+  <data name="Fullstrap.Hub.Fullstrap.Description" xml:space="preserve">
+    <value>A Bootstrapper mindennel, amire szükséged van, és még többel.</value>
+  </data>
+  <data name="Fullstrap.Hub.Bladstrap.Description" xml:space="preserve">
+    <value>A Blade Ballnak szentelt minőségi bővítmény.</value>
+  </data>
+  <data name="Fullstrap.Hub.Traderstrap.Description" xml:space="preserve">
+    <value>A profi és kezdő kereskedőknek szánt bővítmény.</value>
+  </data>
+  <data name="Fullstrap.Hub.Designstrap.Description" xml:space="preserve">
+    <value>A Roblox-alkotóknak szánt bővítmény.</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Free" xml:space="preserve">
+    <value>Ingyenes</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.FreeMonth" xml:space="preserve">
+    <value>Ingyenes 1 hónapig</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Robux" xml:space="preserve">
+    <value>Vásárlás Robuxszal</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoSection" xml:space="preserve">
+    <value>Krumpli mód</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
+    <value>Krumpli grafika</value>
+  </data>
+  <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
+    <value>Korlátlan FPS</value>
+  </data>
+  <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
+    <value>Normálisnál magasabb Windows-prioritás</value>
+  </data>
+  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
+    <value>A nagy teljesítményű videokártya használata</value>
+  </data>
+  <data name="Fullstrap.Perf.InGame" xml:space="preserve">
+    <value>Játékon belüli megjelenítés</value>
+  </data>
+  <data name="Fullstrap.Perf.ShowPing" xml:space="preserve">
+    <value>Ping megjelenítése</value>
+  </data>
+  <data name="Fullstrap.Page.AutoUpdate" xml:space="preserve">
+    <value>A Fullstrap automatikus frissítése</value>
+  </data>
+  <data name="Fullstrap.Page.Update" xml:space="preserve">
+    <value>Fullstrap frissítése</value>
+  </data>
+  <data name="Fullstrap.Page.UpdateButton" xml:space="preserve">
+    <value>Frissítés</value>
+  </data>
+  <data name="Fullstrap.Page.ResetAll" xml:space="preserve">
+    <value>A Fullstrap összes beállításának visszaállítása</value>
+  </data>
+  <data name="Fullstrap.Update.Current" xml:space="preserve">
+    <value>Jelenlegi verzió: {0}</value>
+  </data>
+  <data name="Fullstrap.Update.Checking" xml:space="preserve">
+    <value>Frissítés keresése...</value>
+  </data>
+  <data name="Fullstrap.Update.Available" xml:space="preserve">
+    <value>A(z) {0} verzió elérhető</value>
+  </data>
+  <data name="Fullstrap.Update.UpToDate" xml:space="preserve">
+    <value>A legújabb verziót használod ({0})</value>
+  </data>
+  <data name="Fullstrap.Update.NotReady" xml:space="preserve">
+    <value>A(z) {0} verzió még nem készült el</value>
+  </data>
+  <data name="Fullstrap.Update.NoRelease" xml:space="preserve">
+    <value>Nincs közzétett kiadás (jelenlegi verzió: {0})</value>
+  </data>
+  <data name="Fullstrap.Update.CheckFailed" xml:space="preserve">
+    <value>A frissítések keresése nem sikerült</value>
+  </data>
+  <data name="Fullstrap.Update.CloseFirst" xml:space="preserve">
+    <value>A frissítés előtt zárd be a Robloxot és a Fullstrap többi ablakát.</value>
+  </data>
+  <data name="Fullstrap.Update.Confirm" xml:space="preserve">
+    <value>Telepíted a(z) {0} verziót? A Fullstrap újraindul, a nem mentett módosítások elvesznek.</value>
+  </data>
+  <data name="Fullstrap.Update.Downloading" xml:space="preserve">
+    <value>A(z) {0} verzió letöltése...</value>
+  </data>
+  <data name="Fullstrap.Update.Updating" xml:space="preserve">
+    <value>Frissítés a(z) {0} verzióra...</value>
+  </data>
+  <data name="Fullstrap.Update.Failed" xml:space="preserve">
+    <value>A frissítés nem sikerült</value>
+  </data>
+  <data name="Fullstrap.Update.BadDownload" xml:space="preserve">
+    <value>A letöltött fájl hiányos vagy érvénytelen.</value>
+  </data>
+  <data name="Fullstrap.Reset.CloseRoblox" xml:space="preserve">
+    <value>A visszaállítás előtt zárd be a Robloxot.</value>
+  </data>
+  <data name="Fullstrap.Reset.Confirm" xml:space="preserve">
+    <value>Visszaállítod a Fullstrap összes beállítását, beleértve a fast flageket, a kurzorokat és a betűtípust? Az előzmények megmaradnak.</value>
+  </data>
+  <data name="Fullstrap.Reset.Done" xml:space="preserve">
+    <value>A beállítások visszaállítva. A Fullstrap bezárul.</value>
+  </data>
+  <data name="Fullstrap.Flags.Allow" xml:space="preserve">
+    <value>A Fullstrap használhasson fast flageket</value>
+  </data>
+  <data name="Fullstrap.Flags.Saved" xml:space="preserve">
+    <value>Mentve</value>
+  </data>
+  <data name="Fullstrap.Ping.Value" xml:space="preserve">
+    <value>Ping {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Partial" xml:space="preserve">
+    <value>Ping ≥ {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Loss" xml:space="preserve">
+    <value>veszteség {0}%</value>
+  </data>
+  <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
+    <value>A Ping nem érhető el</value>
+  </data>
+  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
+    <value>Játékidő játékonként</value>
+  </data>
+  <data name="Fullstrap.History.Refresh" xml:space="preserve">
+    <value>Frissítés</value>
+  </data>
+  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
+    <value>Összes törlése</value>
+  </data>
+  <data name="Fullstrap.History.Playtime" xml:space="preserve">
+    <value>Játékidő</value>
+  </data>
+  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
+    <value>Legutóbbi munkamenetek</value>
+  </data>
+  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
+    <value>Törlöd az összes előzményt és játékidőt?</value>
+  </data>
+  <data name="Fullstrap.History.Game" xml:space="preserve">
+    <value>{0}. játék</value>
+  </data>
+  <data name="Fullstrap.Cursors.Title" xml:space="preserve">
+    <value>Kurzorok</value>
+  </data>
+  <data name="Fullstrap.Cursors.Arrow" xml:space="preserve">
+    <value>Nyíl</value>
+  </data>
+  <data name="Fullstrap.Cursors.ArrowFar" xml:space="preserve">
+    <value>Nyíl (távoli objektum)</value>
+  </data>
+  <data name="Fullstrap.Cursors.TextBeam" xml:space="preserve">
+    <value>Szövegbevitel</value>
+  </data>
+  <data name="Fullstrap.Cursors.ShiftLock" xml:space="preserve">
+    <value>Shift lock</value>
+  </data>
+  <data name="Fullstrap.Cursors.Choose" xml:space="preserve">
+    <value>Kiválasztás</value>
+  </data>
+  <data name="Fullstrap.Cursors.Custom" xml:space="preserve">
+    <value>Egyéni</value>
+  </data>
+  <data name="Fullstrap.Cursors.PngImage" xml:space="preserve">
+    <value>PNG-kép</value>
+  </data>
+  <data name="Fullstrap.Cursors.NotPng" xml:space="preserve">
+    <value>Ez a fájl nem PNG-kép.</value>
+  </data>
+  <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
+    <value>A Roblox beállításfájljának formátuma ismeretlen, semmi sem változott.</value>
+  </data>
 </root>

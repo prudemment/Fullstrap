@@ -3591,5 +3591,572 @@ namespace Bloxstrap.Resources {
                 return ResourceManager.GetString("Uninstaller.Uninstall", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Home.
+        /// </summary>
+        public static string Fullstrap_Nav_Home {
+            get {
+                return ResourceManager.GetString("Fullstrap.Nav.Home", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bootstrappers.
+        /// </summary>
+        public static string Fullstrap_Nav_Bootstrappers {
+            get {
+                return ResourceManager.GetString("Fullstrap.Nav.Bootstrappers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Performance.
+        /// </summary>
+        public static string Fullstrap_Nav_Performance {
+            get {
+                return ResourceManager.GetString("Fullstrap.Nav.Performance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to History.
+        /// </summary>
+        public static string Fullstrap_Nav_History {
+            get {
+                return ResourceManager.GetString("Fullstrap.Nav.History", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save and launch Roblox.
+        /// </summary>
+        public static string Fullstrap_SaveAndLaunch {
+            get {
+                return ResourceManager.GetString("Fullstrap.SaveAndLaunch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bootstrapper opened at startup.
+        /// </summary>
+        public static string Fullstrap_Hub_StartupBootstrapper {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.StartupBootstrapper", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The bootstrapper with everything you need, and more..
+        /// </summary>
+        public static string Fullstrap_Hub_Fullstrap_Description {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Fullstrap.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The quality extension dedicated to Blade Ball..
+        /// </summary>
+        public static string Fullstrap_Hub_Bladstrap_Description {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Bladstrap.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The extension dedicated to pro and beginner traders..
+        /// </summary>
+        public static string Fullstrap_Hub_Traderstrap_Description {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Traderstrap.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The extension dedicated to Roblox creators..
+        /// </summary>
+        public static string Fullstrap_Hub_Designstrap_Description {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Designstrap.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Free.
+        /// </summary>
+        public static string Fullstrap_Hub_Price_Free {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Price.Free", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Free for 1 month.
+        /// </summary>
+        public static string Fullstrap_Hub_Price_FreeMonth {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Price.FreeMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Purchase with Robux.
+        /// </summary>
+        public static string Fullstrap_Hub_Price_Robux {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Price.Robux", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Potato mode.
+        /// </summary>
+        public static string Fullstrap_Perf_PotatoSection {
+            get {
+                return ResourceManager.GetString("Fullstrap.Perf.PotatoSection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Potato graphics.
+        /// </summary>
+        public static string Fullstrap_Perf_PotatoGraphics {
+            get {
+                return ResourceManager.GetString("Fullstrap.Perf.PotatoGraphics", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unlimited FPS.
+        /// </summary>
+        public static string Fullstrap_Perf_UnlockFps {
+            get {
+                return ResourceManager.GetString("Fullstrap.Perf.UnlockFps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows priority above normal.
+        /// </summary>
+        public static string Fullstrap_Perf_HighPriority {
+            get {
+                return ResourceManager.GetString("Fullstrap.Perf.HighPriority", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use the high-performance graphics card.
+        /// </summary>
+        public static string Fullstrap_Perf_HighGpu {
+            get {
+                return ResourceManager.GetString("Fullstrap.Perf.HighGpu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In-game display.
+        /// </summary>
+        public static string Fullstrap_Perf_InGame {
+            get {
+                return ResourceManager.GetString("Fullstrap.Perf.InGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show ping.
+        /// </summary>
+        public static string Fullstrap_Perf_ShowPing {
+            get {
+                return ResourceManager.GetString("Fullstrap.Perf.ShowPing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic Fullstrap update.
+        /// </summary>
+        public static string Fullstrap_Page_AutoUpdate {
+            get {
+                return ResourceManager.GetString("Fullstrap.Page.AutoUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update Fullstrap.
+        /// </summary>
+        public static string Fullstrap_Page_Update {
+            get {
+                return ResourceManager.GetString("Fullstrap.Page.Update", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update.
+        /// </summary>
+        public static string Fullstrap_Page_UpdateButton {
+            get {
+                return ResourceManager.GetString("Fullstrap.Page.UpdateButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset all Fullstrap settings.
+        /// </summary>
+        public static string Fullstrap_Page_ResetAll {
+            get {
+                return ResourceManager.GetString("Fullstrap.Page.ResetAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current version: {0}.
+        /// </summary>
+        public static string Fullstrap_Update_Current {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.Current", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking for an update....
+        /// </summary>
+        public static string Fullstrap_Update_Checking {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.Checking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0} available.
+        /// </summary>
+        public static string Fullstrap_Update_Available {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.Available", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You have the latest version ({0}).
+        /// </summary>
+        public static string Fullstrap_Update_UpToDate {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.UpToDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0} is not ready yet.
+        /// </summary>
+        public static string Fullstrap_Update_NotReady {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.NotReady", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No release published (current version: {0}).
+        /// </summary>
+        public static string Fullstrap_Update_NoRelease {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.NoRelease", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to check for updates.
+        /// </summary>
+        public static string Fullstrap_Update_CheckFailed {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.CheckFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close Roblox and Fullstrap's other windows before updating..
+        /// </summary>
+        public static string Fullstrap_Update_CloseFirst {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.CloseFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install version {0}? Fullstrap will restart and unsaved changes will be lost..
+        /// </summary>
+        public static string Fullstrap_Update_Confirm {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.Confirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downloading version {0}....
+        /// </summary>
+        public static string Fullstrap_Update_Downloading {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.Downloading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Updating to version {0}....
+        /// </summary>
+        public static string Fullstrap_Update_Updating {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.Updating", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The update failed.
+        /// </summary>
+        public static string Fullstrap_Update_Failed {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The downloaded file is incomplete or invalid..
+        /// </summary>
+        public static string Fullstrap_Update_BadDownload {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.BadDownload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close Roblox before resetting..
+        /// </summary>
+        public static string Fullstrap_Reset_CloseRoblox {
+            get {
+                return ResourceManager.GetString("Fullstrap.Reset.CloseRoblox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset all Fullstrap settings, including fast flags, cursors and font? Your history is kept..
+        /// </summary>
+        public static string Fullstrap_Reset_Confirm {
+            get {
+                return ResourceManager.GetString("Fullstrap.Reset.Confirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Settings reset. Fullstrap will close..
+        /// </summary>
+        public static string Fullstrap_Reset_Done {
+            get {
+                return ResourceManager.GetString("Fullstrap.Reset.Done", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow Fullstrap to use fast flags.
+        /// </summary>
+        public static string Fullstrap_Flags_Allow {
+            get {
+                return ResourceManager.GetString("Fullstrap.Flags.Allow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saved.
+        /// </summary>
+        public static string Fullstrap_Flags_Saved {
+            get {
+                return ResourceManager.GetString("Fullstrap.Flags.Saved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ping {0} ms.
+        /// </summary>
+        public static string Fullstrap_Ping_Value {
+            get {
+                return ResourceManager.GetString("Fullstrap.Ping.Value", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ping ≥ {0} ms.
+        /// </summary>
+        public static string Fullstrap_Ping_Partial {
+            get {
+                return ResourceManager.GetString("Fullstrap.Ping.Partial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to loss {0}%.
+        /// </summary>
+        public static string Fullstrap_Ping_Loss {
+            get {
+                return ResourceManager.GetString("Fullstrap.Ping.Loss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ping unavailable.
+        /// </summary>
+        public static string Fullstrap_Ping_Unavailable {
+            get {
+                return ResourceManager.GetString("Fullstrap.Ping.Unavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Playtime per game.
+        /// </summary>
+        public static string Fullstrap_History_KeepPlaytime {
+            get {
+                return ResourceManager.GetString("Fullstrap.History.KeepPlaytime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh.
+        /// </summary>
+        public static string Fullstrap_History_Refresh {
+            get {
+                return ResourceManager.GetString("Fullstrap.History.Refresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear all.
+        /// </summary>
+        public static string Fullstrap_History_ClearAll {
+            get {
+                return ResourceManager.GetString("Fullstrap.History.ClearAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Playtime.
+        /// </summary>
+        public static string Fullstrap_History_Playtime {
+            get {
+                return ResourceManager.GetString("Fullstrap.History.Playtime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recent sessions.
+        /// </summary>
+        public static string Fullstrap_History_LastSessions {
+            get {
+                return ResourceManager.GetString("Fullstrap.History.LastSessions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear all history and playtime?.
+        /// </summary>
+        public static string Fullstrap_History_ConfirmClear {
+            get {
+                return ResourceManager.GetString("Fullstrap.History.ConfirmClear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game {0}.
+        /// </summary>
+        public static string Fullstrap_History_Game {
+            get {
+                return ResourceManager.GetString("Fullstrap.History.Game", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cursors.
+        /// </summary>
+        public static string Fullstrap_Cursors_Title {
+            get {
+                return ResourceManager.GetString("Fullstrap.Cursors.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Arrow.
+        /// </summary>
+        public static string Fullstrap_Cursors_Arrow {
+            get {
+                return ResourceManager.GetString("Fullstrap.Cursors.Arrow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Arrow (far object).
+        /// </summary>
+        public static string Fullstrap_Cursors_ArrowFar {
+            get {
+                return ResourceManager.GetString("Fullstrap.Cursors.ArrowFar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text input.
+        /// </summary>
+        public static string Fullstrap_Cursors_TextBeam {
+            get {
+                return ResourceManager.GetString("Fullstrap.Cursors.TextBeam", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shift lock.
+        /// </summary>
+        public static string Fullstrap_Cursors_ShiftLock {
+            get {
+                return ResourceManager.GetString("Fullstrap.Cursors.ShiftLock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose.
+        /// </summary>
+        public static string Fullstrap_Cursors_Choose {
+            get {
+                return ResourceManager.GetString("Fullstrap.Cursors.Choose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom.
+        /// </summary>
+        public static string Fullstrap_Cursors_Custom {
+            get {
+                return ResourceManager.GetString("Fullstrap.Cursors.Custom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PNG image.
+        /// </summary>
+        public static string Fullstrap_Cursors_PngImage {
+            get {
+                return ResourceManager.GetString("Fullstrap.Cursors.PngImage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This file is not a PNG image..
+        /// </summary>
+        public static string Fullstrap_Cursors_NotPng {
+            get {
+                return ResourceManager.GetString("Fullstrap.Cursors.NotPng", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unrecognised Roblox settings file format, nothing was changed..
+        /// </summary>
+        public static string Fullstrap_Roblox_SettingsFormat {
+            get {
+                return ResourceManager.GetString("Fullstrap.Roblox.SettingsFormat", resourceCulture);
+            }
+        }
     }
 }

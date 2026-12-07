@@ -56,7 +56,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             App.Settings.Save();
 
             Reload();
-            Status.Text = "Enregistré";
+            Status.Text = Strings.Fullstrap_Flags_Saved;
         }
 
         private void OpenFlagEditor(object? sender, EventArgs e)

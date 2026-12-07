@@ -20,16 +20,16 @@
 
 
 
-        <controls:OptionControl Header="Bootstrapper ouvert au démarrage">
+        <controls:OptionControl Header="{x:Static resources:Strings.Fullstrap_Hub_StartupBootstrapper}">
             <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding StartupChoices, Mode=OneTime}" SelectedItem="{Binding StartupBootstrapper, Mode=TwoWay}" />
         </controls:OptionControl>
 
-        <controls:OptionControl Header="Mise à jour automatique de Fullstrap">
+        <controls:OptionControl Header="{x:Static resources:Strings.Fullstrap_Page_AutoUpdate}">
             <ui:ToggleSwitch IsChecked="{Binding UpdateCheckingEnabled, Mode=TwoWay}" />
         </controls:OptionControl>
 
-        <controls:OptionControl Header="Mettre à jour Fullstrap" Description="{Binding UpdateStatus, Mode=OneWay}">
-            <ui:Button Content="Mettre à jour" Command="{Binding UpdateCommand, Mode=OneTime}" />
+        <controls:OptionControl Header="{x:Static resources:Strings.Fullstrap_Page_Update}" Description="{Binding UpdateStatus, Mode=OneWay}">
+            <ui:Button Content="{x:Static resources:Strings.Fullstrap_Page_UpdateButton}" Command="{Binding UpdateCommand, Mode=OneTime}" />
         </controls:OptionControl>
 
         <!-- This does not need i18n as this is locked behind "Developer Mode" -->
@@ -79,8 +79,8 @@
             </Grid>
         </ui:CardExpander>
 
-        <controls:OptionControl Margin="0,8,0,0" Header="Réinitialiser tous les paramètres de Fullstrap">
-            <ui:Button Content="Réinitialiser" Appearance="Danger" Command="{Binding ResetEverythingCommand}" />
+        <controls:OptionControl Margin="0,8,0,0" Header="{x:Static resources:Strings.Fullstrap_Page_ResetAll}">
+            <ui:Button Content="{x:Static resources:Strings.Common_Reset}" Appearance="Danger" Command="{Binding ResetEverythingCommand}" />
         </controls:OptionControl>
     </StackPanel>
 </ui:UiPage>

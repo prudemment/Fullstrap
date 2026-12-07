@@ -59,7 +59,7 @@ namespace Bloxstrap.Fullstrap
                 .Element("Properties");
 
             if (properties is null)
-                throw new InvalidDataException("Format du fichier de réglages Roblox non reconnu, rien n'a été modifié.");
+                throw new InvalidDataException(Strings.Fullstrap_Roblox_SettingsFormat);
 
             properties.Add(new XElement(type, new XAttribute("name", name), value));
         }

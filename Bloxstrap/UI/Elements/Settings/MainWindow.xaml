@@ -53,10 +53,10 @@
 
             <ui:NavigationFluent x:Name="RootNavigation" Grid.Row="1" Grid.Column="0" Margin="0,0,12,0" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0">
                 <ui:NavigationFluent.Items>
-                    <ui:NavigationItem Content="Accueil" PageType="{x:Type pages:HomePage}" Icon="Home24" Tag="home" />
-                    <ui:NavigationItem Content="Bootstrappers" PageType="{x:Type pages:HubPage}" Icon="Briefcase24" Tag="hub" />
-                    <ui:NavigationItem Content="Performance" PageType="{x:Type pages:PerformancePage}" Icon="TopSpeed24" Tag="performance" />
-                    <ui:NavigationItem Content="Historique" PageType="{x:Type pages:HistoryPage}" Icon="History24" Tag="history" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Fullstrap_Nav_Home}" PageType="{x:Type pages:HomePage}" Icon="Home24" Tag="home" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Fullstrap_Nav_Bootstrappers}" PageType="{x:Type pages:HubPage}" Icon="Briefcase24" Tag="hub" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Fullstrap_Nav_Performance}" PageType="{x:Type pages:PerformancePage}" Icon="TopSpeed24" Tag="performance" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Fullstrap_Nav_History}" PageType="{x:Type pages:HistoryPage}" Icon="History24" Tag="history" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Integrations_Title}" PageType="{x:Type pages:IntegrationsPage}" Icon="Add28" Tag="integrations" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Behaviour_Title}" PageType="{x:Type pages:BehaviourPage}" Icon="PlaySettings20" Tag="bootstrapper" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Mods_Title}" PageType="{x:Type pages:ModsPage}" Icon="WrenchScrewdriver20" Tag="mods" />
@@ -109,7 +109,7 @@
                 <ui:Button Content="{x:Static resources:Strings.Menu_Save}" Command="{Binding SaveSettingsCommand, Mode=OneWay}" />
             </StatusBarItem>
             <StatusBarItem Grid.Column="3" Padding="4,0,0,0">
-                <ui:Button Content="Sauvegarder et lancer Roblox" Command="{Binding SaveAndLaunchCommand, Mode=OneTime}" />
+                <ui:Button Content="{x:Static resources:Strings.Fullstrap_SaveAndLaunch}" Command="{Binding SaveAndLaunchCommand, Mode=OneTime}" />
             </StatusBarItem>
             <StatusBarItem Grid.Column="4" Padding="4,0,0,0">
                 <ui:Button Content="{x:Static resources:Strings.Common_Close}" Command="{Binding CloseWindowCommand, Mode=OneWay}" />

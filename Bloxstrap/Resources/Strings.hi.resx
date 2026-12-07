@@ -1397,4 +1397,196 @@ Default {1} par ja raha hai.</value>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Naya UI)</value>
   </data>
+  <data name="Common.Settings" xml:space="preserve">
+    <value>सेटिंग्स</value>
+  </data>
+  <data name="Fullstrap.Nav.Home" xml:space="preserve">
+    <value>होम</value>
+  </data>
+  <data name="Fullstrap.Nav.Bootstrappers" xml:space="preserve">
+    <value>Bootstrapper</value>
+  </data>
+  <data name="Fullstrap.Nav.Performance" xml:space="preserve">
+    <value>परफॉर्मेंस</value>
+  </data>
+  <data name="Fullstrap.Nav.History" xml:space="preserve">
+    <value>हिस्ट्री</value>
+  </data>
+  <data name="Fullstrap.SaveAndLaunch" xml:space="preserve">
+    <value>सेव करें और Roblox लॉन्च करें</value>
+  </data>
+  <data name="Fullstrap.Hub.StartupBootstrapper" xml:space="preserve">
+    <value>स्टार्टअप पर Bootstrapper खुला</value>
+  </data>
+  <data name="Fullstrap.Hub.Fullstrap.Description" xml:space="preserve">
+    <value>वह Bootstrapper जिसमें आपकी ज़रूरत की हर चीज़ है, और उससे भी ज़्यादा।</value>
+  </data>
+  <data name="Fullstrap.Hub.Bladstrap.Description" xml:space="preserve">
+    <value>Blade Ball के लिए समर्पित उच्च गुणवत्ता वाला एक्सटेंशन।</value>
+  </data>
+  <data name="Fullstrap.Hub.Traderstrap.Description" xml:space="preserve">
+    <value>प्रो और नए ट्रेडर्स के लिए समर्पित एक्सटेंशन।</value>
+  </data>
+  <data name="Fullstrap.Hub.Designstrap.Description" xml:space="preserve">
+    <value>Roblox क्रिएटर्स के लिए समर्पित एक्सटेंशन।</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Free" xml:space="preserve">
+    <value>मुफ़्त</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.FreeMonth" xml:space="preserve">
+    <value>1 महीने के लिए मुफ़्त</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.Robux" xml:space="preserve">
+    <value>Robux से खरीदें</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoSection" xml:space="preserve">
+    <value>पोटैटो मोड</value>
+  </data>
+  <data name="Fullstrap.Perf.PotatoGraphics" xml:space="preserve">
+    <value>पोटैटो ग्राफ़िक्स</value>
+  </data>
+  <data name="Fullstrap.Perf.UnlockFps" xml:space="preserve">
+    <value>असीमित FPS</value>
+  </data>
+  <data name="Fullstrap.Perf.HighPriority" xml:space="preserve">
+    <value>सामान्य से ऊपर Windows प्राथमिकता</value>
+  </data>
+  <data name="Fullstrap.Perf.HighGpu" xml:space="preserve">
+    <value>हाई-परफॉर्मेंस ग्राफ़िक्स कार्ड का उपयोग करें</value>
+  </data>
+  <data name="Fullstrap.Perf.InGame" xml:space="preserve">
+    <value>गेम के अंदर डिस्प्ले</value>
+  </data>
+  <data name="Fullstrap.Perf.ShowPing" xml:space="preserve">
+    <value>Ping दिखाएँ</value>
+  </data>
+  <data name="Fullstrap.Page.AutoUpdate" xml:space="preserve">
+    <value>Fullstrap का ऑटोमैटिक अपडेट</value>
+  </data>
+  <data name="Fullstrap.Page.Update" xml:space="preserve">
+    <value>Fullstrap अपडेट करें</value>
+  </data>
+  <data name="Fullstrap.Page.UpdateButton" xml:space="preserve">
+    <value>अपडेट करें</value>
+  </data>
+  <data name="Fullstrap.Page.ResetAll" xml:space="preserve">
+    <value>Fullstrap की सभी सेटिंग्स रीसेट करें</value>
+  </data>
+  <data name="Fullstrap.Update.Current" xml:space="preserve">
+    <value>वर्तमान वर्शन: {0}</value>
+  </data>
+  <data name="Fullstrap.Update.Checking" xml:space="preserve">
+    <value>अपडेट की जाँच हो रही है...</value>
+  </data>
+  <data name="Fullstrap.Update.Available" xml:space="preserve">
+    <value>वर्शन {0} उपलब्ध है</value>
+  </data>
+  <data name="Fullstrap.Update.UpToDate" xml:space="preserve">
+    <value>आपके पास नवीनतम वर्शन ({0}) है</value>
+  </data>
+  <data name="Fullstrap.Update.NotReady" xml:space="preserve">
+    <value>वर्शन {0} अभी तैयार नहीं है</value>
+  </data>
+  <data name="Fullstrap.Update.NoRelease" xml:space="preserve">
+    <value>कोई रिलीज़ प्रकाशित नहीं हुई (वर्तमान वर्शन: {0})</value>
+  </data>
+  <data name="Fullstrap.Update.CheckFailed" xml:space="preserve">
+    <value>अपडेट की जाँच नहीं हो सकी</value>
+  </data>
+  <data name="Fullstrap.Update.CloseFirst" xml:space="preserve">
+    <value>अपडेट करने से पहले Roblox और Fullstrap की अन्य विंडो बंद करें।</value>
+  </data>
+  <data name="Fullstrap.Update.Confirm" xml:space="preserve">
+    <value>वर्शन {0} इंस्टॉल करें? Fullstrap रीस्टार्ट होगा और बिना सेव किए बदलाव खो जाएँगे।</value>
+  </data>
+  <data name="Fullstrap.Update.Downloading" xml:space="preserve">
+    <value>वर्शन {0} डाउनलोड हो रहा है...</value>
+  </data>
+  <data name="Fullstrap.Update.Updating" xml:space="preserve">
+    <value>वर्शन {0} पर अपडेट हो रहा है...</value>
+  </data>
+  <data name="Fullstrap.Update.Failed" xml:space="preserve">
+    <value>अपडेट विफल रहा</value>
+  </data>
+  <data name="Fullstrap.Update.BadDownload" xml:space="preserve">
+    <value>डाउनलोड की गई फ़ाइल अधूरी या अमान्य है।</value>
+  </data>
+  <data name="Fullstrap.Reset.CloseRoblox" xml:space="preserve">
+    <value>रीसेट करने से पहले Roblox बंद करें।</value>
+  </data>
+  <data name="Fullstrap.Reset.Confirm" xml:space="preserve">
+    <value>fast flags, कर्सर और फ़ॉन्ट सहित Fullstrap की सभी सेटिंग्स रीसेट करें? आपकी हिस्ट्री सुरक्षित रहेगी।</value>
+  </data>
+  <data name="Fullstrap.Reset.Done" xml:space="preserve">
+    <value>सेटिंग्स रीसेट हो गईं। Fullstrap बंद हो जाएगा।</value>
+  </data>
+  <data name="Fullstrap.Flags.Allow" xml:space="preserve">
+    <value>Fullstrap को fast flags इस्तेमाल करने की अनुमति दें</value>
+  </data>
+  <data name="Fullstrap.Flags.Saved" xml:space="preserve">
+    <value>सेव हो गया</value>
+  </data>
+  <data name="Fullstrap.Ping.Value" xml:space="preserve">
+    <value>Ping {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Partial" xml:space="preserve">
+    <value>Ping ≥ {0} ms</value>
+  </data>
+  <data name="Fullstrap.Ping.Loss" xml:space="preserve">
+    <value>लॉस {0}%</value>
+  </data>
+  <data name="Fullstrap.Ping.Unavailable" xml:space="preserve">
+    <value>Ping उपलब्ध नहीं है</value>
+  </data>
+  <data name="Fullstrap.History.KeepPlaytime" xml:space="preserve">
+    <value>प्रति गेम खेलने का समय</value>
+  </data>
+  <data name="Fullstrap.History.Refresh" xml:space="preserve">
+    <value>रीफ़्रेश करें</value>
+  </data>
+  <data name="Fullstrap.History.ClearAll" xml:space="preserve">
+    <value>सब साफ़ करें</value>
+  </data>
+  <data name="Fullstrap.History.Playtime" xml:space="preserve">
+    <value>खेलने का समय</value>
+  </data>
+  <data name="Fullstrap.History.LastSessions" xml:space="preserve">
+    <value>हाल के सेशन</value>
+  </data>
+  <data name="Fullstrap.History.ConfirmClear" xml:space="preserve">
+    <value>सारी हिस्ट्री और खेलने का समय साफ़ करें?</value>
+  </data>
+  <data name="Fullstrap.History.Game" xml:space="preserve">
+    <value>गेम {0}</value>
+  </data>
+  <data name="Fullstrap.Cursors.Title" xml:space="preserve">
+    <value>कर्सर</value>
+  </data>
+  <data name="Fullstrap.Cursors.Arrow" xml:space="preserve">
+    <value>ऐरो</value>
+  </data>
+  <data name="Fullstrap.Cursors.ArrowFar" xml:space="preserve">
+    <value>ऐरो (दूर की वस्तु)</value>
+  </data>
+  <data name="Fullstrap.Cursors.TextBeam" xml:space="preserve">
+    <value>टेक्स्ट इनपुट</value>
+  </data>
+  <data name="Fullstrap.Cursors.ShiftLock" xml:space="preserve">
+    <value>Shift lock</value>
+  </data>
+  <data name="Fullstrap.Cursors.Choose" xml:space="preserve">
+    <value>चुनें</value>
+  </data>
+  <data name="Fullstrap.Cursors.Custom" xml:space="preserve">
+    <value>कस्टम</value>
+  </data>
+  <data name="Fullstrap.Cursors.PngImage" xml:space="preserve">
+    <value>PNG इमेज</value>
+  </data>
+  <data name="Fullstrap.Cursors.NotPng" xml:space="preserve">
+    <value>यह फ़ाइल PNG इमेज नहीं है।</value>
+  </data>
+  <data name="Fullstrap.Roblox.SettingsFormat" xml:space="preserve">
+    <value>Roblox सेटिंग्स फ़ाइल का फ़ॉर्मैट पहचाना नहीं गया, कुछ भी नहीं बदला गया।</value>
+  </data>
 </root>

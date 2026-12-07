@@ -25,7 +25,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
             set => App.Settings.Prop.StartupBootstrapper = value;
         }
 
-        private string _updateStatus = $"Version actuelle : {App.Version}";
+        private string _updateStatus = String.Format(Strings.Fullstrap_Update_Current, App.Version);
 
         private bool _updating;
 
@@ -50,17 +50,17 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
             try
             {
-                UpdateStatus = "Recherche d'une mise à jour...";
+                UpdateStatus = Strings.Fullstrap_Update_Checking;
 
                 var update = await Updater.Check();
 
                 UpdateStatus = update.State switch
                 {
-                    UpdateState.Available => $"Version {update.Version} disponible",
-                    UpdateState.UpToDate => $"Tu as la dernière version ({App.Version})",
-                    UpdateState.NotReady => $"La version {update.Version} n'est pas encore prête",
-                    UpdateState.NoRelease => $"Aucune version publiée (version actuelle : {App.Version})",
-                    _ => "Impossible de vérifier les mises à jour"
+                    UpdateState.Available => String.Format(Strings.Fullstrap_Update_Available, update.Version),
+                    UpdateState.UpToDate => String.Format(Strings.Fullstrap_Update_UpToDate, App.Version),
+                    UpdateState.NotReady => String.Format(Strings.Fullstrap_Update_NotReady, update.Version),
+                    UpdateState.NoRelease => String.Format(Strings.Fullstrap_Update_NoRelease, App.Version),
+                    _ => Strings.Fullstrap_Update_CheckFailed
                 };
 
                 if (update.State != UpdateState.Available)
@@ -68,16 +68,16 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
                 if (Updater.OtherInstancesRunning())
                 {
-                    Frontend.ShowMessageBox("Ferme Roblox et les autres fenêtres de Fullstrap avant de mettre à jour.", MessageBoxImage.Warning);
+                    Frontend.ShowMessageBox(Strings.Fullstrap_Update_CloseFirst, MessageBoxImage.Warning);
                     return;
                 }
 
-                var result = Frontend.ShowMessageBox($"Installer la version {update.Version} ? Fullstrap va redémarrer et les modifications non enregistrées seront perdues.", MessageBoxImage.Question, MessageBoxButton.YesNo);
+                var result = Frontend.ShowMessageBox(String.Format(Strings.Fullstrap_Update_Confirm, update.Version), MessageBoxImage.Question, MessageBoxButton.YesNo);
 
                 if (result != MessageBoxResult.Yes)
                     return;
 
-                UpdateStatus = $"Téléchargement de la version {update.Version}...";
+                UpdateStatus = String.Format(Strings.Fullstrap_Update_Downloading, update.Version);
 
                 Updater.Start(await Updater.Download(update), new[] { "-settings" });
                 App.Terminate();
@@ -85,7 +85,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
             catch (Exception ex)
             {
                 App.Logger.WriteException("BloxstrapViewModel::Update", ex);
-                UpdateStatus = "La mise à jour a échoué";
+                UpdateStatus = Strings.Fullstrap_Update_Failed;
             }
             finally
             {
@@ -123,11 +123,11 @@ namespace Bloxstrap.UI.ViewModels.Settings
         {
             if (Process.GetProcessesByName(App.RobloxPlayerAppName).Any())
             {
-                Frontend.ShowMessageBox("Ferme Roblox avant de réinitialiser.", MessageBoxImage.Warning);
+                Frontend.ShowMessageBox(Strings.Fullstrap_Reset_CloseRoblox, MessageBoxImage.Warning);
                 return;
             }
 
-            var result = Frontend.ShowMessageBox("Remettre tous les paramètres de Fullstrap à zéro, y compris les fast flags, les curseurs et la police ? L'historique est conservé.", MessageBoxImage.Warning, MessageBoxButton.YesNo);
+            var result = Frontend.ShowMessageBox(Strings.Fullstrap_Reset_Confirm, MessageBoxImage.Warning, MessageBoxButton.YesNo);
 
             if (result != MessageBoxResult.Yes)
                 return;
@@ -137,7 +137,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 FlagDraft.Text = null;
                 App.PendingSettingTasks.Clear();
                 FullReset.Run();
-                Frontend.ShowMessageBox("Paramètres réinitialisés. Fullstrap va se fermer.", MessageBoxImage.Information);
+                Frontend.ShowMessageBox(Strings.Fullstrap_Reset_Done, MessageBoxImage.Information);
                 App.Terminate();
             }
             catch (Exception ex)

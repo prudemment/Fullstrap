@@ -48,15 +48,15 @@
             </ui:CardAction>
         </Grid>
 
-        <TextBlock Text="Curseurs" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+        <TextBlock Text="{x:Static resources:Strings.Fullstrap_Cursors_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
 
         <ItemsControl ItemsSource="{Binding Cursors}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
                     <controls:OptionControl Header="{Binding Label, Mode=OneWay}" Description="{Binding State, Mode=OneWay}">
                         <StackPanel Orientation="Horizontal">
-                            <ui:Button Content="Choisir" Command="{Binding ChooseCommand}" Margin="0,0,8,0" />
-                            <ui:Button Content="Réinitialiser" Command="{Binding ResetCommand}" />
+                            <ui:Button Content="{x:Static resources:Strings.Fullstrap_Cursors_Choose}" Command="{Binding ChooseCommand}" Margin="0,0,8,0" />
+                            <ui:Button Content="{x:Static resources:Strings.Common_Reset}" Command="{Binding ResetCommand}" />
                         </StackPanel>
                     </controls:OptionControl>
                 </DataTemplate>

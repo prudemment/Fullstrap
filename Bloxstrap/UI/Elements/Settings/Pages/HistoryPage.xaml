@@ -3,18 +3,19 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       xmlns:controls="clr-namespace:Bloxstrap.UI.Elements.Controls"
+      xmlns:resources="clr-namespace:Bloxstrap.Resources"
       Title="HistoryPage"
       Scrollable="True">
     <StackPanel Margin="0,0,14,14">
-        <controls:OptionControl Header="Historique des jeux">
+        <controls:OptionControl Header="{x:Static resources:Strings.ContextMenu_GameHistory_Title}">
             <ui:ToggleSwitch IsChecked="{Binding KeepHistory, Mode=TwoWay}" />
         </controls:OptionControl>
-        <controls:OptionControl Header="Temps de jeu par jeu">
+        <controls:OptionControl Header="{x:Static resources:Strings.Fullstrap_History_KeepPlaytime}">
             <ui:ToggleSwitch IsChecked="{Binding KeepPlaytime, Mode=TwoWay}" />
         </controls:OptionControl>
-        <ui:Button Content="Actualiser" Command="{Binding RefreshCommand}" Margin="0,8,0,0" HorizontalAlignment="Left" />
-        <ui:Button Content="Tout effacer" Command="{Binding ClearCommand}" Margin="0,8,0,0" HorizontalAlignment="Left" />
-        <TextBlock Text="Temps de jeu" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
+        <ui:Button Content="{x:Static resources:Strings.Fullstrap_History_Refresh}" Command="{Binding RefreshCommand}" Margin="0,8,0,0" HorizontalAlignment="Left" />
+        <ui:Button Content="{x:Static resources:Strings.Fullstrap_History_ClearAll}" Command="{Binding ClearCommand}" Margin="0,8,0,0" HorizontalAlignment="Left" />
+        <TextBlock Text="{x:Static resources:Strings.Fullstrap_History_Playtime}" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
         <ItemsControl ItemsSource="{Binding Playtime}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
@@ -22,7 +23,7 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <TextBlock Text="Dernières parties" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
+        <TextBlock Text="{x:Static resources:Strings.Fullstrap_History_LastSessions}" FontSize="20" FontWeight="Medium" Margin="0,16,0,4" />
         <ItemsControl ItemsSource="{Binding Sessions}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>

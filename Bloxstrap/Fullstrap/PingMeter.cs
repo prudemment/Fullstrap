@@ -85,7 +85,7 @@ namespace Bloxstrap.Fullstrap
                     if (stats.Median is long median)
                     {
                         int loss = stats.LossPercent;
-                        Text = partial ? $"Ping ≥ {median} ms" : $"Ping {median} ms" + (loss > 0 ? $"  perte {loss}%" : "");
+                        Text = partial ? String.Format(Strings.Fullstrap_Ping_Partial, median) : String.Format(Strings.Fullstrap_Ping_Value, median) + (loss > 0 ? "  " + String.Format(Strings.Fullstrap_Ping_Loss, loss) : "");
                     }
 
                     if (failures >= 4 && !partial && stats.Median is null)
@@ -94,7 +94,7 @@ namespace Bloxstrap.Fullstrap
 
                         if (hop is null)
                         {
-                            Text = "Ping indisponible";
+                            Text = Strings.Fullstrap_Ping_Unavailable;
                             target = null;
                         }
                         else
@@ -113,7 +113,7 @@ namespace Bloxstrap.Fullstrap
                 catch (Exception ex)
                 {
                     App.Logger.WriteException("PingMeter::Loop", ex);
-                    Text = "Ping indisponible";
+                    Text = Strings.Fullstrap_Ping_Unavailable;
                     target = null;
                 }
             }

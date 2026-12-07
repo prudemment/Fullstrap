@@ -21,7 +21,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
             _target = target;
         }
 
-        public string State => File.Exists(CursorMod.TargetPath(_target)) ? "Personnalisé" : "Par défaut";
+        public string State => File.Exists(CursorMod.TargetPath(_target)) ? Strings.Fullstrap_Cursors_Custom : Strings.Common_Default;
 
         public ICommand ChooseCommand => new RelayCommand(Choose);
 
@@ -29,7 +29,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         private void Choose()
         {
-            var dialog = new OpenFileDialog { Filter = "Image PNG|*.png" };
+            var dialog = new OpenFileDialog { Filter = $"{Strings.Fullstrap_Cursors_PngImage}|*.png" };
 
             if (dialog.ShowDialog() == true)
                 Run(() => CursorMod.Install(dialog.FileName, _target));

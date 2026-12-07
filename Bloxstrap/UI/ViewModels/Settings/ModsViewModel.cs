@@ -60,10 +60,10 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public IReadOnlyList<CursorSlot> Cursors { get; } = new List<CursorSlot>
         {
-            new("Flèche", CursorMod.Arrow),
-            new("Flèche (objet éloigné)", CursorMod.ArrowFar),
-            new("Saisie de texte", CursorMod.TextBeam),
-            new("Shift lock", CursorMod.ShiftLock),
+            new(Strings.Fullstrap_Cursors_Arrow, CursorMod.Arrow),
+            new(Strings.Fullstrap_Cursors_ArrowFar, CursorMod.ArrowFar),
+            new(Strings.Fullstrap_Cursors_TextBeam, CursorMod.TextBeam),
+            new(Strings.Fullstrap_Cursors_ShiftLock, CursorMod.ShiftLock),
         };
 
         public ICommand OpenModsFolderCommand => new RelayCommand(OpenModsFolder);
