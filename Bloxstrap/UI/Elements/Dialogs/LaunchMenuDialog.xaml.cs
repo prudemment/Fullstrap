@@ -13,6 +13,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
         public NextAction CloseAction = NextAction.Terminate;
 
         private bool _closed;
+        private bool _closing;
 
         public LaunchMenuDialog()
         {
@@ -20,6 +21,10 @@ namespace Bloxstrap.UI.Elements.Dialogs
 
             viewModel.CloseWindowRequest += (_, closeAction) =>
             {
+                // Close/Show/Hide throw if the window is already closing
+                if (_closing || _closed)
+                    return;
+
                 CloseAction = closeAction;
                 Close();
             };
@@ -34,6 +39,12 @@ namespace Bloxstrap.UI.Elements.Dialogs
                 logoFilename = "WordmarkLight.png";
 
             Logo.Source = new BitmapImage(new Uri($"pack://application:,,,/Resources/{logoFilename}"));
+
+            Closing += (_, e) =>
+            {
+                if (!e.Cancel)
+                    _closing = true;
+            };
 
             Closed += (_, _) => _closed = true;
             Loaded += (_, _) => AutoUpdate(viewModel);
@@ -51,7 +62,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
             {
                 var update = await Updater.Check();
 
-                if (_closed || update.State != UpdateState.Available)
+                if (_closed || _closing || update.State != UpdateState.Available)
                     return;
 
                 viewModel.UpdateStatus = String.Format(Strings.Fullstrap_Update_Updating, update.Version);
@@ -86,7 +97,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
 
                 await work;
 
-                if (!_closed)
+                if (!_closed && !_closing)
                 {
                     viewModel.UpdateStatus = Strings.Fullstrap_Update_Failed;
                     Show();
@@ -97,7 +108,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
                 App.Logger.WriteException("LaunchMenuDialog::AutoUpdate", ex);
                 viewModel.UpdateStatus = Strings.Fullstrap_Update_Failed;
 
-                if (dialog is not null && !_closed)
+                if (dialog is not null && !_closed && !_closing)
                     Show();
             }
         }

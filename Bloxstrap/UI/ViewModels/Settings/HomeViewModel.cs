@@ -89,6 +89,23 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public ObservableCollection<RecentGameCard> Games { get; } = new();
 
+        private bool _showAllRecommended;
+
+        public Visibility HomeVisibility => _showAllRecommended ? Visibility.Collapsed : Visibility.Visible;
+
+        public Visibility AllRecommendedVisibility => _showAllRecommended ? Visibility.Visible : Visibility.Collapsed;
+
+        public ICommand OpenRecommendedCommand => new RelayCommand(() => ShowAllRecommended(true));
+
+        public ICommand BackCommand => new RelayCommand(() => ShowAllRecommended(false));
+
+        private void ShowAllRecommended(bool show)
+        {
+            _showAllRecommended = show;
+            OnPropertyChanged(nameof(HomeVisibility));
+            OnPropertyChanged(nameof(AllRecommendedVisibility));
+        }
+
         public Visibility RecommendedVisibility => Recommended.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
 
         public Visibility GamesVisibility => Games.Count > 0 ? Visibility.Visible : Visibility.Collapsed;

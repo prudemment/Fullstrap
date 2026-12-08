@@ -27,7 +27,7 @@ namespace Bloxstrap.UI.Elements.Settings
             _viewModel = viewModel;
 
             viewModel.RequestSaveNoticeEvent += (_, _) => SettingsSavedSnackbar.Show();
-            viewModel.RequestCloseWindowEvent += (_, _) => Close();
+            viewModel.RequestCloseWindowEvent += (_, _) => SafeClose();
 
             DataContext = viewModel;
             
@@ -91,7 +91,16 @@ namespace Bloxstrap.UI.Elements.Settings
 
         public void ShowWindow() => Show();
 
-        public void CloseWindow() => Close();
+        public void CloseWindow() => SafeClose();
+
+        private bool _isClosing;
+
+        // Close throws if the window is already closing
+        private void SafeClose()
+        {
+            if (!_isClosing)
+                Close();
+        }
 
         #endregion INavigationWindow methods
 
@@ -107,6 +116,8 @@ namespace Bloxstrap.UI.Elements.Settings
                 AskBeforeClosing();
                 return;
             }
+
+            _isClosing = true;
 
             _state.Width = this.Width;
             _state.Height = this.Height;
@@ -132,7 +143,7 @@ namespace Bloxstrap.UI.Elements.Settings
                     return;
 
                 _closeConfirmed = true;
-                Close();
+                SafeClose();
             }
             finally
             {

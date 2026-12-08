@@ -10,7 +10,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 {
     public partial class HomePage
     {
-        private static readonly TimeSpan HoverDelay = TimeSpan.FromSeconds(3);
+        private static readonly TimeSpan HoverDelay = TimeSpan.FromSeconds(0.7);
         private const double PreviewWidth = 368;
 
         private readonly DispatcherTimer _hoverTimer = new() { Interval = HoverDelay };
@@ -32,6 +32,12 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             InitializeComponent();
 
             _hoverTimer.Tick += HoverTimer_Tick;
+
+            viewModel.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(HomeViewModel.HomeVisibility))
+                    HidePreview(true);
+            };
 
             Loaded += async (_, _) =>
             {
