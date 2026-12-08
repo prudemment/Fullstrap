@@ -2,14 +2,11 @@
 
   <!-- versions shown in Fullstrap are read from the "fullstrap versions" folder (edit those two files to change them) -->
   <PropertyGroup>
-    <CurrentVersionFile>$(MSBuildThisFileDirectory)..\fullstrap versions\version actuelle.txt</CurrentVersionFile>
-    <DevVersionFile>$(MSBuildThisFileDirectory)..\fullstrap versions\version dev.txt</DevVersionFile>
+    <CurrentVersionFile>$(MSBuildThisFileDirectory).m4n\fullstrap versions\version actuelle.txt</CurrentVersionFile>
+    <DevVersionFile>$(MSBuildThisFileDirectory).m4n\fullstrap versions\version dev.txt</DevVersionFile>
   </PropertyGroup>
-  <PropertyGroup Condition="Exists('$(CurrentVersionFile)')">
+  <PropertyGroup>
     <FullstrapVersion>$([System.IO.File]::ReadAllText('$(CurrentVersionFile)').Trim())</FullstrapVersion>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(FullstrapVersion)' == ''">
-    <FullstrapVersion>0.2.3-beta</FullstrapVersion>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -42,8 +39,8 @@
     <Resource Include="Resources\RobloxStudio.png" />
     <Resource Include="Resources\Logo.png" />
     <Resource Include="Resources\Cards\*.png" />
-    <EmbeddedResource Include="..\game recommandations\recommandations.txt" LogicalName="Fullstrap.GameRecommandations.txt" />
-    <EmbeddedResource Include="..\fullstrap versions\version dev.txt" LogicalName="Fullstrap.DevVersion.txt" Condition="Exists('$(DevVersionFile)')" />
+    <EmbeddedResource Include=".m4n\game recommandations\recommandations.txt" LogicalName="Fullstrap.GameRecommandations.txt" />
+    <EmbeddedResource Include=".m4n\fullstrap versions\version dev.txt" LogicalName="Fullstrap.DevVersion.txt" />
     <Resource Include="Resources\WordmarkDark.png" />
     <Resource Include="Resources\WordmarkLight.png" />
     <EmbeddedResource Include="UI\Style\Editor-Theme-Dark.xshd" />
