@@ -1568,6 +1568,37 @@ Defaulting to {1}.</value>
   <data name="Fullstrap.LaunchMenu.Studio" xml:space="preserve">
     <value>Studio</value>
   </data>
+  <data name="Fullstrap.Menu.UnsavedBeforeClose" xml:space="preserve">
+    <value>You have unsaved changes. Save them before closing?</value>
+  </data>
+  <data name="Fullstrap.Menu.UnsavedBeforeUpdate" xml:space="preserve">
+    <value>You have unsaved changes. Save them before updating?</value>
+  </data>
+  <data name="Fullstrap.Home.ConfirmLaunch" xml:space="preserve">
+    <value>Launch {0}?</value>
+  </data>
+  <data name="Fullstrap.Home.Playing" xml:space="preserve">
+    <value>Playing</value>
+  </data>
+  <data name="Fullstrap.Home.Favorites" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+  <data name="Fullstrap.Home.AgoJustNow" xml:space="preserve">
+    <value>Just now</value>
+  </data>
+  <data name="Fullstrap.Home.AgoMinutes" xml:space="preserve">
+    <value>{0} min ago</value>
+  </data>
+  <data name="Fullstrap.Home.AgoHours" xml:space="preserve">
+    <value>{0} h ago</value>
+  </data>
+  <data name="Fullstrap.Home.AgoDays" xml:space="preserve">
+    <value>{0} d ago</value>
+  </data>
+  <data name="Fullstrap.Update.NewerLaunched" xml:space="preserve">
+    <value>The version of Fullstrap you've launched ({0}) is newer than the version you currently have installed ({1}).
+Would you like to update your installed version with it?</value>
+  </data>
   <data name="Fullstrap.Home.Recommended" xml:space="preserve">
     <value>Recommended by Fullstrap</value>
   </data>

@@ -4160,6 +4160,96 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You have unsaved changes. Save them before closing?.
+        /// </summary>
+        public static string Fullstrap_Menu_UnsavedBeforeClose {
+            get {
+                return ResourceManager.GetString("Fullstrap.Menu.UnsavedBeforeClose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You have unsaved changes. Save them before updating?.
+        /// </summary>
+        public static string Fullstrap_Menu_UnsavedBeforeUpdate {
+            get {
+                return ResourceManager.GetString("Fullstrap.Menu.UnsavedBeforeUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Launch {0}?.
+        /// </summary>
+        public static string Fullstrap_Home_ConfirmLaunch {
+            get {
+                return ResourceManager.GetString("Fullstrap.Home.ConfirmLaunch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Playing.
+        /// </summary>
+        public static string Fullstrap_Home_Playing {
+            get {
+                return ResourceManager.GetString("Fullstrap.Home.Playing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Favorites.
+        /// </summary>
+        public static string Fullstrap_Home_Favorites {
+            get {
+                return ResourceManager.GetString("Fullstrap.Home.Favorites", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Just now.
+        /// </summary>
+        public static string Fullstrap_Home_AgoJustNow {
+            get {
+                return ResourceManager.GetString("Fullstrap.Home.AgoJustNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} min ago.
+        /// </summary>
+        public static string Fullstrap_Home_AgoMinutes {
+            get {
+                return ResourceManager.GetString("Fullstrap.Home.AgoMinutes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} h ago.
+        /// </summary>
+        public static string Fullstrap_Home_AgoHours {
+            get {
+                return ResourceManager.GetString("Fullstrap.Home.AgoHours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} d ago.
+        /// </summary>
+        public static string Fullstrap_Home_AgoDays {
+            get {
+                return ResourceManager.GetString("Fullstrap.Home.AgoDays", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The version of Fullstrap you've launched is newer than the installed one.
+        /// </summary>
+        public static string Fullstrap_Update_NewerLaunched {
+            get {
+                return ResourceManager.GetString("Fullstrap.Update.NewerLaunched", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Recommended by Fullstrap.
         /// </summary>
         public static string Fullstrap_Home_Recommended {

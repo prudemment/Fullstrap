@@ -17,6 +17,20 @@
 
         public bool Loaded { get; protected set; } = false;
 
+        private string? _cleanSnapshot;
+
+        private string Snapshot() => JsonSerializer.Serialize(_prop);
+
+        /// <summary>
+        /// Remembers the current values as the saved ones
+        /// </summary>
+        public void MarkClean() => _cleanSnapshot = Snapshot();
+
+        /// <summary>
+        /// Have the values been modified since the last save (or since <see cref="MarkClean"/>)?
+        /// </summary>
+        public bool HasUnsavedChanges => _cleanSnapshot is not null && _cleanSnapshot != Snapshot();
+
         public virtual string ClassName { get; }
 
         public virtual string FileName => $"{ClassName}.json";
@@ -116,6 +130,7 @@
                 File.WriteAllText(FileLocation, contents);
 
                 LastFileHash = MD5Hash.FromString(contents);
+                _cleanSnapshot = Snapshot();
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

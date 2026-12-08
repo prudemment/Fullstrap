@@ -97,6 +97,9 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 if (result != MessageBoxResult.Yes)
                     return;
 
+                if (await SettingsSaver.AskToSave(Strings.Fullstrap_Menu_UnsavedBeforeUpdate) == MessageBoxResult.Cancel)
+                    return;
+
                 UpdateStatus = String.Format(Strings.Fullstrap_Update_Downloading, update.Version);
 
                 Updater.Start(await Updater.Download(update), new[] { "-settings" });

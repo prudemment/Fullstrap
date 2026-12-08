@@ -377,7 +377,12 @@ namespace Bloxstrap
             if (MD5Hash.FromFile(Paths.Process) == MD5Hash.FromFile(Paths.Application))
                 return;
 
-            if (currentVer is not null && existingVer is not null && Utilities.CompareVersions(currentVer, existingVer) == VersionComparison.LessThan)
+            var launchedParsed = Bloxstrap.Fullstrap.Updater.Parse(currentVer);
+            var installedParsed = Bloxstrap.Fullstrap.Updater.Parse(existingVer);
+            bool launchedIsNewer = launchedParsed is not null && installedParsed is not null && launchedParsed > installedParsed;
+            bool launchedIsOlder = launchedParsed is not null && installedParsed is not null && launchedParsed < installedParsed;
+
+            if (launchedIsOlder || (launchedParsed is null && currentVer is not null && existingVer is not null && Utilities.CompareVersions(currentVer, existingVer) == VersionComparison.LessThan))
             {
                 var result = Frontend.ShowMessageBox(
                     Strings.InstallChecker_VersionLessThanInstalled,
@@ -392,8 +397,11 @@ namespace Bloxstrap
             // silently upgrade version if the command line flag is set or if we're launching from an auto update
             if (!isAutoUpgrade)
             {
+                // a newer version than the installed one was launched: offer to update with it
                 var result = Frontend.ShowMessageBox(
-                    Strings.InstallChecker_VersionDifferentThanInstalled,
+                    launchedIsNewer
+                        ? String.Format(Strings.Fullstrap_Update_NewerLaunched, currentVer, existingVer)
+                        : Strings.InstallChecker_VersionDifferentThanInstalled,
                     MessageBoxImage.Question,
                     MessageBoxButton.YesNo
                 );

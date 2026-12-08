@@ -21,6 +21,8 @@ namespace Bloxstrap.UI.Elements.Settings
 
         public MainWindow(bool showAlreadyRunningWarning)
         {
+            App.Settings.MarkClean();
+
             var viewModel = new MainWindowViewModel();
             _viewModel = viewModel;
 
@@ -93,16 +95,19 @@ namespace Bloxstrap.UI.Elements.Settings
 
         #endregion INavigationWindow methods
 
+        private bool _closeConfirmed;
+        private bool _askingToClose;
+
+        // whatever closes the window (X button, Alt+F4, launch...) goes through here
         private void WpfUiWindow_Closing(object sender, CancelEventArgs e)
         {
-            if (!_viewModel.SkipUnsavedCheck && (App.FastFlags.Changed || FlagDraft.Pending || App.PendingSettingTasks.Any()))
+            if (!_closeConfirmed && !_viewModel.SkipUnsavedCheck && SettingsSaver.HasUnsavedChanges)
             {
-                var result = Frontend.ShowMessageBox(Strings.Menu_UnsavedChanges, MessageBoxImage.Warning, MessageBoxButton.YesNo);
-
-                if (result != MessageBoxResult.Yes)
-                    e.Cancel = true;
+                e.Cancel = true;
+                AskBeforeClosing();
+                return;
             }
-            
+
             _state.Width = this.Width;
             _state.Height = this.Height;
 
@@ -110,6 +115,29 @@ namespace Bloxstrap.UI.Elements.Settings
             _state.Left = this.Left;
 
             App.State.Save();
+        }
+
+        private async void AskBeforeClosing()
+        {
+            if (_askingToClose)
+                return;
+
+            _askingToClose = true;
+
+            try
+            {
+                var result = await SettingsSaver.AskToSave(Strings.Fullstrap_Menu_UnsavedBeforeClose);
+
+                if (result == MessageBoxResult.Cancel)
+                    return;
+
+                _closeConfirmed = true;
+                Close();
+            }
+            finally
+            {
+                _askingToClose = false;
+            }
         }
 
         private void WpfUiWindow_Closed(object sender, EventArgs e)

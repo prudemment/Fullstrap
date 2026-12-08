@@ -12,10 +12,12 @@ namespace Bloxstrap.UI.ViewModels.Settings
     public class RecentGameCard : NotifyPropertyChangedViewModel
     {
         private readonly long _placeId;
-        private readonly Action<long> _play;
+        private readonly Action<long, string> _play;
+        private string _playingText = "";
+        private string _favoritesText = "";
         private string _iconUrl;
 
-        public RecentGameCard(long universeId, string name, string description, string iconUrl, long placeId, Action<long> play)
+        public RecentGameCard(long universeId, string name, string description, string iconUrl, long placeId, string lastPlayedText, Action<long, string> play)
         {
             UniverseId = universeId;
             Name = name;
@@ -23,6 +25,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
             _iconUrl = iconUrl;
             _placeId = placeId;
             _play = play;
+            LastPlayedText = lastPlayedText;
             PlayCommand = new RelayCommand(Play);
         }
 
@@ -43,12 +46,38 @@ namespace Bloxstrap.UI.ViewModels.Settings
             }
         }
 
+        // "5 min ago", only for recently played games
+        public string LastPlayedText { get; }
+
+        public Visibility LastPlayedVisibility => LastPlayedText.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        // shown in the floating card
+        public string PlayingText
+        {
+            get => _playingText;
+            set
+            {
+                _playingText = value;
+                OnPropertyChanged(nameof(PlayingText));
+            }
+        }
+
+        public string FavoritesText
+        {
+            get => _favoritesText;
+            set
+            {
+                _favoritesText = value;
+                OnPropertyChanged(nameof(FavoritesText));
+            }
+        }
+
         public ICommand PlayCommand { get; }
 
         private void Play()
         {
             if (_placeId > 0)
-                _play(_placeId);
+                _play(_placeId, Name);
         }
     }
 
@@ -66,7 +95,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public Visibility EmptyVisibility => Games.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
 
-        public Action<long>? PlayRequested { get; set; }
+        public Action<long, string>? PlayRequested { get; set; }
 
         public ICommand OpenPlaytimeCommand => new RelayCommand(() => new PlaytimeWindow().ShowDialog());
 
@@ -86,10 +115,10 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 Games.Clear();
 
                 foreach (var game in recommended)
-                    Recommended.Add(CreateCard(game.Value, game.Key));
+                    Recommended.Add(CreateCard(game.Value, game.Key, null));
 
                 foreach (var game in recent)
-                    Games.Add(CreateCard(game.UniverseId, game.PlaceId));
+                    Games.Add(CreateCard(game.UniverseId, game.PlaceId, game.LastPlayed));
 
                 OnPropertyChanged(nameof(RecommendedVisibility));
                 OnPropertyChanged(nameof(GamesVisibility));
@@ -109,17 +138,52 @@ namespace Bloxstrap.UI.ViewModels.Settings
             }
         }
 
-        private RecentGameCard CreateCard(long universeId, long placeId)
+        public static string FormatAgo(TimeSpan elapsed)
+        {
+            if (elapsed.TotalMinutes < 1)
+                return Strings.Fullstrap_Home_AgoJustNow;
+
+            if (elapsed.TotalHours < 1)
+                return String.Format(Strings.Fullstrap_Home_AgoMinutes, (int)elapsed.TotalMinutes);
+
+            if (elapsed.TotalDays < 1)
+                return String.Format(Strings.Fullstrap_Home_AgoHours, (int)elapsed.TotalHours);
+
+            return String.Format(Strings.Fullstrap_Home_AgoDays, (int)elapsed.TotalDays);
+        }
+
+        // refreshes the player and favorite counts of a game, for the floating card
+        public static async Task RefreshCounts(RecentGameCard card)
+        {
+            await GameInfoCache.FetchDetails(new[] { card.UniverseId }, true);
+
+            if (GameInfoCache.Get(card.UniverseId) is { } info)
+            {
+                card.PlayingText = $"{Strings.Fullstrap_Home_Playing}: {info.Playing:N0}";
+                card.FavoritesText = $"{Strings.Fullstrap_Home_Favorites}: {info.Favorites:N0}";
+            }
+        }
+
+        private RecentGameCard CreateCard(long universeId, long placeId, DateTime? lastPlayed)
         {
             var info = GameInfoCache.Get(universeId);
 
-            return new RecentGameCard(
+            var card = new RecentGameCard(
                 universeId,
                 info?.Name is { Length: > 0 } name ? name : String.Format(Strings.Fullstrap_History_Game, universeId),
                 info?.Description ?? "",
                 GameInfoCache.GetIcon(universeId) ?? "",
                 placeId > 0 ? placeId : info?.RootPlaceId ?? 0,
-                id => PlayRequested?.Invoke(id));
+                lastPlayed is { } played ? FormatAgo(DateTime.Now - played) : "",
+                (id, gameName) => PlayRequested?.Invoke(id, gameName));
+
+            if (info is not null)
+            {
+                card.PlayingText = $"{Strings.Fullstrap_Home_Playing}: {info.Playing:N0}";
+                card.FavoritesText = $"{Strings.Fullstrap_Home_Favorites}: {info.Favorites:N0}";
+            }
+
+            return card;
         }
     }
 }

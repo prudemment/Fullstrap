@@ -7,8 +7,32 @@
       Title="HomePage"
       Scrollable="True">
     <ui:UiPage.Resources>
+        <Style x:Key="PlayButton" TargetType="Button">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root" CornerRadius="4" BorderThickness="1" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlElevationBorderBrush}" TextElement.Foreground="{TemplateBinding Foreground}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="#1C1C1C" />
+                                <Setter TargetName="Root" Property="TextElement.Foreground" Value="White" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="#000000" />
+                                <Setter TargetName="Root" Property="TextElement.Foreground" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <DataTemplate x:Key="GameCard">
-            <Border Width="190" Margin="0,0,12,12" CornerRadius="10" BorderThickness="1" BorderBrush="{DynamicResource ControlElevationBorderBrush}" Background="{DynamicResource ControlFillColorDefaultBrush}">
+            <Border Width="190" Margin="0,0,12,12" CornerRadius="10" BorderThickness="1" BorderBrush="{DynamicResource ControlElevationBorderBrush}" Background="{DynamicResource ControlFillColorDefaultBrush}" MouseEnter="Card_MouseEnter" MouseLeave="Card_MouseLeave">
                 <StackPanel>
                     <Border Height="110" CornerRadius="9,9,0,0" Background="#303030">
                         <Border.Clip>
@@ -18,14 +42,15 @@
                     </Border>
                     <StackPanel Margin="12,10,12,12">
                         <TextBlock Text="{Binding Name, Mode=OneTime}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Height="38" />
+                        <TextBlock Visibility="{Binding LastPlayedVisibility, Mode=OneTime}" Text="{Binding LastPlayedText, Mode=OneTime}" FontSize="11" Foreground="#4CAF50" />
                         <TextBlock Margin="0,4,0,8" Text="{Binding Description, Mode=OneTime}" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Height="34" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                        <ui:Button Content="{x:Static resources:Strings.Fullstrap_Home_Play}" Command="{Binding PlayCommand, Mode=OneTime}" HorizontalAlignment="Stretch" />
+                        <Button Style="{StaticResource PlayButton}" Content="{x:Static resources:Strings.Fullstrap_Home_Play}" Command="{Binding PlayCommand, Mode=OneTime}" HorizontalAlignment="Stretch" />
                     </StackPanel>
                 </StackPanel>
             </Border>
         </DataTemplate>
     </ui:UiPage.Resources>
-    <StackPanel Margin="0,0,14,14">
+    <StackPanel x:Name="RootPanel" Margin="0,0,14,14">
         <StackPanel Visibility="{Binding RecommendedVisibility, Mode=OneWay}">
             <TextBlock Margin="0,0,0,10" Text="{x:Static resources:Strings.Fullstrap_Home_Recommended}" FontSize="24" FontWeight="SemiBold" />
             <controls:CardRow ItemsSource="{Binding Recommended}" ItemTemplate="{StaticResource GameCard}" Margin="0,0,0,10" />
@@ -43,5 +68,32 @@
         <TextBlock Visibility="{Binding EmptyVisibility, Mode=OneWay}" Text="{x:Static resources:Strings.Fullstrap_Home_NoGames}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
 
         <controls:CardRow Visibility="{Binding GamesVisibility, Mode=OneWay}" ItemsSource="{Binding Games}" ItemTemplate="{StaticResource GameCard}" />
+        <Popup x:Name="PreviewPopup" AllowsTransparency="True" Placement="Relative" PlacementTarget="{Binding ElementName=RootPanel}" StaysOpen="True" IsHitTestVisible="False">
+            <Border x:Name="PreviewCard" Width="368" Padding="14" IsHitTestVisible="False" Opacity="0" RenderTransformOrigin="1,0.5">
+                <Border.RenderTransform>
+                    <ScaleTransform x:Name="PreviewScale" ScaleX="0.94" ScaleY="0.94" />
+                </Border.RenderTransform>
+                <Border CornerRadius="12" Background="#E6000000" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="14">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="18" ShadowDepth="0" Opacity="0.5" />
+                    </Border.Effect>
+                    <StackPanel TextElement.Foreground="White">
+                        <Border CornerRadius="8" Background="#262626" HorizontalAlignment="Center">
+                            <Image Source="{Binding IconUrl, Mode=OneWay}" Height="200" Width="200" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                        </Border>
+                        <TextBlock Margin="0,12,0,0" Text="{Binding Name, Mode=OneWay}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock Margin="0,6,0,0" Text="{Binding Description, Mode=OneWay}" FontSize="12.5" TextWrapping="Wrap" Opacity="0.82" />
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{Binding PlayingText, Mode=OneWay}" FontSize="12" FontWeight="SemiBold" />
+                            <TextBlock Grid.Column="1" Text="{Binding FavoritesText, Mode=OneWay}" FontSize="12" FontWeight="SemiBold" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Border>
+        </Popup>
     </StackPanel>
 </ui:UiPage>

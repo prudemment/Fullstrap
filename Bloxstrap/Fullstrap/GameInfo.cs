@@ -6,6 +6,8 @@ namespace Bloxstrap.Fullstrap
         public string Description { get; set; } = "";
         public long RootPlaceId { get; set; }
         public string IconUrl { get; set; } = "";
+        public long Playing { get; set; }
+        public long Favorites { get; set; }
     }
 
     public class GameIconEntry
@@ -27,9 +29,9 @@ namespace Bloxstrap.Fullstrap
         public static string? GetIcon(long universeId) => Icons.TryGetValue(universeId, out var url) ? url : null;
 
         // names and descriptions; one request per 50 games, all batches in parallel
-        public static Task FetchDetails(IEnumerable<long> universeIds)
+        public static Task FetchDetails(IEnumerable<long> universeIds, bool force = false)
         {
-            var missing = universeIds.Where(x => !Cache.ContainsKey(x)).Distinct().ToList();
+            var missing = universeIds.Where(x => force || !Cache.ContainsKey(x)).Distinct().ToList();
             return Task.WhenAll(Batches(missing).Select(async ids =>
             {
                 try
@@ -39,7 +41,7 @@ namespace Bloxstrap.Fullstrap
                     lock (Cache)
                     {
                         foreach (var game in games.Data)
-                            Cache[game.Id] = new GameInfo { Name = game.Name, Description = game.Description ?? "", RootPlaceId = game.RootPlaceId };
+                            Cache[game.Id] = new GameInfo { Name = game.Name, Description = game.Description ?? "", RootPlaceId = game.RootPlaceId, Playing = game.Playing, Favorites = game.FavoritedCount };
                     }
                 }
                 catch (Exception ex)

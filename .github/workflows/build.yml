@@ -28,7 +28,15 @@ jobs:
           $version = $env:TAG -replace '^v', ''
           if ($version -notmatch '^\d+\.\d+(\.\d+)?(-[0-9A-Za-z.]+)?$') { throw "Le tag doit ressembler a v0.1.1-beta" }
           $number = $version -replace '-.*$', ''
-          $extra = "-p:Version=$version", "-p:FileVersion=$number", "-p:CommitHash=$env:GITHUB_SHA", "-p:CommitRef=tag/$env:TAG"
+          $file = '.\fullstrap versions\version actuelle.txt'
+          if (Test-Path $file) {
+            # la version affichee dans Fullstrap vient de ce fichier : elle doit etre la meme que celle du tag
+            $fileVersion = (Get-Content $file -Raw).Trim()
+            if ($fileVersion -ne $version) { throw "Le tag ($version) ne correspond pas au fichier 'fullstrap versions/version actuelle.txt' ($fileVersion). Change l'un des deux pour qu'ils soient identiques." }
+            $extra = "-p:CommitHash=$env:GITHUB_SHA", "-p:CommitRef=tag/$env:TAG"
+          } else {
+            $extra = "-p:Version=$version", "-p:FileVersion=$number", "-p:CommitHash=$env:GITHUB_SHA", "-p:CommitRef=tag/$env:TAG"
+          }
         }
         dotnet publish .\Bloxstrap\Bloxstrap.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true @extra
 

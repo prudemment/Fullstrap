@@ -61,27 +61,22 @@ namespace Bloxstrap.UI.ViewModels.Settings
             CloseWindow();
         }
 
-        public async Task LaunchGame(long placeId)
+        public async Task LaunchGame(long placeId, string name)
         {
-            if (App.FastFlags.Changed || FlagDraft.Pending || App.PendingSettingTasks.Any())
-            {
-                var result = Frontend.ShowMessageBox(Strings.Fullstrap_Home_UnsavedBeforeLaunch, MessageBoxImage.Warning, MessageBoxButton.YesNoCancel);
+            // 1. offer to save the changes, 2. ask to confirm the launch
+            var save = await SettingsSaver.AskToSave(Strings.Fullstrap_Home_UnsavedBeforeLaunch);
 
-                if (result == MessageBoxResult.Cancel || result == MessageBoxResult.None)
-                    return;
+            if (save == MessageBoxResult.Cancel)
+                return;
 
-                if (result == MessageBoxResult.Yes)
-                {
-                    if (!Save())
-                        return;
+            var confirm = Frontend.ShowMessageBox(String.Format(Strings.Fullstrap_Home_ConfirmLaunch, name), MessageBoxImage.Question, MessageBoxButton.YesNo);
 
-                    await _downloads;
-                }
-                else
-                {
-                    SkipUnsavedCheck = true;
-                }
-            }
+            if (confirm != MessageBoxResult.Yes)
+                return;
+
+            // changes that were refused to be saved are dropped
+            if (SettingsSaver.HasUnsavedChanges)
+                SkipUnsavedCheck = true;
 
             LaunchArguments = $"roblox://experiences/start?placeId={placeId}";
             LaunchRequested = true;
@@ -92,33 +87,10 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         private bool Save()
         {
-            const string LOG_IDENT = "MainWindowViewModel::SaveSettings";
-
-            if (!FlagDraft.TryCommit(out string error))
-            {
-                Frontend.ShowMessageBox(error, MessageBoxImage.Error);
+            if (!SettingsSaver.Save(out var downloads))
                 return false;
-            }
 
-            App.Settings.Save();
-            App.State.Save();
-            App.FastFlags.Save();
-
-            foreach (var pair in App.PendingSettingTasks)
-            {
-                var task = pair.Value;
-
-                if (task.Changed)
-                {
-                    App.Logger.WriteLine(LOG_IDENT, $"Executing pending task '{task}'");
-                    task.Execute();
-
-                    if (task is EmojiModPresetTask emoji)
-                        _downloads = emoji.Download;
-                }
-            }
-
-            App.PendingSettingTasks.Clear();
+            _downloads = downloads;
 
             RequestSaveNoticeEvent?.Invoke(this, EventArgs.Empty);
 

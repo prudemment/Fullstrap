@@ -39,10 +39,13 @@ namespace Bloxstrap.UI.Elements.Dialogs
             Loaded += (_, _) => AutoUpdate(viewModel);
         }
 
+        // checks for a new Fullstrap at each launch; if there is one, the same loading screen as the Roblox launch is shown
         private async void AutoUpdate(LaunchMenuViewModel viewModel)
         {
             if (!App.Settings.Prop.CheckForUpdates || App.LaunchSettings.UpgradeFlag.Active || Updater.OtherInstancesRunning())
                 return;
+
+            IBootstrapperDialog? dialog = null;
 
             try
             {
@@ -53,18 +56,49 @@ namespace Bloxstrap.UI.Elements.Dialogs
 
                 viewModel.UpdateStatus = String.Format(Strings.Fullstrap_Update_Updating, update.Version);
 
-                string path = await Updater.Download(update);
+                dialog = App.Settings.Prop.BootstrapperStyle.GetNew();
+                dialog.Message = Strings.Bootstrapper_Status_UpgradingBloxstrap;
+                dialog.CancelEnabled = false;
+                dialog.ProgressStyle = System.Windows.Forms.ProgressBarStyle.Marquee;
 
-                if (_closed)
-                    return;
+                Hide();
 
-                Updater.Start(path, App.LaunchSettings.Args);
-                App.Terminate();
+                var shown = dialog;
+
+                var work = Task.Run(async () =>
+                {
+                    try
+                    {
+                        string path = await Updater.Download(update);
+
+                        Updater.Start(path, App.LaunchSettings.Args);
+                        App.Terminate();
+                    }
+                    catch (Exception ex)
+                    {
+                        App.Logger.WriteException("LaunchMenuDialog::AutoUpdate", ex);
+                        shown.CloseBootstrapper();
+                    }
+                });
+
+                // blocks until the update is over or failed
+                dialog.ShowBootstrapper();
+
+                await work;
+
+                if (!_closed)
+                {
+                    viewModel.UpdateStatus = Strings.Fullstrap_Update_Failed;
+                    Show();
+                }
             }
             catch (Exception ex)
             {
                 App.Logger.WriteException("LaunchMenuDialog::AutoUpdate", ex);
                 viewModel.UpdateStatus = Strings.Fullstrap_Update_Failed;
+
+                if (dialog is not null && !_closed)
+                    Show();
             }
         }
     }

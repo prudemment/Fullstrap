@@ -1,5 +1,17 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <!-- versions shown in Fullstrap are read from the "fullstrap versions" folder (edit those two files to change them) -->
+  <PropertyGroup>
+    <CurrentVersionFile>$(MSBuildThisFileDirectory)..\fullstrap versions\version actuelle.txt</CurrentVersionFile>
+    <DevVersionFile>$(MSBuildThisFileDirectory)..\fullstrap versions\version dev.txt</DevVersionFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="Exists('$(CurrentVersionFile)')">
+    <FullstrapVersion>$([System.IO.File]::ReadAllText('$(CurrentVersionFile)').Trim())</FullstrapVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(FullstrapVersion)' == ''">
+    <FullstrapVersion>0.2.3-beta</FullstrapVersion>
+  </PropertyGroup>
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net6.0-windows</TargetFramework>
@@ -7,8 +19,8 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <ApplicationIcon>App.ico</ApplicationIcon>
-    <Version>0.2.2-beta</Version>
-    <FileVersion>0.2.2</FileVersion>
+    <Version>$(FullstrapVersion)</Version>
+    <FileVersion>$(FullstrapVersion.Split('-')[0])</FileVersion>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
@@ -31,6 +43,7 @@
     <Resource Include="Resources\Logo.png" />
     <Resource Include="Resources\Cards\*.png" />
     <EmbeddedResource Include="..\game recommandations\recommandations.txt" LogicalName="Fullstrap.GameRecommandations.txt" />
+    <EmbeddedResource Include="..\fullstrap versions\version dev.txt" LogicalName="Fullstrap.DevVersion.txt" Condition="Exists('$(DevVersionFile)')" />
     <Resource Include="Resources\WordmarkDark.png" />
     <Resource Include="Resources\WordmarkLight.png" />
     <EmbeddedResource Include="UI\Style\Editor-Theme-Dark.xshd" />
