@@ -17,6 +17,36 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         private FrameworkElement? _hoveredCard;
         private int _previewVersion;
         private ScaleTransform? _scaledCard;
+        private UIElement? _raisedCard;
+
+        // puts the hovered card above its neighbours so the enlargement is not hidden behind them
+        private void Raise(FrameworkElement element, bool raise)
+        {
+            if (raise)
+            {
+                DependencyObject? child = element;
+
+                while (child is not null && VisualTreeHelper.GetParent(child) is { } parent)
+                {
+                    if (parent is Panel && child is UIElement container)
+                    {
+                        _raisedCard = container;
+                        Panel.SetZIndex(container, 100);
+                        return;
+                    }
+
+                    child = parent;
+                }
+
+                return;
+            }
+
+            if (_raisedCard is not null)
+            {
+                Panel.SetZIndex(_raisedCard, 0);
+                _raisedCard = null;
+            }
+        }
 
         public HomePage()
         {
@@ -127,6 +157,9 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
             _scaledCard = own;
 
+            if (element.DataContext is RecentGameCard)
+                Raise(element, true);
+
             if (_scaledCard is not null)
             {
                 var grow = new DoubleAnimation(1.04, TimeSpan.FromMilliseconds(240)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } };
@@ -146,6 +179,8 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         {
             _hoverTimer.Stop();
             int version = ++_previewVersion;
+
+            Raise(PreviewCard, false);
 
             if (_scaledCard is not null)
             {

@@ -31,7 +31,7 @@
     </UserControl.Resources>
     <Grid>
         <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" ScrollChanged="Scroller_ScrollChanged" PreviewMouseWheel="Scroller_PreviewMouseWheel">
-            <ItemsControl x:Name="Items">
+            <ItemsControl x:Name="Items" Margin="8,8,8,0">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <StackPanel Orientation="Horizontal" />

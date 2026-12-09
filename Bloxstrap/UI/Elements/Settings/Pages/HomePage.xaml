@@ -99,7 +99,7 @@
                         </ControlTemplate>
                     </Button.Template>
                 </Button>
-                <controls:CardRow ItemsSource="{Binding Recommended}" ItemTemplate="{StaticResource GameCard}" Margin="0,0,0,10" />
+                <controls:CardRow ItemsSource="{Binding Recommended}" ItemTemplate="{StaticResource GameCard}" Margin="-8,-8,-8,10" />
             </StackPanel>
 
             <Button HorizontalAlignment="Left" Cursor="Hand" Focusable="False" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontSize="24" FontWeight="SemiBold" Command="{Binding OpenRecentCommand, Mode=OneTime}">
@@ -119,7 +119,7 @@
 
             <TextBlock Visibility="{Binding EmptyVisibility, Mode=OneWay}" Text="{x:Static resources:Strings.Fullstrap_Home_NoGames}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
 
-            <controls:CardRow Visibility="{Binding GamesVisibility, Mode=OneWay}" ItemsSource="{Binding Games}" ItemTemplate="{StaticResource GameCard}" />
+            <controls:CardRow Visibility="{Binding GamesVisibility, Mode=OneWay}" ItemsSource="{Binding Games}" ItemTemplate="{StaticResource GameCard}" Margin="-8,-8,-8,0" />
         </StackPanel>
 
         <StackPanel Visibility="{Binding AllRecommendedVisibility, Mode=OneWay}">

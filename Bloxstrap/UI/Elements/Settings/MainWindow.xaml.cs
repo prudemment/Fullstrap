@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -113,7 +113,9 @@ namespace Bloxstrap.UI.Elements.Settings
             if (!_closeConfirmed && !_viewModel.SkipUnsavedCheck && SettingsSaver.HasUnsavedChanges)
             {
                 e.Cancel = true;
-                AskBeforeClosing();
+
+                // a dialog can't be opened while the window is closing: wait for the Closing event to end
+                Dispatcher.BeginInvoke(new Action(AskBeforeClosing), System.Windows.Threading.DispatcherPriority.Background);
                 return;
             }
 
