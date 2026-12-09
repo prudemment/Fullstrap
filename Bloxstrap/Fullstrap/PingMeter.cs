@@ -5,22 +5,24 @@ namespace Bloxstrap.Fullstrap
 {
     public class PingStats
     {
-        private const int Window = 15;
+        private const int Recent = 3;
+        private const int LossWindow = 20;
         private readonly Queue<long?> _samples = new();
 
         public void Add(long? sample)
         {
             _samples.Enqueue(sample);
 
-            if (_samples.Count > Window)
+            if (_samples.Count > LossWindow)
                 _samples.Dequeue();
         }
 
+        // the last few answers only, so the value follows the real ping as it moves
         public long? Median
         {
             get
             {
-                var values = _samples.Where(x => x is not null).Select(x => x!.Value).OrderBy(x => x).ToArray();
+                var values = _samples.Reverse().Take(Recent).Where(x => x is not null).Select(x => x!.Value).OrderBy(x => x).ToArray();
 
                 if (values.Length == 0)
                     return null;
@@ -54,14 +56,13 @@ namespace Bloxstrap.Fullstrap
             string? server = null;
             IPAddress? target = null;
             var stats = new PingStats();
-            bool partial = false;
             int failures = 0;
 
             while (!token.IsCancellationRequested)
             {
                 try
                 {
-                    await Task.Delay(1000, token);
+                    await Task.Delay(500, token);
 
                     string? current = _server();
 
@@ -70,7 +71,6 @@ namespace Bloxstrap.Fullstrap
                         server = current;
                         target = IPAddress.TryParse(current, out var parsed) ? parsed : null;
                         stats = new PingStats();
-                        partial = false;
                         failures = 0;
                         Text = "Ping --";
                     }
@@ -85,26 +85,12 @@ namespace Bloxstrap.Fullstrap
                     if (stats.Median is long median)
                     {
                         int loss = stats.LossPercent;
-                        Text = partial ? String.Format(Strings.Fullstrap_Ping_Partial, median) : String.Format(Strings.Fullstrap_Ping_Value, median) + (loss > 0 ? "  " + String.Format(Strings.Fullstrap_Ping_Loss, loss) : "");
+                        Text = String.Format(Strings.Fullstrap_Ping_Value, median) + (loss > 0 ? "  " + String.Format(Strings.Fullstrap_Ping_Loss, loss) : "");
                     }
 
-                    if (failures >= 4 && !partial && stats.Median is null)
-                    {
-                        var hop = await FindClosestHop(ping, target, token);
-
-                        if (hop is null)
-                        {
-                            Text = Strings.Fullstrap_Ping_Unavailable;
-                            target = null;
-                        }
-                        else
-                        {
-                            target = hop;
-                            partial = true;
-                            stats = new PingStats();
-                            failures = 0;
-                        }
-                    }
+                    // the server does not answer: no value rather than the ping of something else
+                    if (failures >= 4 && stats.Median is null)
+                        Text = Strings.Fullstrap_Ping_Unavailable;
                 }
                 catch (OperationCanceledException)
                 {
@@ -136,39 +122,6 @@ namespace Bloxstrap.Fullstrap
             {
                 return null;
             }
-        }
-
-        private static async Task<IPAddress?> FindClosestHop(Ping ping, IPAddress destination, CancellationToken token)
-        {
-            var hops = new List<IPAddress>();
-            int silent = 0;
-
-            for (int ttl = 1; ttl <= 30 && silent < 5; ttl++)
-            {
-                token.ThrowIfCancellationRequested();
-
-                var reply = await ping.SendPingAsync(destination, 700, new byte[32], new PingOptions(ttl, true));
-
-                if (reply.Status == IPStatus.TtlExpired && reply.Address is not null)
-                {
-                    hops.Add(reply.Address);
-                    silent = 0;
-                }
-                else
-                {
-                    silent++;
-                }
-            }
-
-            foreach (var hop in Enumerable.Reverse(hops).Where(IsPublic))
-            {
-                token.ThrowIfCancellationRequested();
-
-                if (await Measure(ping, hop) is not null)
-                    return hop;
-            }
-
-            return null;
         }
 
         public static bool IsPublic(IPAddress address)
