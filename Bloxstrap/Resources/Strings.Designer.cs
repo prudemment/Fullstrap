@@ -4250,6 +4250,33 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to TOTAL.
+        /// </summary>
+        public static string Fullstrap_Playtime_Total {
+            get {
+                return ResourceManager.GetString("Fullstrap.Playtime.Total", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show percentages.
+        /// </summary>
+        public static string Fullstrap_Playtime_ShowPercentages {
+            get {
+                return ResourceManager.GetString("Fullstrap.Playtime.ShowPercentages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Displayed when opening Playtime:.
+        /// </summary>
+        public static string Fullstrap_Playtime_DisplayedOnOpen {
+            get {
+                return ResourceManager.GetString("Fullstrap.Playtime.DisplayedOnOpen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Recommended by Fullstrap.
         /// </summary>
         public static string Fullstrap_Home_Recommended {

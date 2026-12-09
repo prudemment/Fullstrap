@@ -50,6 +50,13 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             Unloaded += (_, _) => HidePreview(true);
         }
 
+        // columns that fit completely in the chart; the margins on both sides stay equal
+        private void ChartArea_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            if (e.NewSize.Width > 0 && DataContext is HomeViewModel viewModel)
+                viewModel.Playtime.SetCapacity((int)(e.NewSize.Width / Bloxstrap.UI.ViewModels.Dialogs.PlaytimeViewModel.SlotWidth));
+        }
+
         // the whole card counts as hovered, button included: MouseEnter/MouseLeave only fire when the cursor enters or leaves the card itself
         private void Card_MouseEnter(object sender, MouseEventArgs e)
         {

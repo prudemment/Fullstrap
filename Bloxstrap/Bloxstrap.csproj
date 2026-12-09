@@ -138,6 +138,8 @@
 
   <ItemGroup>
     <Compile Remove="UI\Elements\Settings\Pages\HistoryPage.xaml.cs" />
+    <Compile Remove="UI\Elements\Dialogs\PlaytimeWindow.xaml.cs" />
+    <Page Remove="UI\Elements\Dialogs\PlaytimeWindow.xaml" />
     <Compile Remove="UI\ViewModels\Settings\HistoryViewModel.cs" />
     <Compile Remove="UI\Elements\Settings\Pages\BootstrapperPage.xaml.cs" />
     <Compile Remove="UI\ViewModels\Settings\BehaviourViewModel.cs" />

@@ -1599,6 +1599,15 @@ Defaulting to {1}.</value>
     <value>The version of Fullstrap you've launched ({0}) is newer than the version you currently have installed ({1}).
 Would you like to update your installed version with it?</value>
   </data>
+  <data name="Fullstrap.Playtime.Total" xml:space="preserve">
+    <value>TOTAL</value>
+  </data>
+  <data name="Fullstrap.Playtime.ShowPercentages" xml:space="preserve">
+    <value>Show percentages</value>
+  </data>
+  <data name="Fullstrap.Playtime.DisplayedOnOpen" xml:space="preserve">
+    <value>Displayed when opening Playtime:</value>
+  </data>
   <data name="Fullstrap.Home.Recommended" xml:space="preserve">
     <value>Recommended by Fullstrap</value>
   </data>

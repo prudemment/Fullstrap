@@ -89,21 +89,34 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public ObservableCollection<RecentGameCard> Games { get; } = new();
 
-        private bool _showAllRecommended;
+        private enum View { Home, AllRecommended, Playtime }
 
-        public Visibility HomeVisibility => _showAllRecommended ? Visibility.Collapsed : Visibility.Visible;
+        private View _view = View.Home;
 
-        public Visibility AllRecommendedVisibility => _showAllRecommended ? Visibility.Visible : Visibility.Collapsed;
+        public Bloxstrap.UI.ViewModels.Dialogs.PlaytimeViewModel Playtime { get; } = new();
 
-        public ICommand OpenRecommendedCommand => new RelayCommand(() => ShowAllRecommended(true));
+        public Visibility HomeVisibility => _view == View.Home ? Visibility.Visible : Visibility.Collapsed;
 
-        public ICommand BackCommand => new RelayCommand(() => ShowAllRecommended(false));
+        public Visibility AllRecommendedVisibility => _view == View.AllRecommended ? Visibility.Visible : Visibility.Collapsed;
 
-        private void ShowAllRecommended(bool show)
+        public Visibility PlaytimeVisibility => _view == View.Playtime ? Visibility.Visible : Visibility.Collapsed;
+
+        public ICommand OpenRecommendedCommand => new RelayCommand(() => ShowView(View.AllRecommended));
+
+        public ICommand BackCommand => new RelayCommand(() => ShowView(View.Home));
+
+        private void ShowView(View view)
         {
-            _showAllRecommended = show;
+            _view = view;
             OnPropertyChanged(nameof(HomeVisibility));
             OnPropertyChanged(nameof(AllRecommendedVisibility));
+            OnPropertyChanged(nameof(PlaytimeVisibility));
+        }
+
+        private async void OpenPlaytime()
+        {
+            ShowView(View.Playtime);
+            await Playtime.Load();
         }
 
         public Visibility RecommendedVisibility => Recommended.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -114,7 +127,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public Action<long, string>? PlayRequested { get; set; }
 
-        public ICommand OpenPlaytimeCommand => new RelayCommand(() => new PlaytimeWindow().ShowDialog());
+        public ICommand OpenPlaytimeCommand => new RelayCommand(OpenPlaytime);
 
         public async Task Load()
         {
