@@ -118,7 +118,14 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             PreviewPopup.IsOpen = true;
 
             // the card itself grows a little while the floating card is shown
-            _scaledCard = element.RenderTransform as ScaleTransform;
+            // the transform declared in a template is frozen: give the card its own one
+            if (element.RenderTransform is not ScaleTransform { IsFrozen: false } own)
+            {
+                own = new ScaleTransform(1, 1);
+                element.RenderTransform = own;
+            }
+
+            _scaledCard = own;
 
             if (_scaledCard is not null)
             {
