@@ -5,17 +5,18 @@ using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
 
 using Bloxstrap.Fullstrap;
+using Bloxstrap.UI.ViewModels.Settings;
 
 namespace Bloxstrap.UI.ViewModels.Dialogs
 {
     public record PlaytimeRange(string Id, string Label, TimeSpan? Span);
 
-    public record PlaytimeColumn(string Name, string Label, string Percent, double BarHeight);
+    public record PlaytimeColumn(string Name, string Label, string Percent, double BarHeight, RecentGameCard Card);
 
     public class PlaytimeViewModel : NotifyPropertyChangedViewModel
     {
         public const double ChartHeight = 240;
-        public const double SlotWidth = 109;
+        public const double SlotWidth = 92;
         private const double MinBarHeight = 22;
 
         private PlaytimeRange? _selectedRange;
@@ -172,7 +173,18 @@ namespace Bloxstrap.UI.ViewModels.Dialogs
                 double share = sum > 0 ? 100.0 * item.Value / sum : 0;
                 string percent = share < 1 ? "<1%" : $"{Math.Round(share):0}%";
 
-                return new PlaytimeColumn(name, FormatCompact(item.Value), percent, Math.Max(MinBarHeight, ChartHeight * item.Value / max));
+                var info = GameInfoCache.Get(item.Key);
+
+                // same card as the home page, only used for the floating hover
+                var card = new RecentGameCard(item.Key, name, info?.Description ?? "", GameInfoCache.GetIcon(item.Key) ?? "", 0, "", (_, _) => { });
+
+                if (info is not null)
+                {
+                    card.PlayingText = $"{Strings.Fullstrap_Home_Playing}: {info.Playing:N0}";
+                    card.FavoritesText = $"{Strings.Fullstrap_Home_Favorites}: {info.Favorites:N0}";
+                }
+
+                return new PlaytimeColumn(name, FormatCompact(item.Value), percent, Math.Max(MinBarHeight, ChartHeight * item.Value / max), card);
             }).ToList();
 
             TotalText = $"{Strings.Fullstrap_Playtime_Total} : {FormatCompact(sum)}";

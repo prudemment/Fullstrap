@@ -89,7 +89,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public ObservableCollection<RecentGameCard> Games { get; } = new();
 
-        private enum View { Home, AllRecommended, Playtime }
+        private enum View { Home, AllRecommended, AllRecent, Playtime }
 
         private View _view = View.Home;
 
@@ -99,9 +99,13 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public Visibility AllRecommendedVisibility => _view == View.AllRecommended ? Visibility.Visible : Visibility.Collapsed;
 
+        public Visibility AllRecentVisibility => _view == View.AllRecent ? Visibility.Visible : Visibility.Collapsed;
+
         public Visibility PlaytimeVisibility => _view == View.Playtime ? Visibility.Visible : Visibility.Collapsed;
 
         public ICommand OpenRecommendedCommand => new RelayCommand(() => ShowView(View.AllRecommended));
+
+        public ICommand OpenRecentCommand => new RelayCommand(() => ShowView(View.AllRecent));
 
         public ICommand BackCommand => new RelayCommand(() => ShowView(View.Home));
 
@@ -110,6 +114,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
             _view = view;
             OnPropertyChanged(nameof(HomeVisibility));
             OnPropertyChanged(nameof(AllRecommendedVisibility));
+            OnPropertyChanged(nameof(AllRecentVisibility));
             OnPropertyChanged(nameof(PlaytimeVisibility));
         }
 

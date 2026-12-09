@@ -16,6 +16,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         private readonly DispatcherTimer _hoverTimer = new() { Interval = HoverDelay };
         private FrameworkElement? _hoveredCard;
         private int _previewVersion;
+        private ScaleTransform? _scaledCard;
 
         public HomePage()
         {
@@ -76,7 +77,12 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         {
             _hoverTimer.Stop();
 
-            if (_hoveredCard is { IsMouseOver: true, DataContext: RecentGameCard card } element)
+            if (_hoveredCard is not { IsMouseOver: true } element)
+                return;
+
+            var card = element.DataContext as RecentGameCard ?? (element.DataContext as Bloxstrap.UI.ViewModels.Dialogs.PlaytimeColumn)?.Card;
+
+            if (card is not null)
                 ShowPreview(element, card);
         }
 
@@ -111,6 +117,16 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
             PreviewPopup.IsOpen = true;
 
+            // the card itself grows a little while the floating card is shown
+            _scaledCard = element.RenderTransform as ScaleTransform;
+
+            if (_scaledCard is not null)
+            {
+                var grow = new DoubleAnimation(1.04, TimeSpan.FromMilliseconds(240)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } };
+                _scaledCard.BeginAnimation(ScaleTransform.ScaleXProperty, grow);
+                _scaledCard.BeginAnimation(ScaleTransform.ScaleYProperty, grow);
+            }
+
             var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
             var duration = TimeSpan.FromMilliseconds(240);
 
@@ -123,6 +139,25 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
         {
             _hoverTimer.Stop();
             int version = ++_previewVersion;
+
+            if (_scaledCard is not null)
+            {
+                if (immediately)
+                {
+                    _scaledCard.BeginAnimation(ScaleTransform.ScaleXProperty, null);
+                    _scaledCard.BeginAnimation(ScaleTransform.ScaleYProperty, null);
+                    _scaledCard.ScaleX = 1;
+                    _scaledCard.ScaleY = 1;
+                }
+                else
+                {
+                    var shrink = new DoubleAnimation(1, TimeSpan.FromMilliseconds(160)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } };
+                    _scaledCard.BeginAnimation(ScaleTransform.ScaleXProperty, shrink);
+                    _scaledCard.BeginAnimation(ScaleTransform.ScaleYProperty, shrink);
+                }
+
+                _scaledCard = null;
+            }
 
             if (!PreviewPopup.IsOpen)
                 return;
