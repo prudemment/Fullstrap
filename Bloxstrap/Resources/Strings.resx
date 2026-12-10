@@ -1406,6 +1406,9 @@ Defaulting to {1}.</value>
   <data name="Fullstrap.Hub.Designstrap.Description" xml:space="preserve">
     <value>The extension dedicated to Roblox creators.</value>
   </data>
+  <data name="Fullstrap.Hub.Promostrap.Description" xml:space="preserve">
+    <value>The extension for advertisers: promote your game, group or profile to Fullstrap members.</value>
+  </data>
   <data name="Fullstrap.Hub.Price.Free" xml:space="preserve">
     <value>Free</value>
   </data>

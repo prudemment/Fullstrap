@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
 
@@ -88,6 +88,12 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 {
                     Name = "Korblestrap",
                     Price = Strings.Fullstrap_Hub_Price_Robux
+                },
+                new(StarChanged)
+                {
+                    Name = "Promostrap",
+                    Description = Strings.Fullstrap_Hub_Promostrap_Description,
+                    Price = Strings.Fullstrap_Hub_Price_Free
                 },
             };
 

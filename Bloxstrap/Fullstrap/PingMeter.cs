@@ -5,7 +5,7 @@ namespace Bloxstrap.Fullstrap
 {
     public class PingStats
     {
-        private const int Recent = 3;
+        private const int Recent = 1;
         private const int LossWindow = 20;
         private readonly Queue<long?> _samples = new();
 
@@ -17,7 +17,7 @@ namespace Bloxstrap.Fullstrap
                 _samples.Dequeue();
         }
 
-        // the last few answers only, so the value follows the real ping as it moves
+        // the last measure as it is, no smoothing: spikes are real
         public long? Median
         {
             get
@@ -41,7 +41,9 @@ namespace Bloxstrap.Fullstrap
         private readonly Func<string?> _server;
         private readonly CancellationTokenSource _cancel = new();
 
-        public string Text { get; private set; } = "Ping --";
+        private const string NoPing = "Ping --";
+
+        public string Text { get; private set; } = NoPing;
 
         public PingMeter(Func<string?> server) => _server = server;
 
@@ -55,8 +57,6 @@ namespace Bloxstrap.Fullstrap
 
             string? server = null;
             IPAddress? target = null;
-            var stats = new PingStats();
-            int failures = 0;
 
             while (!token.IsCancellationRequested)
             {
@@ -70,27 +70,15 @@ namespace Bloxstrap.Fullstrap
                     {
                         server = current;
                         target = IPAddress.TryParse(current, out var parsed) ? parsed : null;
-                        stats = new PingStats();
-                        failures = 0;
-                        Text = "Ping --";
+                        Text = NoPing;
                     }
 
                     if (target is null)
                         continue;
 
+                    // the last measure as it is; no answer means "--", never another message
                     long? sample = await Measure(ping, target);
-                    stats.Add(sample);
-                    failures = sample is null ? failures + 1 : 0;
-
-                    if (stats.Median is long median)
-                    {
-                        int loss = stats.LossPercent;
-                        Text = String.Format(Strings.Fullstrap_Ping_Value, median) + (loss > 0 ? "  " + String.Format(Strings.Fullstrap_Ping_Loss, loss) : "");
-                    }
-
-                    // the server does not answer: no value rather than the ping of something else
-                    if (failures >= 4 && stats.Median is null)
-                        Text = Strings.Fullstrap_Ping_Unavailable;
+                    Text = sample is long value ? String.Format(Strings.Fullstrap_Ping_Value, value) : NoPing;
                 }
                 catch (OperationCanceledException)
                 {
@@ -99,8 +87,7 @@ namespace Bloxstrap.Fullstrap
                 catch (Exception ex)
                 {
                     App.Logger.WriteException("PingMeter::Loop", ex);
-                    Text = Strings.Fullstrap_Ping_Unavailable;
-                    target = null;
+                    Text = NoPing;
                 }
             }
         }

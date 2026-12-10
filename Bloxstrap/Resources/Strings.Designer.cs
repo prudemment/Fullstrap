@@ -3674,6 +3674,15 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The extension for advertisers: promote your game, group or profile to Fullstrap members..
+        /// </summary>
+        public static string Fullstrap_Hub_Promostrap_Description {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Promostrap.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Free.
         /// </summary>
         public static string Fullstrap_Hub_Price_Free {
