@@ -41,6 +41,7 @@ namespace Bloxstrap.UI.Elements.Settings
             RootNavigation.Navigated += (_, _) => UpdatePageTitle();
             Loaded += (_, _) => UpdatePageTitle();
             StrakensText.Text = Strakens.Balance.ToString("N0");
+            StrakensButton.ToolTip = String.Format(Strings.Fullstrap_Strakens_Tooltip, Strakens.Balance.ToString("N0"));
             RootFrame.Navigated += (_, _) => HookBackButton();
 
             LoadState();
@@ -52,10 +53,17 @@ namespace Bloxstrap.UI.Elements.Settings
             if (StrakensButton.ContextMenu is not { } menu)
                 return;
 
+            // no hover text while the menu is open
+            ToolTipService.SetIsEnabled(StrakensButton, false);
+            menu.Closed -= StrakensMenu_Closed;
+            menu.Closed += StrakensMenu_Closed;
+
             menu.PlacementTarget = StrakensButton;
             menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
             menu.IsOpen = true;
         }
+
+        private void StrakensMenu_Closed(object sender, RoutedEventArgs e) => ToolTipService.SetIsEnabled(StrakensButton, true);
 
         private void Transactions_Click(object sender, RoutedEventArgs e) => new Dialogs.TransactionsDialog { Owner = this }.ShowDialog();
 

@@ -3836,6 +3836,15 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} strakens.
+        /// </summary>
+        public static string Fullstrap_Strakens_Tooltip {
+            get {
+                return ResourceManager.GetString("Fullstrap.Strakens.Tooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Advertise your work on Fullstrap.
         /// </summary>
         public static string Fullstrap_Hub_Promostrap_Description {
