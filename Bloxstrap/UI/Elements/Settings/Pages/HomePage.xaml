@@ -58,7 +58,7 @@
             </Setter>
         </Style>
         <DataTemplate x:Key="GameCard">
-            <Border Width="190" Margin="0,0,12,12" CornerRadius="10" BorderThickness="1" Background="{DynamicResource ControlFillColorDefaultBrush}" MouseEnter="Card_MouseEnter" MouseLeave="Card_MouseLeave" RenderTransformOrigin="0.5,0.5">
+            <Border Width="166" Margin="0,0,12,12" CornerRadius="10" BorderThickness="1" Background="{DynamicResource ControlFillColorDefaultBrush}" MouseEnter="Card_MouseEnter" MouseLeave="Card_MouseLeave" RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform>
                     <ScaleTransform ScaleX="1" ScaleY="1" />
                 </Border.RenderTransform>
@@ -73,16 +73,16 @@
                     </Style>
                 </Border.Style>
                 <StackPanel>
-                    <Border Height="110" CornerRadius="9,9,0,0" Background="#303030">
+                    <Border Height="94" CornerRadius="9,9,0,0" Background="#303030">
                         <Border.Clip>
-                            <RectangleGeometry Rect="0,0,188,110" RadiusX="9" RadiusY="9" />
+                            <RectangleGeometry Rect="0,0,164,94" RadiusX="9" RadiusY="9" />
                         </Border.Clip>
                         <Image Source="{Binding IconUrl, Mode=OneWay, IsAsync=True}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
                     </Border>
-                    <StackPanel Margin="12,10,12,12">
-                        <TextBlock Text="{Binding Name, Mode=OneTime}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Height="38" />
-                        <TextBlock Visibility="{Binding LastPlayedVisibility, Mode=OneTime}" Text="{Binding LastPlayedText, Mode=OneTime}" FontSize="11" Foreground="#4CAF50" />
-                        <TextBlock Margin="0,4,0,8" Text="{Binding Description, Mode=OneTime}" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Height="34" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <StackPanel Margin="10,8,10,10">
+                        <TextBlock Text="{Binding Name, Mode=OneTime}" FontSize="12.5" FontWeight="SemiBold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Height="34" />
+                        <TextBlock Visibility="{Binding LastPlayedVisibility, Mode=OneTime}" Text="{Binding LastPlayedText, Mode=OneTime}" FontSize="10" Foreground="#4CAF50" />
+                        <TextBlock Margin="0,3,0,6" Text="{Binding Description, Mode=OneTime}" FontSize="11" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Height="30" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                         <Button Style="{StaticResource PlayButton}" Content="{x:Static resources:Strings.Fullstrap_Home_Play}" Command="{Binding PlayCommand, Mode=OneTime}" HorizontalAlignment="Stretch" />
                     </StackPanel>
                 </StackPanel>
@@ -123,13 +123,6 @@
         </StackPanel>
 
         <StackPanel Visibility="{Binding AllRecommendedVisibility, Mode=OneWay}">
-            <Button Margin="0,0,0,8" HorizontalAlignment="Left" Cursor="Hand" Focusable="False" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="14" Command="{Binding BackCommand, Mode=OneTime}">
-                <Button.Template>
-                    <ControlTemplate TargetType="Button">
-                        <TextBlock Background="Transparent" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}"><Run Text="&lt; " /><Run Text="{x:Static resources:Strings.Common_Navigation_Back}" /></TextBlock>
-                    </ControlTemplate>
-                </Button.Template>
-            </Button>
             <TextBlock Margin="0,0,0,10" Text="{x:Static resources:Strings.Fullstrap_Home_Recommended}" FontSize="24" FontWeight="SemiBold" />
             <ItemsControl ItemsSource="{Binding Recommended}" ItemTemplate="{StaticResource GameCard}">
                 <ItemsControl.ItemsPanel>
@@ -141,13 +134,6 @@
         </StackPanel>
 
         <StackPanel Visibility="{Binding AllRecentVisibility, Mode=OneWay}">
-            <Button Margin="0,0,0,8" HorizontalAlignment="Left" Cursor="Hand" Focusable="False" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="14" Command="{Binding BackCommand, Mode=OneTime}">
-                <Button.Template>
-                    <ControlTemplate TargetType="Button">
-                        <TextBlock Background="Transparent" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}"><Run Text="&lt; " /><Run Text="{x:Static resources:Strings.Common_Navigation_Back}" /></TextBlock>
-                    </ControlTemplate>
-                </Button.Template>
-            </Button>
             <TextBlock Text="{x:Static resources:Strings.Fullstrap_Home_RecentlyPlayed}" FontSize="24" FontWeight="SemiBold" />
             <Button Margin="0,2,0,12" FontSize="14" HorizontalAlignment="Left" Cursor="Hand" Focusable="False" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Content="{x:Static resources:Strings.Fullstrap_Home_Playtime}" Command="{Binding OpenPlaytimeCommand, Mode=OneTime}">
                 <Button.Template>
@@ -167,13 +153,6 @@
         </StackPanel>
 
         <StackPanel Visibility="{Binding PlaytimeVisibility, Mode=OneWay}">
-            <Button Margin="0,0,0,8" HorizontalAlignment="Left" Cursor="Hand" Focusable="False" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="14" Command="{Binding BackCommand, Mode=OneTime}">
-                <Button.Template>
-                    <ControlTemplate TargetType="Button">
-                        <TextBlock Background="Transparent" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}"><Run Text="&lt; " /><Run Text="{x:Static resources:Strings.Common_Navigation_Back}" /></TextBlock>
-                    </ControlTemplate>
-                </Button.Template>
-            </Button>
             <TextBlock Text="{x:Static resources:Strings.Fullstrap_History_Playtime}" FontSize="30" FontWeight="SemiBold" />
 
             <Border DataContext="{Binding Playtime}" Margin="0,14,0,16" Padding="22,24,22,16" CornerRadius="28" Background="#000000">

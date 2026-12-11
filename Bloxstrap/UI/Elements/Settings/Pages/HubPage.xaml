@@ -12,8 +12,8 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ToggleButton">
-                        <Border Width="36" Height="36" Background="Transparent">
-                            <TextBlock x:Name="Star" Text="☆" FontFamily="Segoe UI Symbol" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#9A9A9A" />
+                        <Border Width="30" Height="30" Background="Transparent">
+                            <TextBlock x:Name="Star" Text="☆" FontFamily="Segoe UI Symbol" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#9A9A9A" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -33,7 +33,7 @@
         <ItemsControl ItemsSource="{Binding Bootstrappers}">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <UniformGrid Columns="3" VerticalAlignment="Top" />
+                    <UniformGrid Columns="4" VerticalAlignment="Top" />
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
@@ -64,20 +64,20 @@
                             </Style>
                         </Border.Style>
                         <StackPanel>
-                            <Border Height="100" CornerRadius="9,9,0,0" Background="#303030">
+                            <Border Height="80" CornerRadius="9,9,0,0" Background="#303030">
                                 <Grid>
                                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="{Binding ArtOpacity, Mode=OneTime}">
-                                        <Image Width="56" Height="56" Source="{Binding Icon, Mode=OneTime}" RenderOptions.BitmapScalingMode="HighQuality" />
-                                        <TextBlock Margin="0,6,0,0" Text="{Binding Title, Mode=OneTime}" FontSize="14" FontWeight="Black" Foreground="#E0E0E0" HorizontalAlignment="Center" />
+                                        <Image Width="42" Height="42" Source="{Binding Icon, Mode=OneTime}" RenderOptions.BitmapScalingMode="HighQuality" />
+                                        <TextBlock Margin="0,4,0,0" Text="{Binding Title, Mode=OneTime}" FontSize="11.5" FontWeight="Black" Foreground="#E0E0E0" HorizontalAlignment="Center" />
                                     </StackPanel>
                                     <ToggleButton Style="{StaticResource StarToggle}" IsChecked="{Binding IsStarred, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Top" />
                                 </Grid>
                             </Border>
-                            <StackPanel Margin="12,10,10,10">
-                                <TextBlock Text="{Binding Description, Mode=OneTime}" Height="50" FontSize="12" TextWrapping="Wrap" />
-                                <TextBlock Margin="0,4,0,6" Text="{Binding Price, Mode=OneTime}" Height="30" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                <Grid Height="30">
-                                    <ui:Button Content="{x:Static resources:Strings.Common_Navigation_Install}" IsEnabled="False" HorizontalAlignment="Left" Padding="14,4" FontSize="12" Visibility="{Binding UnavailableVisibility, Mode=OneTime}" />
+                            <StackPanel Margin="10,8,8,8">
+                                <TextBlock Text="{Binding Description, Mode=OneTime}" Height="46" FontSize="11" TextWrapping="Wrap" />
+                                <TextBlock Margin="0,2,0,4" Text="{Binding Price, Mode=OneTime}" Height="26" FontSize="10" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                <Grid Height="26">
+                                    <ui:Button Content="{x:Static resources:Strings.Common_Navigation_Install}" IsEnabled="False" HorizontalAlignment="Left" Padding="12,3" FontSize="11" Visibility="{Binding UnavailableVisibility, Mode=OneTime}" />
                                     <Grid Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Visibility="{Binding InstalledVisibility, Mode=OneTime}">
                                         <Ellipse Fill="#2EA65A" />
                                         <Path Data="M 7,12.5 L 10.5,16 L 17,8.5" Stroke="White" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />

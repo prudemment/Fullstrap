@@ -109,6 +109,13 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public ICommand BackCommand => new RelayCommand(() => ShowView(View.Home));
 
+        // lets the top bar know when a sub page is open, to show its back button
+        public event EventHandler? ViewChanged;
+
+        public bool CanGoBack => _view != View.Home;
+
+        public void GoBack() => ShowView(View.Home);
+
         private void ShowView(View view)
         {
             _view = view;
@@ -116,6 +123,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
             OnPropertyChanged(nameof(AllRecommendedVisibility));
             OnPropertyChanged(nameof(AllRecentVisibility));
             OnPropertyChanged(nameof(PlaytimeVisibility));
+            ViewChanged?.Invoke(this, EventArgs.Empty);
         }
 
         private async void OpenPlaytime()

@@ -40,9 +40,33 @@ namespace Bloxstrap.UI.Elements.Settings
 
             RootNavigation.Navigated += (_, _) => UpdatePageTitle();
             Loaded += (_, _) => UpdatePageTitle();
+            RootFrame.Navigated += (_, _) => HookBackButton();
 
             LoadState();
         }
+
+        private HomeViewModel? _homeViewModel;
+
+        // the back button of the top bar is only there when the page has a sub page open
+        private void HookBackButton()
+        {
+            if (_homeViewModel is not null)
+                _homeViewModel.ViewChanged -= OnHomeViewChanged;
+
+            _homeViewModel = (RootFrame.Content as FrameworkElement)?.DataContext as HomeViewModel;
+
+            if (_homeViewModel is not null)
+                _homeViewModel.ViewChanged += OnHomeViewChanged;
+
+            OnHomeViewChanged(null, EventArgs.Empty);
+        }
+
+        private void OnHomeViewChanged(object? sender, EventArgs e)
+        {
+            BackButton.Visibility = _homeViewModel is { CanGoBack: true } ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e) => _homeViewModel?.GoBack();
 
         // name of the current page, shown in the top bar
         private void UpdatePageTitle()

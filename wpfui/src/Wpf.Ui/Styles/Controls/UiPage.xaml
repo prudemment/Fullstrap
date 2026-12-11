@@ -39,7 +39,7 @@
                         <ControlTemplate TargetType="{x:Type controls:UiPage}">
                             <controls:DynamicScrollViewer x:Name="PART_ScrollViewer">
                                 <ContentPresenter
-                                    Margin="0,0,0,0"
+                                    Margin="0,0,12,0"
                                     HorizontalAlignment="Stretch"
                                     VerticalAlignment="Stretch"
                                     Content="{TemplateBinding ContentControl.Content}" />
