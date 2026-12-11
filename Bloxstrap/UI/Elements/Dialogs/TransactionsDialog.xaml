@@ -1,0 +1,37 @@
+<base:WpfUiWindow x:Class="Bloxstrap.UI.Elements.Dialogs.TransactionsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:base="clr-namespace:Bloxstrap.UI.Elements.Base"
+        xmlns:resources="clr-namespace:Bloxstrap.Resources"
+        Title="{x:Static resources:Strings.Fullstrap_Strakens_Transactions}"
+        Width="520"
+        Height="420"
+        MinWidth="420"
+        MinHeight="300"
+        Background="{ui:ThemeResource ApplicationBackgroundBrush}"
+        ExtendsContentIntoTitleBar="True"
+        WindowBackdropType="None"
+        WindowStartupLocation="CenterOwner">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Padding="8" Title="{x:Static resources:Strings.Fullstrap_Strakens_Transactions}" ShowMinimize="False" ShowMaximize="False" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
+
+        <Grid Grid.Row="1" Margin="16,8,16,16">
+            <ListView x:Name="TransactionList">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="{x:Static resources:Strings.Fullstrap_Strakens_Date}" Width="130" DisplayMemberBinding="{Binding Date}" />
+                        <GridViewColumn Header="{x:Static resources:Strings.Fullstrap_Strakens_Description}" Width="240" DisplayMemberBinding="{Binding Description}" />
+                        <GridViewColumn Header="{x:Static resources:Strings.Fullstrap_Strakens_Amount}" Width="90" DisplayMemberBinding="{Binding Amount}" />
+                    </GridView>
+                </ListView.View>
+            </ListView>
+            <TextBlock x:Name="EmptyText" Text="{x:Static resources:Strings.Fullstrap_Strakens_NoTransactions}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Grid>
+    </Grid>
+</base:WpfUiWindow>

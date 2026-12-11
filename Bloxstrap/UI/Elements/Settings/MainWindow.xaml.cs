@@ -46,6 +46,23 @@ namespace Bloxstrap.UI.Elements.Settings
             LoadState();
         }
 
+        // menu of the Straken balance in the top bar
+        private void StrakensButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (StrakensButton.ContextMenu is not { } menu)
+                return;
+
+            menu.PlacementTarget = StrakensButton;
+            menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            menu.IsOpen = true;
+        }
+
+        private void Transactions_Click(object sender, RoutedEventArgs e) => new Dialogs.TransactionsDialog { Owner = this }.ShowDialog();
+
+        private void QuestsHome_Click(object sender, RoutedEventArgs e) => Navigate(typeof(Pages.QuestsPage));
+
+        private void Buy_Click(object sender, RoutedEventArgs e) => Utilities.ShellExecute(StaticContent.DiscordURL);
+
         private HomeViewModel? _homeViewModel;
 
         // the back button of the top bar is only there when the page has a sub page open

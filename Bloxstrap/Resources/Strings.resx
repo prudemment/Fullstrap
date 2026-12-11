@@ -1439,6 +1439,30 @@ Defaulting to {1}.</value>
   <data name="Fullstrap.Hub.Strakens.End" xml:space="preserve">
     <value> for giveaways, or by buying them with Robux.</value>
   </data>
+  <data name="Fullstrap.Strakens.Transactions" xml:space="preserve">
+    <value>My transactions</value>
+  </data>
+  <data name="Fullstrap.Strakens.QuestsHome" xml:space="preserve">
+    <value>Quests home</value>
+  </data>
+  <data name="Fullstrap.Strakens.Buy" xml:space="preserve">
+    <value>Buy Strakens</value>
+  </data>
+  <data name="Fullstrap.Strakens.NoTransactions" xml:space="preserve">
+    <value>No transactions yet</value>
+  </data>
+  <data name="Fullstrap.Strakens.Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Fullstrap.Strakens.Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Fullstrap.Strakens.Amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Fullstrap.Quests.Info" xml:space="preserve">
+    <value>Complete quests from advertisers to earn Strakens.</value>
+  </data>
   <data name="Fullstrap.Hub.Price.Free" xml:space="preserve">
     <value>Free</value>
   </data>

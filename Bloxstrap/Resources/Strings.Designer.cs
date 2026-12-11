@@ -3764,6 +3764,78 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to My transactions.
+        /// </summary>
+        public static string Fullstrap_Strakens_Transactions {
+            get {
+                return ResourceManager.GetString("Fullstrap.Strakens.Transactions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quests home.
+        /// </summary>
+        public static string Fullstrap_Strakens_QuestsHome {
+            get {
+                return ResourceManager.GetString("Fullstrap.Strakens.QuestsHome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Buy Strakens.
+        /// </summary>
+        public static string Fullstrap_Strakens_Buy {
+            get {
+                return ResourceManager.GetString("Fullstrap.Strakens.Buy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No transactions yet.
+        /// </summary>
+        public static string Fullstrap_Strakens_NoTransactions {
+            get {
+                return ResourceManager.GetString("Fullstrap.Strakens.NoTransactions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Date.
+        /// </summary>
+        public static string Fullstrap_Strakens_Date {
+            get {
+                return ResourceManager.GetString("Fullstrap.Strakens.Date", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Description.
+        /// </summary>
+        public static string Fullstrap_Strakens_Description {
+            get {
+                return ResourceManager.GetString("Fullstrap.Strakens.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Amount.
+        /// </summary>
+        public static string Fullstrap_Strakens_Amount {
+            get {
+                return ResourceManager.GetString("Fullstrap.Strakens.Amount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Complete quests from advertisers to earn Strakens..
+        /// </summary>
+        public static string Fullstrap_Quests_Info {
+            get {
+                return ResourceManager.GetString("Fullstrap.Quests.Info", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Advertise your work on Fullstrap.
         /// </summary>
         public static string Fullstrap_Hub_Promostrap_Description {

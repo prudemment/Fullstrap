@@ -7,5 +7,6 @@
       Scrollable="True">
     <StackPanel Margin="0,0,4,8">
         <TextBlock Text="{x:Static resources:Strings.Fullstrap_Nav_Quests}" FontSize="24" FontWeight="SemiBold" />
+        <TextBlock Margin="0,4,0,0" Text="{x:Static resources:Strings.Fullstrap_Quests_Info}" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
     </StackPanel>
 </ui:UiPage>

@@ -90,12 +90,19 @@
                                 <ui:Button x:Name="BackButton" Icon="ArrowLeft24" Appearance="Transparent" Padding="8,6" Margin="0,0,8,0" VerticalAlignment="Center" Visibility="Collapsed" ToolTip="{x:Static resources:Strings.Common_Navigation_Back}" Click="BackButton_Click" />
                                 <TextBlock x:Name="PageTitle" Margin="6,0,0,0" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
                             </StackPanel>
-                            <Border Grid.Column="1" Padding="10,4" CornerRadius="6" BorderThickness="1" Background="#14FFFFFF" BorderBrush="{DynamicResource ControlElevationBorderBrush}" VerticalAlignment="Center">
+                            <Button x:Name="StrakensButton" Grid.Column="1" Padding="10,4" VerticalAlignment="Center" Cursor="Hand" Click="StrakensButton_Click">
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="{x:Static resources:Strings.Fullstrap_Strakens_Transactions}" Click="Transactions_Click" />
+                                        <MenuItem Header="{x:Static resources:Strings.Fullstrap_Strakens_QuestsHome}" Click="QuestsHome_Click" />
+                                        <MenuItem Header="{x:Static resources:Strings.Fullstrap_Strakens_Buy}" Click="Buy_Click" />
+                                    </ContextMenu>
+                                </Button.ContextMenu>
                                 <StackPanel Orientation="Horizontal">
                                     <ui:SymbolIcon Symbol="HexagonSparkle20" FontSize="16" VerticalAlignment="Center" />
                                     <TextBlock x:Name="StrakensText" Margin="6,0,0,0" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
                                 </StackPanel>
-                            </Border>
+                            </Button>
                         </Grid>
                     </Border>
                     <Frame x:Name="RootFrame" Grid.Row="1" Margin="16,12,0,0" />
