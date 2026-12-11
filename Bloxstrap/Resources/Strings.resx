@@ -1382,6 +1382,9 @@ Defaulting to {1}.</value>
   <data name="Fullstrap.Nav.Home" xml:space="preserve">
     <value>Home</value>
   </data>
+  <data name="Fullstrap.Nav.Quests" xml:space="preserve">
+    <value>Quests</value>
+  </data>
   <data name="Fullstrap.Nav.Bootstrappers" xml:space="preserve">
     <value>Bootstrappers</value>
   </data>

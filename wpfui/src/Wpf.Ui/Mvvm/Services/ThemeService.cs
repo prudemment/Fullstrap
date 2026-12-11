@@ -41,7 +41,7 @@ public partial class ThemeService : IThemeService
         if (Wpf.Ui.Appearance.Theme.GetAppTheme() == themeType)
             return false;
 
-        Wpf.Ui.Appearance.Theme.Apply(themeType);
+        Wpf.Ui.Appearance.Theme.Apply(themeType, Wpf.Ui.Appearance.BackgroundType.None);
 
         return true;
     }

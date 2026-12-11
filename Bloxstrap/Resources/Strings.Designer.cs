@@ -3602,6 +3602,15 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Quests.
+        /// </summary>
+        public static string Fullstrap_Nav_Quests {
+            get {
+                return ResourceManager.GetString("Fullstrap.Nav.Quests", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Bootstrappers.
         /// </summary>
         public static string Fullstrap_Nav_Bootstrappers {

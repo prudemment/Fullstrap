@@ -6006,6 +6006,7 @@ public enum SymbolRegular
     Book20 = 0xF8FD,
     Book24 = 0xF8FE,
     BookAdd20 = 0xF8FF,
+    Mailbox20 = 0xEFB9,
 }
 
 #pragma warning restore CS1591
