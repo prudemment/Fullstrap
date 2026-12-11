@@ -3683,7 +3683,88 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The extension for advertisers: promote your game, group or profile to Fullstrap members..
+        ///   Looks up a localized string similar to /month.
+        /// </summary>
+        public static string Fullstrap_Hub_Price_PerMonth {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Price.PerMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Installed.
+        /// </summary>
+        public static string Fullstrap_Hub_Status_Installed {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Status.Installed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In development.
+        /// </summary>
+        public static string Fullstrap_Hub_Status_InDevelopment {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Status.InDevelopment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Obtainable.
+        /// </summary>
+        public static string Fullstrap_Hub_Status_Obtainable {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Status.Obtainable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can get Strakens in the .
+        /// </summary>
+        public static string Fullstrap_Hub_Strakens_Start {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Strakens.Start", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quests menu.
+        /// </summary>
+        public static string Fullstrap_Hub_Strakens_Quests {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Strakens.Quests", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to , by joining the .
+        /// </summary>
+        public static string Fullstrap_Hub_Strakens_Middle {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Strakens.Middle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Discord server.
+        /// </summary>
+        public static string Fullstrap_Hub_Strakens_Discord {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Strakens.Discord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  for giveaways, or by buying them with Robux..
+        /// </summary>
+        public static string Fullstrap_Hub_Strakens_End {
+            get {
+                return ResourceManager.GetString("Fullstrap.Hub.Strakens.End", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Advertise your work on Fullstrap.
         /// </summary>
         public static string Fullstrap_Hub_Promostrap_Description {
             get {

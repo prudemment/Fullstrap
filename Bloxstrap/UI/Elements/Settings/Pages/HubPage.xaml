@@ -30,6 +30,12 @@
         </Style>
     </ui:UiPage.Resources>
     <StackPanel Margin="0,0,4,8">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <ui:SymbolIcon Symbol="HexagonSparkle20" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center" />
+            <TextBlock VerticalAlignment="Center" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                <Run Text="{x:Static resources:Strings.Fullstrap_Hub_Strakens_Start}" /><Hyperlink Click="QuestsLink_Click"><Run Text="{x:Static resources:Strings.Fullstrap_Hub_Strakens_Quests}" /></Hyperlink><Run Text="{x:Static resources:Strings.Fullstrap_Hub_Strakens_Middle}" /><Hyperlink Click="DiscordLink_Click"><Run Text="{x:Static resources:Strings.Fullstrap_Hub_Strakens_Discord}" /></Hyperlink><Run Text="{x:Static resources:Strings.Fullstrap_Hub_Strakens_End}" />
+            </TextBlock>
+        </StackPanel>
         <ItemsControl ItemsSource="{Binding Bootstrappers}">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
@@ -75,14 +81,21 @@
                             </Border>
                             <StackPanel Margin="10,8,8,8">
                                 <TextBlock Text="{Binding Description, Mode=OneTime}" Height="46" FontSize="11" TextWrapping="Wrap" />
-                                <TextBlock Margin="0,2,0,4" Text="{Binding Price, Mode=OneTime}" Height="26" FontSize="10" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                <StackPanel Margin="0,2,0,4" Height="26" Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Price, Mode=OneTime}" FontSize="10" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <ui:SymbolIcon Symbol="HexagonSparkle20" FontSize="11" Margin="3,0,0,0" VerticalAlignment="Top" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="{Binding TokenPriceVisibility, Mode=OneTime}" />
+                                    <TextBlock Text="{x:Static resources:Strings.Fullstrap_Hub_Price_PerMonth}" FontSize="10" VerticalAlignment="Top" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="{Binding TokenPriceVisibility, Mode=OneTime}" />
+                                </StackPanel>
                                 <Grid Height="26">
                                     <ui:Button Content="{x:Static resources:Strings.Common_Navigation_Install}" IsEnabled="False" HorizontalAlignment="Left" Padding="12,3" FontSize="11" Visibility="{Binding UnavailableVisibility, Mode=OneTime}" />
-                                    <Grid Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Visibility="{Binding InstalledVisibility, Mode=OneTime}">
+                                    <Grid Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" ToolTipService.InitialShowDelay="150" ToolTip="{x:Static resources:Strings.Fullstrap_Hub_Status_Installed}" Visibility="{Binding InstalledVisibility, Mode=OneTime}">
                                         <Ellipse Fill="#2EA65A" />
                                         <Path Data="M 7,12.5 L 10.5,16 L 17,8.5" Stroke="White" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
                                     </Grid>
-                                    <Grid Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Visibility="{Binding UnavailableVisibility, Mode=OneTime}">
+                                    <Grid Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" ToolTipService.InitialShowDelay="150" ToolTip="{x:Static resources:Strings.Fullstrap_Hub_Status_Obtainable}" Visibility="{Binding ObtainableVisibility, Mode=OneTime}">
+                                        <Ellipse Fill="#2F6FED" />
+                                    </Grid>
+                                    <Grid Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" ToolTipService.InitialShowDelay="150" ToolTip="{x:Static resources:Strings.Fullstrap_Hub_Status_InDevelopment}" Visibility="{Binding UnavailableVisibility, Mode=OneTime}">
                                         <Ellipse Fill="#5C5C5C" />
                                         <Rectangle Width="10" Height="2.4" RadiusX="1" RadiusY="1" Fill="#E0E0E0" />
                                     </Grid>

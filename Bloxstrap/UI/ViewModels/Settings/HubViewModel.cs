@@ -20,13 +20,23 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public bool IsInstalled { get; init; }
 
+        // available to get (blue circle)
+        public bool IsObtainable { get; init; }
+
+        // price paid in Strakens per month
+        public bool IsTokenPrice { get; init; }
+
+        public Visibility TokenPriceVisibility => IsTokenPrice ? Visibility.Visible : Visibility.Collapsed;
+
         public string Icon => $"pack://application:,,,/Resources/Cards/{Name}.png";
 
         public Visibility InstalledVisibility => IsInstalled ? Visibility.Visible : Visibility.Collapsed;
 
-        public Visibility UnavailableVisibility => IsInstalled ? Visibility.Collapsed : Visibility.Visible;
+        public Visibility UnavailableVisibility => IsInstalled || IsObtainable ? Visibility.Collapsed : Visibility.Visible;
 
-        public double ArtOpacity => IsInstalled ? 1 : 0.4;
+        public Visibility ObtainableVisibility => IsObtainable && !IsInstalled ? Visibility.Visible : Visibility.Collapsed;
+
+        public double ArtOpacity => IsInstalled || IsObtainable ? 1 : 0.4;
 
         public BootstrapperCard(Action starChanged) => _starChanged = starChanged;
 
@@ -70,19 +80,22 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 {
                     Name = "Bladstrap",
                     Description = Strings.Fullstrap_Hub_Bladstrap_Description,
-                    Price = Strings.Fullstrap_Hub_Price_FreeMonth
+                    Price = "120",
+                    IsTokenPrice = true
                 },
                 new(StarChanged)
                 {
                     Name = "Traderstrap",
                     Description = Strings.Fullstrap_Hub_Traderstrap_Description,
-                    Price = Strings.Fullstrap_Hub_Price_Free
+                    Price = "10",
+                    IsTokenPrice = true
                 },
                 new(StarChanged)
                 {
                     Name = "Designstrap",
                     Description = Strings.Fullstrap_Hub_Designstrap_Description,
-                    Price = Strings.Fullstrap_Hub_Price_Robux
+                    Price = "160",
+                    IsTokenPrice = true
                 },
                 new(StarChanged)
                 {

@@ -1410,7 +1410,34 @@ Defaulting to {1}.</value>
     <value>The extension dedicated to Roblox creators.</value>
   </data>
   <data name="Fullstrap.Hub.Promostrap.Description" xml:space="preserve">
-    <value>The extension for advertisers: promote your game, group or profile to Fullstrap members.</value>
+    <value>Advertise your work on Fullstrap</value>
+  </data>
+  <data name="Fullstrap.Hub.Price.PerMonth" xml:space="preserve">
+    <value>/month</value>
+  </data>
+  <data name="Fullstrap.Hub.Status.Installed" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="Fullstrap.Hub.Status.InDevelopment" xml:space="preserve">
+    <value>In development</value>
+  </data>
+  <data name="Fullstrap.Hub.Status.Obtainable" xml:space="preserve">
+    <value>Obtainable</value>
+  </data>
+  <data name="Fullstrap.Hub.Strakens.Start" xml:space="preserve">
+    <value>You can get Strakens in the </value>
+  </data>
+  <data name="Fullstrap.Hub.Strakens.Quests" xml:space="preserve">
+    <value>Quests menu</value>
+  </data>
+  <data name="Fullstrap.Hub.Strakens.Middle" xml:space="preserve">
+    <value>, by joining the </value>
+  </data>
+  <data name="Fullstrap.Hub.Strakens.Discord" xml:space="preserve">
+    <value>Discord server</value>
+  </data>
+  <data name="Fullstrap.Hub.Strakens.End" xml:space="preserve">
+    <value> for giveaways, or by buying them with Robux.</value>
   </data>
   <data name="Fullstrap.Hub.Price.Free" xml:space="preserve">
     <value>Free</value>

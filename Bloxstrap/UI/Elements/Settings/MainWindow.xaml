@@ -81,10 +81,22 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
                     <Border Grid.Row="0" Padding="12,8" Background="#14000000" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource ControlElevationBorderBrush}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
                         <StackPanel Orientation="Horizontal">
-                            <ui:Button x:Name="BackButton" Icon="ArrowLeft24" Appearance="Transparent" Padding="8,6" Margin="0,0,8,0" VerticalAlignment="Center" Visibility="Collapsed" ToolTip="{x:Static resources:Strings.Common_Navigation_Back}" Click="BackButton_Click" />
-                            <TextBlock x:Name="PageTitle" Margin="6,0,0,0" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                        </StackPanel>
+                                <ui:Button x:Name="BackButton" Icon="ArrowLeft24" Appearance="Transparent" Padding="8,6" Margin="0,0,8,0" VerticalAlignment="Center" Visibility="Collapsed" ToolTip="{x:Static resources:Strings.Common_Navigation_Back}" Click="BackButton_Click" />
+                                <TextBlock x:Name="PageTitle" Margin="6,0,0,0" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                            </StackPanel>
+                            <Border Grid.Column="1" Padding="10,4" CornerRadius="6" BorderThickness="1" Background="#14FFFFFF" BorderBrush="{DynamicResource ControlElevationBorderBrush}" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Symbol="HexagonSparkle20" FontSize="16" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="StrakensText" Margin="6,0,0,0" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
                     </Border>
                     <Frame x:Name="RootFrame" Grid.Row="1" Margin="16,12,0,0" />
                 </Grid>

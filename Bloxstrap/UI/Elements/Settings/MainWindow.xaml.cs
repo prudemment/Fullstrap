@@ -40,6 +40,7 @@ namespace Bloxstrap.UI.Elements.Settings
 
             RootNavigation.Navigated += (_, _) => UpdatePageTitle();
             Loaded += (_, _) => UpdatePageTitle();
+            StrakensText.Text = Strakens.Balance.ToString("N0");
             RootFrame.Navigated += (_, _) => HookBackButton();
 
             LoadState();
