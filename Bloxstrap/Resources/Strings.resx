@@ -1461,7 +1461,7 @@ Defaulting to {1}.</value>
     <value>Amount</value>
   </data>
   <data name="Fullstrap.Quests.Info" xml:space="preserve">
-    <value>Complete quests from advertisers to earn Strakens.</value>
+    <value>The quests and Strakens systems will arrive with the future update bringing Promostrap and other features.</value>
   </data>
   <data name="Fullstrap.Strakens.Tooltip" xml:space="preserve">
     <value>{0} strakens</value>

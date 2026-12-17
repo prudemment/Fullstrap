@@ -3827,7 +3827,7 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Complete quests from advertisers to earn Strakens..
+        ///   Looks up a localized string similar to The quests and Strakens systems will arrive with the future update bringing Promostrap and other features..
         /// </summary>
         public static string Fullstrap_Quests_Info {
             get {

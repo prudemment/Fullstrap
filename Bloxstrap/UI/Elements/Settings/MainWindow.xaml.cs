@@ -69,7 +69,7 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private void QuestsHome_Click(object sender, RoutedEventArgs e) => Navigate(typeof(Pages.QuestsPage));
 
-        private void Buy_Click(object sender, RoutedEventArgs e) => Utilities.ShellExecute(StaticContent.DiscordURL);
+        private void Buy_Click(object sender, RoutedEventArgs e) => Navigate(typeof(Pages.QuestsPage));
 
         private HomeViewModel? _homeViewModel;
 
