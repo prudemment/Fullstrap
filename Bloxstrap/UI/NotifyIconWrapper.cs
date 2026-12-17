@@ -63,11 +63,10 @@ namespace Bloxstrap.UI
 
             if (string.IsNullOrEmpty(serverLocation))
             {
-                ShowAlert(
+                _watcher.ShowGameNotice(
                     string.Format(Strings.Dialog_Connectivity_UnableToConnect, "ipinfo.io"),
                     Strings.ActivityWatcher_LocationQueryFailed,
-                    10,
-                    null
+                    10
                 );
 
                 return;
@@ -81,11 +80,11 @@ namespace Bloxstrap.UI
                 _ => ""
             };
 
-            ShowAlert(
+            // shown inside Roblox (fullscreen included) instead of a Windows notification
+            _watcher.ShowGameNotice(
                 title,
                 String.Format(Strings.ContextMenu_ServerInformation_Notification_Text, serverLocation),
-                10,
-                (_, _) => _menuContainer.ShowServerInformationWindow()
+                10
             );
         }
         #endregion

@@ -18,6 +18,7 @@ namespace Bloxstrap
         public readonly DiscordRichPresence? RichPresence;
 
         private readonly GameOverlay? _overlay;
+        private GameNotice? _notice;
 
         public Watcher()
         {
@@ -79,6 +80,18 @@ namespace Bloxstrap
 
             _notifyIcon = new(this);
 
+            if (ActivityWatcher is not null && App.Settings.Prop.ShowServerDetails)
+            {
+                try
+                {
+                    _notice = new GameNotice(_watcherData.ProcessId);
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
+            }
+
             if (App.Settings.Prop.ShowPingOverlay)
             {
                 try
@@ -96,6 +109,9 @@ namespace Bloxstrap
                 }
             }
         }
+
+        // notification drawn inside the Roblox window
+        public void ShowGameNotice(string title, string text, int seconds) => _notice?.Notify(title, text, seconds);
 
         private static void RecordSession(ActivityData activity, DateTime left)
         {
@@ -177,6 +193,7 @@ namespace Bloxstrap
 
             _overlay?.Dispatcher.Invoke(_overlay.Close);
             _notifyIcon?.Dispose();
+            _notice?.Dispatcher.Invoke(() => _notice.Close());
             RichPresence?.Dispose();
 
             GC.SuppressFinalize(this);
