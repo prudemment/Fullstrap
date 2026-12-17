@@ -17,6 +17,8 @@ namespace Bloxstrap.Fullstrap
         private readonly DispatcherTimer _timer;
         private DateTime _until = DateTime.MinValue;
         private DateTime _shownAt = DateTime.MinValue;
+        private bool _hasContent;
+        private bool _holding;
 
         public GameNotice(int processId)
         {
@@ -68,11 +70,10 @@ namespace Bloxstrap.Fullstrap
             {
                 _title.Text = title;
                 _text.Text = text;
+                _hasContent = true;
+                _holding = false;
                 _shownAt = DateTime.UtcNow;
                 _until = _shownAt.AddSeconds(seconds);
-
-                if (!IsVisible)
-                    Show();
 
                 _timer.Start();
                 Refresh();
@@ -91,35 +92,59 @@ namespace Bloxstrap.Fullstrap
         {
             var now = DateTime.UtcNow;
 
-            if (now >= _until)
+            // once it is gone, holding Ctrl shows it again until the key is released
+            bool ctrl = (GetAsyncKeyState(0x11) & 0x8000) != 0;
+            bool running = now < _until;
+            bool holding = !running && _hasContent && ctrl;
+
+            if (!running && !holding)
             {
-                _timer.Stop();
+                _holding = false;
                 Opacity = 0;
-                Hide();
+
+                if (IsVisible)
+                    Hide();
+
                 return;
             }
 
             IntPtr foreground = GetForegroundWindow();
             GetWindowThreadProcessId(foreground, out uint owner);
 
-            // only drawn while Roblox is the window in front, and for as long as the notification lasts
+            // only drawn while Roblox is the window in front
             if (owner != _processId || !GetWindowRect(foreground, out Rect rect))
             {
                 Opacity = 0;
+                _holding = false;
                 return;
             }
 
-            // quick fade in and fade out
-            double fadeIn = Math.Min(1, (now - _shownAt).TotalMilliseconds / 250);
-            double fadeOut = Math.Min(1, (_until - now).TotalMilliseconds / 400);
-            Opacity = Math.Min(fadeIn, fadeOut);
+            if (!IsVisible)
+                Show();
+
+            if (holding && !_holding)
+            {
+                _holding = true;
+                _shownAt = now;
+            }
+
+            // comes in from the right going left, and leaves going left too, with a fade
+            double appear = Math.Min(1, (now - _shownAt).TotalMilliseconds / 350);
+            double leave = running ? Math.Max(0, 1 - (_until - now).TotalMilliseconds / 400) : 0;
+            double easedAppear = 1 - Math.Pow(1 - appear, 3);
+            double easedLeave = leave * leave;
+
+            Opacity = Math.Min(appear, 1 - easedLeave);
 
             IntPtr handle = new WindowInteropHelper(this).Handle;
             var dpi = VisualTreeHelper.GetDpi(this);
             int width = (int)(ActualWidth * dpi.DpiScaleX);
-            int margin = (int)(28 * dpi.DpiScaleY);
+            int right = (int)(28 * dpi.DpiScaleX);
+            int top = (int)(90 * dpi.DpiScaleY);
+            int slide = (int)(70 * dpi.DpiScaleX);
+            int offset = (int)((1 - easedAppear) * slide - easedLeave * slide);
 
-            SetWindowPos(handle, new IntPtr(-1), rect.Left + (rect.Right - rect.Left - width) / 2, rect.Top + margin, 0, 0, 0x1 | 0x10);
+            SetWindowPos(handle, new IntPtr(-1), rect.Right - width - right + offset, rect.Top + top, 0, 0, 0x1 | 0x10);
         }
 
         protected override void OnClosed(EventArgs e)
@@ -136,6 +161,9 @@ namespace Bloxstrap.Fullstrap
             public int Right;
             public int Bottom;
         }
+
+        [DllImport("user32.dll")]
+        private static extern short GetAsyncKeyState(int key);
 
         [DllImport("user32.dll")]
         private static extern IntPtr GetForegroundWindow();
