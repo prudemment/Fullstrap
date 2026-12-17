@@ -1,9 +1,9 @@
-using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Threading;
 
 namespace Bloxstrap.Fullstrap
@@ -11,14 +11,25 @@ namespace Bloxstrap.Fullstrap
     // notification drawn over the Roblox window (works in fullscreen too), like the ping overlay
     public class GameNotice : Window
     {
+        private const double SlideDistance = 70;
+        private const int AnimationMs = 550;
+        private const int HoldSeconds = 3;
+        private const int CooldownSeconds = 2;
+
         private readonly int _processId;
         private readonly TextBlock _title;
         private readonly TextBlock _text;
+        private readonly Border _card;
+        private readonly TranslateTransform _slide = new(SlideDistance, 0);
         private readonly DispatcherTimer _timer;
-        private DateTime _until = DateTime.MinValue;
-        private DateTime _shownAt = DateTime.MinValue;
+
         private bool _hasContent;
-        private bool _holding;
+        private bool _shown;        // the card is on screen (or sliding in)
+        private bool _leaving;      // sliding out
+        private DateTime _hideAt = DateTime.MinValue;
+        private DateTime _cooldownUntil = DateTime.MinValue;
+        private int _lastX = int.MinValue;
+        private int _lastY = int.MinValue;
 
         public GameNotice(int processId)
         {
@@ -33,7 +44,6 @@ namespace Bloxstrap.Fullstrap
             ShowActivated = false;
             Focusable = false;
             SizeToContent = SizeToContent.WidthAndHeight;
-            Opacity = 0;
 
             _title = new TextBlock
             {
@@ -49,7 +59,7 @@ namespace Bloxstrap.Fullstrap
                 Margin = new Thickness(0, 2, 0, 0)
             };
 
-            Content = new Border
+            _card = new Border
             {
                 Background = new SolidColorBrush(System.Windows.Media.Color.FromArgb(220, 14, 14, 14)),
                 BorderBrush = new SolidColorBrush(System.Windows.Media.Color.FromArgb(60, 255, 255, 255)),
@@ -57,11 +67,17 @@ namespace Bloxstrap.Fullstrap
                 CornerRadius = new CornerRadius(8),
                 Padding = new Thickness(16, 10, 16, 12),
                 MinWidth = 220,
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Opacity = 0,
+                RenderTransform = _slide,
                 Child = new StackPanel { Children = { _title, _text } }
             };
 
-            _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
-            _timer.Tick += (_, _) => Refresh();
+            // transparent room on the right so the card can slide without moving the window
+            Content = new Border { Padding = new Thickness(0, 0, SlideDistance, 0), Child = _card };
+
+            _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
+            _timer.Tick += (_, _) => Tick();
         }
 
         public void Notify(string title, string text, int seconds)
@@ -71,12 +87,12 @@ namespace Bloxstrap.Fullstrap
                 _title.Text = title;
                 _text.Text = text;
                 _hasContent = true;
-                _holding = false;
-                _shownAt = DateTime.UtcNow;
-                _until = _shownAt.AddSeconds(seconds);
+                _cooldownUntil = DateTime.MinValue;
+                _hideAt = DateTime.UtcNow.AddSeconds(seconds);
 
                 _timer.Start();
-                Refresh();
+                SlideIn();
+                Tick();
             });
         }
 
@@ -88,63 +104,112 @@ namespace Bloxstrap.Fullstrap
             SetWindowLong(handle, -20, GetWindowLong(handle, -20) | 0x20 | 0x80 | 0x08000000);
         }
 
-        private void Refresh()
+        private void SlideIn()
         {
-            var now = DateTime.UtcNow;
-
-            // once it is gone, holding Ctrl shows it again until the key is released
-            bool ctrl = (GetAsyncKeyState(0x11) & 0x8000) != 0;
-            bool running = now < _until;
-            bool holding = !running && _hasContent && ctrl;
-
-            if (!running && !holding)
-            {
-                _holding = false;
-                Opacity = 0;
-
-                if (IsVisible)
-                    Hide();
-
+            if (_shown && !_leaving)
                 return;
-            }
 
-            IntPtr foreground = GetForegroundWindow();
-            GetWindowThreadProcessId(foreground, out uint owner);
-
-            // only drawn while Roblox is the window in front
-            if (owner != _processId || !GetWindowRect(foreground, out Rect rect))
-            {
-                Opacity = 0;
-                _holding = false;
-                return;
-            }
+            _shown = true;
+            _leaving = false;
 
             if (!IsVisible)
                 Show();
 
-            if (holding && !_holding)
+            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+
+            _slide.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(SlideDistance, 0, TimeSpan.FromMilliseconds(AnimationMs)) { EasingFunction = ease });
+            _card.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(AnimationMs)) { EasingFunction = ease });
+        }
+
+        private void SlideOut()
+        {
+            if (!_shown || _leaving)
+                return;
+
+            _leaving = true;
+
+            var ease = new CubicEase { EasingMode = EasingMode.EaseIn };
+
+            var move = new DoubleAnimation(SlideDistance, TimeSpan.FromMilliseconds(AnimationMs)) { EasingFunction = ease };
+            var fade = new DoubleAnimation(0, TimeSpan.FromMilliseconds(AnimationMs)) { EasingFunction = ease };
+
+            fade.Completed += (_, _) =>
             {
-                _holding = true;
-                _shownAt = now;
+                if (!_leaving)
+                    return;
+
+                _shown = false;
+                _leaving = false;
+                _cooldownUntil = DateTime.UtcNow.AddSeconds(CooldownSeconds);
+                Hide();
+            };
+
+            _slide.BeginAnimation(TranslateTransform.XProperty, move);
+            _card.BeginAnimation(OpacityProperty, fade);
+        }
+
+        private void Tick()
+        {
+            var now = DateTime.UtcNow;
+            bool ctrl = (GetAsyncKeyState(0x11) & 0x8000) != 0;
+
+            IntPtr foreground = GetForegroundWindow();
+            GetWindowThreadProcessId(foreground, out uint owner);
+            bool inRoblox = owner == _processId && GetWindowRect(foreground, out _);
+
+            if (!inRoblox)
+            {
+                // Roblox is not in front: nothing is drawn, the time keeps running
+                if (IsVisible)
+                    Hide();
+
+                if (_shown && now >= _hideAt)
+                {
+                    _shown = false;
+                    _leaving = false;
+                    _cooldownUntil = now.AddSeconds(CooldownSeconds);
+                }
+
+                return;
             }
 
-            // comes in from the right going left, and leaves going left too, with a fade
-            double appear = Math.Min(1, (now - _shownAt).TotalMilliseconds / 350);
-            double leave = running ? Math.Max(0, 1 - (_until - now).TotalMilliseconds / 400) : 0;
-            double easedAppear = 1 - Math.Pow(1 - appear, 3);
-            double easedLeave = leave * leave;
+            // Ctrl brings it back for at least 3 seconds, and for as long as it is held, after a short cooldown
+            if (!_shown && ctrl && _hasContent && now >= _cooldownUntil)
+            {
+                _hideAt = now.AddSeconds(HoldSeconds);
+                SlideIn();
+            }
 
-            Opacity = Math.Min(appear, 1 - easedLeave);
+            if (_shown && ctrl && !_leaving && now >= _hideAt)
+                _hideAt = now;
+
+            if (_shown && !_leaving && !ctrl && now >= _hideAt)
+                SlideOut();
+
+            if (_shown && !IsVisible)
+                Show();
+
+            Place(foreground);
+        }
+
+        private void Place(IntPtr foreground)
+        {
+            if (!IsVisible || !GetWindowRect(foreground, out Rect rect))
+                return;
+
+            var dpi = VisualTreeHelper.GetDpi(this);
+            int cardWidth = (int)(_card.ActualWidth * dpi.DpiScaleX);
+            int x = rect.Right - (int)(28 * dpi.DpiScaleX) - cardWidth;
+            int y = rect.Top + (int)(90 * dpi.DpiScaleY);
+
+            if (x == _lastX && y == _lastY)
+                return;
+
+            _lastX = x;
+            _lastY = y;
 
             IntPtr handle = new WindowInteropHelper(this).Handle;
-            var dpi = VisualTreeHelper.GetDpi(this);
-            int width = (int)(ActualWidth * dpi.DpiScaleX);
-            int right = (int)(28 * dpi.DpiScaleX);
-            int top = (int)(90 * dpi.DpiScaleY);
-            int slide = (int)(70 * dpi.DpiScaleX);
-            int offset = (int)((1 - easedAppear) * slide - easedLeave * slide);
-
-            SetWindowPos(handle, new IntPtr(-1), rect.Right - width - right + offset, rect.Top + top, 0, 0, 0x1 | 0x10);
+            SetWindowPos(handle, new IntPtr(-1), x, y, 0, 0, 0x1 | 0x10);
         }
 
         protected override void OnClosed(EventArgs e)

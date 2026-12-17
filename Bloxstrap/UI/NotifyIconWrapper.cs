@@ -83,7 +83,8 @@ namespace Bloxstrap.UI
             // shown inside Roblox (fullscreen included) instead of a Windows notification
             _watcher.ShowGameNotice(
                 title,
-                String.Format(Strings.ContextMenu_ServerInformation_Notification_Text, serverLocation),
+                // the notification can't be clicked in the game: only the location line is kept
+                String.Format(Strings.ContextMenu_ServerInformation_Notification_Text, serverLocation).Split('\n')[0].TrimEnd('\r'),
                 10
             );
         }
