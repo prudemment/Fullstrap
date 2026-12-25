@@ -15,7 +15,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
 
         private void OpenSkyboxes_Click(object sender, System.Windows.RoutedEventArgs e)
         {
-            if (Window.GetWindow(this) is MainWindow window)
+            if (System.Windows.Window.GetWindow(this) is MainWindow window)
                 window.Navigate(typeof(SkyboxPage));
         }
     }
