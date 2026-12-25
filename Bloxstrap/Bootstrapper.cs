@@ -1295,7 +1295,7 @@ namespace Bloxstrap
             }
 
             // custom skybox (depends on the game being launched)
-            Bloxstrap.Fullstrap.Skyboxes.Apply(Bloxstrap.Fullstrap.Skyboxes.CurrentPlaceId());
+            Bloxstrap.Fullstrap.Skyboxes.Apply(Bloxstrap.Fullstrap.Skyboxes.CurrentPlaceId(), _latestVersionDirectory);
 
             foreach (string file in Directory.GetFiles(Paths.Modifications, "*.*", SearchOption.AllDirectories))
             {

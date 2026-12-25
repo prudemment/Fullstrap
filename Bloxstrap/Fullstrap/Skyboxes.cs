@@ -320,14 +320,16 @@ namespace Bloxstrap.Fullstrap
         }
 
         // called before the mod files are copied into the Roblox folder
-        public static void Apply(long placeId)
+        public static void Apply(long placeId, string versionDirectory)
         {
             const string LOG_IDENT = "Skyboxes::Apply";
 
             try
             {
-                string skyFolder = Path.Combine(Paths.Modifications, "PlatformContent", "pc", "textures", "sky");
-                var chosen = Choose(Load(), placeId);
+                var all = Load();
+                var chosen = Choose(all, placeId);
+
+                App.Logger.WriteLine(LOG_IDENT, $"{all.Count} skybox(es) saved, game {placeId}, chosen: {chosen?.Name ?? "none"}");
 
                 // remove what we wrote last time
                 if (File.Exists(AppliedFile))
@@ -348,15 +350,34 @@ namespace Bloxstrap.Fullstrap
 
                 App.Logger.WriteLine(LOG_IDENT, $"Using skybox '{chosen.Name}' for game {placeId}");
 
-                Directory.CreateDirectory(skyFolder);
-
                 var written = new List<string>();
 
-                foreach (string face in Faces)
+                // the sky files of the Roblox version are searched by name, because their folder has changed between versions
+                var targets = FindSkyFiles(versionDirectory);
+
+                if (targets.Count == 0)
                 {
-                    string target = Path.Combine(skyFolder, $"sky512_{face}.tex");
+                    App.Logger.WriteLine(LOG_IDENT, "No sky texture found in the Roblox folder, using the default locations");
+
+                    // what Roblox has in its sky folders, to understand why the names don't match
+                    foreach (string dir in Directory.EnumerateDirectories(versionDirectory, "*sky*", SearchOption.AllDirectories).Take(10))
+                    {
+                        var names = Directory.EnumerateFiles(dir).Take(30).Select(Path.GetFileName);
+                        App.Logger.WriteLine(LOG_IDENT, $"{Path.GetRelativePath(versionDirectory, dir)}: {string.Join(", ", names)}");
+                    }
+
+                    foreach (string folder in new[] { @"PlatformContent\pc\textures\sky", @"content\sky", @"content\textures\sky" })
+                        foreach (string face in Faces)
+                            targets.Add((Path.Combine(folder, $"sky512_{face}.tex"), face));
+                }
+
+                foreach (var (relative, face) in targets)
+                {
+                    string target = Path.Combine(Paths.Modifications, relative);
+                    Directory.CreateDirectory(Path.GetDirectoryName(target)!);
                     File.Copy(FacePath(chosen.Id, face), target, true);
                     written.Add(target);
+                    App.Logger.WriteLine(LOG_IDENT, $"Skybox face {face} -> {relative}");
                 }
 
                 Directory.CreateDirectory(Folder);
@@ -366,6 +387,39 @@ namespace Bloxstrap.Fullstrap
             {
                 App.Logger.WriteException(LOG_IDENT, ex);
             }
+        }
+
+        // sky files of the Roblox version: names like sky512_bk.tex, in whichever folder they are
+        private static List<(string Relative, string Face)> FindSkyFiles(string versionDirectory)
+        {
+            var result = new List<(string, string)>();
+
+            if (!Directory.Exists(versionDirectory))
+                return result;
+
+            var regex = new Regex(@"^sky\w*?_(bk|dn|ft|lf|rt|up)\.(tex|dds)$", RegexOptions.IgnoreCase);
+
+            foreach (string file in Directory.EnumerateFiles(versionDirectory, "sky*", SearchOption.AllDirectories))
+            {
+                var match = regex.Match(Path.GetFileName(file));
+
+                if (!match.Success)
+                    continue;
+
+                result.Add((Path.GetRelativePath(versionDirectory, file), match.Groups[1].Value.ToLowerInvariant()));
+
+                // header of the original file, to know its format if it ever changes again
+                try
+                {
+                    using var stream = File.OpenRead(file);
+                    var header = new byte[8];
+                    int read = stream.Read(header, 0, 8);
+                    App.Logger.WriteLine("Skyboxes::Find", $"{Path.GetRelativePath(versionDirectory, file)} ({stream.Length} bytes, starts with {BitConverter.ToString(header, 0, read)})");
+                }
+                catch { }
+            }
+
+            return result;
         }
 
         public static void Export(IEnumerable<SkyboxEntry> entries, string path)
