@@ -85,13 +85,15 @@ namespace Bloxstrap.Fullstrap
             }
         }
 
-        // Roblox skies are DDS files (DXT1, 512x512) named .tex
+        // Roblox skies are DDS files (DXT1, 1024x1024, with mipmaps) named .tex
         // a .tex / .dds file is kept as it is, any other image is converted
         public static void SaveFace(string id, string face, string sourceFile)
         {
             Directory.CreateDirectory(Path.Combine(Folder, id));
             File.WriteAllBytes(FacePath(id, face), ToTex(File.ReadAllBytes(sourceFile)));
         }
+
+        private const int SkySize = 1024;
 
         public static bool IsDds(byte[] data) => data.Length > 128 && data[0] == 'D' && data[1] == 'D' && data[2] == 'S' && data[3] == ' ';
 
@@ -103,14 +105,14 @@ namespace Bloxstrap.Fullstrap
             var decoder = BitmapDecoder.Create(new MemoryStream(data), BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
             BitmapSource source = decoder.Frames[0];
 
-            // 512x512, BGRA
-            source = new TransformedBitmap(source, new System.Windows.Media.ScaleTransform(512.0 / source.PixelWidth, 512.0 / source.PixelHeight));
+            // same size as the textures of Roblox (1024x1024 in the current versions), BGRA
+            source = new TransformedBitmap(source, new System.Windows.Media.ScaleTransform(SkySize / (double)source.PixelWidth, SkySize / (double)source.PixelHeight));
             source = new FormatConvertedBitmap(source, System.Windows.Media.PixelFormats.Bgra32, null, 0);
 
-            var pixels = new byte[512 * 512 * 4];
-            source.CopyPixels(pixels, 512 * 4, 0);
+            var pixels = new byte[SkySize * SkySize * 4];
+            source.CopyPixels(pixels, SkySize * 4, 0);
 
-            return EncodeDxt1(pixels, 512);
+            return EncodeDxt1(pixels, SkySize);
         }
 
         // DDS file, DXT1 compression, with mipmaps
