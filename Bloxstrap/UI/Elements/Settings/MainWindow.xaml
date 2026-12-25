@@ -67,6 +67,7 @@
                     <ui:NavigationItem Content="{x:Static resources:Strings.Fullstrap_Nav_Quests}" PageType="{x:Type pages:QuestsPage}" Icon="Mailbox20" Tag="quests" />
 
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlagEditor_Title}" PageType="{x:Type pages:FastFlagEditorPage}" Tag="fastflageditor" Visibility="Collapsed" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Fullstrap_Skybox_Title}" PageType="{x:Type pages:SkyboxPage}" Tag="skyboxes" Visibility="Collapsed" />
                 </ui:NavigationFluent.Items>
                 <ui:NavigationFluent.Footer>
                     <ui:NavigationItem Content="Fullstrap" PageType="{x:Type pages:BloxstrapPage}" Icon="Settings24" Tag="shortcuts" />
@@ -90,19 +91,28 @@
                                 <ui:Button x:Name="BackButton" Icon="ArrowLeft24" Appearance="Transparent" Padding="8,6" Margin="0,0,8,0" VerticalAlignment="Center" Visibility="Collapsed" ToolTip="{x:Static resources:Strings.Common_Navigation_Back}" Click="BackButton_Click" />
                                 <TextBlock x:Name="PageTitle" Margin="6,0,0,0" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
                             </StackPanel>
-                            <Button x:Name="StrakensButton" Grid.Column="1" Padding="10,4" VerticalAlignment="Center" Cursor="Hand" Click="StrakensButton_Click">
-                                <Button.ContextMenu>
-                                    <ContextMenu>
-                                        <MenuItem Header="{x:Static resources:Strings.Fullstrap_Strakens_Transactions}" Click="Transactions_Click" />
-                                        <MenuItem Header="{x:Static resources:Strings.Fullstrap_Strakens_QuestsHome}" Click="QuestsHome_Click" />
-                                        <MenuItem Header="{x:Static resources:Strings.Fullstrap_Strakens_Buy}" Click="Buy_Click" />
-                                    </ContextMenu>
-                                </Button.ContextMenu>
-                                <StackPanel Orientation="Horizontal">
-                                    <ui:SymbolIcon Symbol="HexagonSparkle20" FontSize="16" VerticalAlignment="Center" />
-                                    <TextBlock x:Name="StrakensText" Margin="6,0,0,0" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <StackPanel x:Name="SkyboxActions" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,10,0">
+                                    <ui:Button x:Name="SkyImportButton" Icon="ArrowDownload24" Content="{x:Static resources:Strings.Fullstrap_Skybox_Import}" Margin="0,0,6,0" Click="SkyImport_Click" />
+                                    <ui:Button x:Name="SkyExportButton" Icon="ArrowUpload24" Appearance="Primary" Content="{x:Static resources:Strings.Fullstrap_Skybox_Export}" Click="SkyExport_Click" />
+                                    <ToggleButton x:Name="SkySelectAll" Content="{x:Static resources:Strings.Fullstrap_Skybox_SelectAll}" Padding="10,4" Margin="0,0,6,0" Visibility="Collapsed" Click="SkySelectAll_Click" />
+                                    <ui:Button x:Name="SkyConfirmExport" Icon="ArrowUpload24" Appearance="Primary" Content="{x:Static resources:Strings.Fullstrap_Skybox_ExportSelected}" Margin="0,0,6,0" Visibility="Collapsed" Click="SkyConfirmExport_Click" />
+                                    <ui:Button x:Name="SkyCancelExport" Icon="Dismiss24" Content="{x:Static resources:Strings.Common_Cancel}" Visibility="Collapsed" Click="SkyCancelExport_Click" />
                                 </StackPanel>
-                            </Button>
+                                <Button x:Name="StrakensButton" Padding="10,4" VerticalAlignment="Center" Cursor="Hand" Click="StrakensButton_Click">
+                                    <Button.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="{x:Static resources:Strings.Fullstrap_Strakens_Transactions}" Click="Transactions_Click" />
+                                            <MenuItem Header="{x:Static resources:Strings.Fullstrap_Strakens_QuestsHome}" Click="QuestsHome_Click" />
+                                            <MenuItem Header="{x:Static resources:Strings.Fullstrap_Strakens_Buy}" Click="Buy_Click" />
+                                        </ContextMenu>
+                                    </Button.ContextMenu>
+                                    <StackPanel Orientation="Horizontal">
+                                        <ui:SymbolIcon Symbol="HexagonSparkle20" FontSize="16" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="StrakensText" Margin="6,0,0,0" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
                         </Grid>
                     </Border>
                     <Frame x:Name="RootFrame" Grid.Row="1" Margin="16,12,0,0" />

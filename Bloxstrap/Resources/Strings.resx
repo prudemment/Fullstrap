@@ -1701,4 +1701,148 @@ Would you like to update your installed version with it?</value>
   <data name="Fullstrap.Playtime.NoData" xml:space="preserve">
     <value>No playtime recorded for this period.</value>
   </data>
+  <data name="Fullstrap.Skybox.Title" xml:space="preserve">
+    <value>Skybox management</value>
+  </data>
+  <data name="Fullstrap.Skybox.Open" xml:space="preserve">
+    <value>Open skybox management</value>
+  </data>
+  <data name="Fullstrap.Skybox.Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Fullstrap.Skybox.Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Fullstrap.Skybox.ExportSelected" xml:space="preserve">
+    <value>Export selected</value>
+  </data>
+  <data name="Fullstrap.Skybox.SelectAll" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="Fullstrap.Skybox.New" xml:space="preserve">
+    <value>New skybox</value>
+  </data>
+  <data name="Fullstrap.Skybox.Empty" xml:space="preserve">
+    <value>No skybox yet. Create one or import a .fsky file.</value>
+  </data>
+  <data name="Fullstrap.Skybox.Settings" xml:space="preserve">
+    <value>Skybox settings</value>
+  </data>
+  <data name="Fullstrap.Skybox.ExportOne" xml:space="preserve">
+    <value>Export this skybox</value>
+  </data>
+  <data name="Fullstrap.Skybox.Delete" xml:space="preserve">
+    <value>Delete this skybox</value>
+  </data>
+  <data name="Fullstrap.Skybox.DeleteConfirm" xml:space="preserve">
+    <value>Delete the skybox "{0}"?</value>
+  </data>
+  <data name="Fullstrap.Skybox.Scope.All" xml:space="preserve">
+    <value>All games</value>
+  </data>
+  <data name="Fullstrap.Skybox.Scope.Only" xml:space="preserve">
+    <value>Only in {0} game(s)</value>
+  </data>
+  <data name="Fullstrap.Skybox.Scope.Except" xml:space="preserve">
+    <value>All games except {0}</value>
+  </data>
+  <data name="Fullstrap.Skybox.Incomplete" xml:space="preserve">
+    <value>Incomplete: some faces are missing</value>
+  </data>
+  <data name="Fullstrap.Skybox.Dialog.Title" xml:space="preserve">
+    <value>Skybox settings</value>
+  </data>
+  <data name="Fullstrap.Skybox.Dialog.Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Fullstrap.Skybox.Dialog.DefaultName" xml:space="preserve">
+    <value>Skybox {0}</value>
+  </data>
+  <data name="Fullstrap.Skybox.Dialog.Faces" xml:space="preserve">
+    <value>Images</value>
+  </data>
+  <data name="Fullstrap.Skybox.Dialog.Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="Fullstrap.Skybox.Dialog.FromFolder" xml:space="preserve">
+    <value>Pick a folder</value>
+  </data>
+  <data name="Fullstrap.Skybox.Dialog.NoImage" xml:space="preserve">
+    <value>No image</value>
+  </data>
+  <data name="Fullstrap.Skybox.Dialog.MissingFaces" xml:space="preserve">
+    <value>Choose the 6 images of the skybox first.</value>
+  </data>
+  <data name="Fullstrap.Skybox.Dialog.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Fullstrap.Skybox.Face.up" xml:space="preserve">
+    <value>Top</value>
+  </data>
+  <data name="Fullstrap.Skybox.Face.dn" xml:space="preserve">
+    <value>Bottom</value>
+  </data>
+  <data name="Fullstrap.Skybox.Face.ft" xml:space="preserve">
+    <value>Front</value>
+  </data>
+  <data name="Fullstrap.Skybox.Face.bk" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Fullstrap.Skybox.Face.lf" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Fullstrap.Skybox.Face.rt" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Fullstrap.Skybox.Games.OnlyTitle" xml:space="preserve">
+    <value>Only in these games</value>
+  </data>
+  <data name="Fullstrap.Skybox.Games.OnlyHint" xml:space="preserve">
+    <value>The skybox is used only in the games of this list.</value>
+  </data>
+  <data name="Fullstrap.Skybox.Games.ExceptTitle" xml:space="preserve">
+    <value>Everywhere except these games</value>
+  </data>
+  <data name="Fullstrap.Skybox.Games.ExceptHint" xml:space="preserve">
+    <value>The skybox is used in all games except the ones of this list. Disabled while the list above is not empty.</value>
+  </data>
+  <data name="Fullstrap.Skybox.Games.OnlyDisabledHint" xml:space="preserve">
+    <value>Disabled while the exceptions list is not empty.</value>
+  </data>
+  <data name="Fullstrap.Skybox.Games.MostPlayed" xml:space="preserve">
+    <value>Your most played games</value>
+  </data>
+  <data name="Fullstrap.Skybox.Games.IdPlaceholder" xml:space="preserve">
+    <value>Game ID</value>
+  </data>
+  <data name="Fullstrap.Skybox.Games.Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Fullstrap.Skybox.Games.Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Fullstrap.Skybox.Games.Unknown" xml:space="preserve">
+    <value>Game not found</value>
+  </data>
+  <data name="Fullstrap.Skybox.Games.Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="Fullstrap.Skybox.Import.Failed" xml:space="preserve">
+    <value>This file could not be imported: {0}</value>
+  </data>
+  <data name="Fullstrap.Skybox.Import.Done" xml:space="preserve">
+    <value>{0} skybox(es) imported.</value>
+  </data>
+  <data name="Fullstrap.Skybox.Export.Done" xml:space="preserve">
+    <value>Skybox export saved.</value>
+  </data>
+  <data name="Fullstrap.Skybox.Export.NoneSelected" xml:space="preserve">
+    <value>Select at least one skybox to export.</value>
+  </data>
+  <data name="Fullstrap.Skybox.FileFilter" xml:space="preserve">
+    <value>Fullstrap skybox (*.fsky)|*.fsky</value>
+  </data>
+  <data name="Fullstrap.Skybox.ImageFilter" xml:space="preserve">
+    <value>Images|*.png;*.jpg;*.jpeg;*.bmp;*.tga;*.gif</value>
+  </data>
 </root>

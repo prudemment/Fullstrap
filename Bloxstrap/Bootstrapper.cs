@@ -1294,6 +1294,9 @@ namespace Bloxstrap
                 Directory.Delete(modFontFamiliesFolder, true);
             }
 
+            // custom skybox (depends on the game being launched)
+            Bloxstrap.Fullstrap.Skyboxes.Apply(Bloxstrap.Fullstrap.Skyboxes.CurrentPlaceId());
+
             foreach (string file in Directory.GetFiles(Paths.Modifications, "*.*", SearchOption.AllDirectories))
             {
                 if (_cancelTokenSource.IsCancellationRequested)

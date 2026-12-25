@@ -1,0 +1,13 @@
+<ui:UiPage x:Class="Bloxstrap.UI.Elements.Settings.Pages.SkyboxPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:resources="clr-namespace:Bloxstrap.Resources"
+      Title="SkyboxPage"
+      Scrollable="True">
+    <StackPanel Margin="0,0,14,14">
+        <ui:Button Icon="Add24" Content="{x:Static resources:Strings.Fullstrap_Skybox_New}" HorizontalAlignment="Left" Click="New_Click" />
+        <TextBlock x:Name="EmptyText" Margin="0,16,0,0" Text="{x:Static resources:Strings.Fullstrap_Skybox_Empty}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <StackPanel x:Name="ListPanel" />
+    </StackPanel>
+</ui:UiPage>

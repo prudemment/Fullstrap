@@ -4554,5 +4554,437 @@ namespace Bloxstrap.Resources {
                 return ResourceManager.GetString("Fullstrap.Playtime.NoData", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to Skybox management.
+        /// </summary>
+        public static string Fullstrap_Skybox_Title {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open skybox management.
+        /// </summary>
+        public static string Fullstrap_Skybox_Open {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Open", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import.
+        /// </summary>
+        public static string Fullstrap_Skybox_Import {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Import", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export.
+        /// </summary>
+        public static string Fullstrap_Skybox_Export {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Export", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export selected.
+        /// </summary>
+        public static string Fullstrap_Skybox_ExportSelected {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.ExportSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select all.
+        /// </summary>
+        public static string Fullstrap_Skybox_SelectAll {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.SelectAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New skybox.
+        /// </summary>
+        public static string Fullstrap_Skybox_New {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.New", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No skybox yet. Create one or import a .fsky file..
+        /// </summary>
+        public static string Fullstrap_Skybox_Empty {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skybox settings.
+        /// </summary>
+        public static string Fullstrap_Skybox_Settings {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Settings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export this skybox.
+        /// </summary>
+        public static string Fullstrap_Skybox_ExportOne {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.ExportOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete this skybox.
+        /// </summary>
+        public static string Fullstrap_Skybox_Delete {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the skybox "{0}"?.
+        /// </summary>
+        public static string Fullstrap_Skybox_DeleteConfirm {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.DeleteConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All games.
+        /// </summary>
+        public static string Fullstrap_Skybox_Scope_All {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Scope.All", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only in {0} game(s).
+        /// </summary>
+        public static string Fullstrap_Skybox_Scope_Only {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Scope.Only", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All games except {0}.
+        /// </summary>
+        public static string Fullstrap_Skybox_Scope_Except {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Scope.Except", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Incomplete: some faces are missing.
+        /// </summary>
+        public static string Fullstrap_Skybox_Incomplete {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Incomplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skybox settings.
+        /// </summary>
+        public static string Fullstrap_Skybox_Dialog_Title {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Dialog.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string Fullstrap_Skybox_Dialog_Name {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Dialog.Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skybox {0}.
+        /// </summary>
+        public static string Fullstrap_Skybox_Dialog_DefaultName {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Dialog.DefaultName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Images.
+        /// </summary>
+        public static string Fullstrap_Skybox_Dialog_Faces {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Dialog.Faces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse.
+        /// </summary>
+        public static string Fullstrap_Skybox_Dialog_Browse {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Dialog.Browse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pick a folder.
+        /// </summary>
+        public static string Fullstrap_Skybox_Dialog_FromFolder {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Dialog.FromFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No image.
+        /// </summary>
+        public static string Fullstrap_Skybox_Dialog_NoImage {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Dialog.NoImage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose the 6 images of the skybox first..
+        /// </summary>
+        public static string Fullstrap_Skybox_Dialog_MissingFaces {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Dialog.MissingFaces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save.
+        /// </summary>
+        public static string Fullstrap_Skybox_Dialog_Save {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Dialog.Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Top.
+        /// </summary>
+        public static string Fullstrap_Skybox_Face_up {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Face.up", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bottom.
+        /// </summary>
+        public static string Fullstrap_Skybox_Face_dn {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Face.dn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Front.
+        /// </summary>
+        public static string Fullstrap_Skybox_Face_ft {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Face.ft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Back.
+        /// </summary>
+        public static string Fullstrap_Skybox_Face_bk {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Face.bk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Left.
+        /// </summary>
+        public static string Fullstrap_Skybox_Face_lf {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Face.lf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Right.
+        /// </summary>
+        public static string Fullstrap_Skybox_Face_rt {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Face.rt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only in these games.
+        /// </summary>
+        public static string Fullstrap_Skybox_Games_OnlyTitle {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Games.OnlyTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The skybox is used only in the games of this list..
+        /// </summary>
+        public static string Fullstrap_Skybox_Games_OnlyHint {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Games.OnlyHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Everywhere except these games.
+        /// </summary>
+        public static string Fullstrap_Skybox_Games_ExceptTitle {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Games.ExceptTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The skybox is used in all games except the ones of this list. Disabled while the list above is not empty..
+        /// </summary>
+        public static string Fullstrap_Skybox_Games_ExceptHint {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Games.ExceptHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disabled while the exceptions list is not empty..
+        /// </summary>
+        public static string Fullstrap_Skybox_Games_OnlyDisabledHint {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Games.OnlyDisabledHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your most played games.
+        /// </summary>
+        public static string Fullstrap_Skybox_Games_MostPlayed {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Games.MostPlayed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game ID.
+        /// </summary>
+        public static string Fullstrap_Skybox_Games_IdPlaceholder {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Games.IdPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add.
+        /// </summary>
+        public static string Fullstrap_Skybox_Games_Add {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Games.Add", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove.
+        /// </summary>
+        public static string Fullstrap_Skybox_Games_Remove {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Games.Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game not found.
+        /// </summary>
+        public static string Fullstrap_Skybox_Games_Unknown {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Games.Unknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loading....
+        /// </summary>
+        public static string Fullstrap_Skybox_Games_Loading {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Games.Loading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This file could not be imported: {0}.
+        /// </summary>
+        public static string Fullstrap_Skybox_Import_Failed {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Import.Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} skybox(es) imported..
+        /// </summary>
+        public static string Fullstrap_Skybox_Import_Done {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Import.Done", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skybox export saved..
+        /// </summary>
+        public static string Fullstrap_Skybox_Export_Done {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Export.Done", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select at least one skybox to export..
+        /// </summary>
+        public static string Fullstrap_Skybox_Export_NoneSelected {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Export.NoneSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fullstrap skybox (*.fsky)|*.fsky.
+        /// </summary>
+        public static string Fullstrap_Skybox_FileFilter {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.FileFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Images|*.png;*.jpg;*.jpeg;*.bmp;*.tga;*.gif.
+        /// </summary>
+        public static string Fullstrap_Skybox_ImageFilter {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.ImageFilter", resourceCulture);
+            }
+        }
+        
     }
 }

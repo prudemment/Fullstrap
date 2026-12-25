@@ -42,7 +42,7 @@ namespace Bloxstrap.UI.Elements.Settings
             Loaded += (_, _) => UpdatePageTitle();
             StrakensText.Text = Strakens.Balance.ToString("N0");
             StrakensButton.ToolTip = String.Format(Strings.Fullstrap_Strakens_Tooltip, Strakens.Balance.ToString("N0"));
-            RootFrame.Navigated += (_, _) => HookBackButton();
+            RootFrame.Navigated += (_, _) => { HookBackButton(); HookSkyboxPage(); };
 
             LoadState();
         }
@@ -89,10 +89,55 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private void OnHomeViewChanged(object? sender, EventArgs e)
         {
-            BackButton.Visibility = _homeViewModel is { CanGoBack: true } ? Visibility.Visible : Visibility.Collapsed;
+            BackButton.Visibility = _homeViewModel is { CanGoBack: true } || RootFrame.Content is Pages.SkyboxPage ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        private void BackButton_Click(object sender, RoutedEventArgs e) => _homeViewModel?.GoBack();
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (RootFrame.Content is Pages.SkyboxPage)
+                Navigate(typeof(Pages.ModsPage));
+            else
+                _homeViewModel?.GoBack();
+        }
+
+        // skybox page: import / export buttons in the top bar
+        private Pages.SkyboxPage? _skyboxPage;
+
+        private void HookSkyboxPage()
+        {
+            if (_skyboxPage is not null)
+                _skyboxPage.ExportModeChanged -= OnSkyboxExportModeChanged;
+
+            _skyboxPage = RootFrame.Content as Pages.SkyboxPage;
+            SkyboxActions.Visibility = _skyboxPage is null ? Visibility.Collapsed : Visibility.Visible;
+
+            if (_skyboxPage is not null)
+                _skyboxPage.ExportModeChanged += OnSkyboxExportModeChanged;
+
+            OnSkyboxExportModeChanged(null, EventArgs.Empty);
+        }
+
+        private void OnSkyboxExportModeChanged(object? sender, EventArgs e)
+        {
+            bool exporting = _skyboxPage is { ExportMode: true };
+
+            SkyImportButton.Visibility = exporting ? Visibility.Collapsed : Visibility.Visible;
+            SkyExportButton.Visibility = exporting ? Visibility.Collapsed : Visibility.Visible;
+            SkySelectAll.Visibility = exporting ? Visibility.Visible : Visibility.Collapsed;
+            SkyConfirmExport.Visibility = exporting ? Visibility.Visible : Visibility.Collapsed;
+            SkyCancelExport.Visibility = exporting ? Visibility.Visible : Visibility.Collapsed;
+            SkySelectAll.IsChecked = _skyboxPage?.AllSelected ?? false;
+        }
+
+        private void SkyImport_Click(object sender, RoutedEventArgs e) => _skyboxPage?.ImportFile();
+
+        private void SkyExport_Click(object sender, RoutedEventArgs e) => _skyboxPage?.BeginExport();
+
+        private void SkySelectAll_Click(object sender, RoutedEventArgs e) => _skyboxPage?.SelectAll(SkySelectAll.IsChecked == true);
+
+        private void SkyConfirmExport_Click(object sender, RoutedEventArgs e) => _skyboxPage?.ConfirmExport();
+
+        private void SkyCancelExport_Click(object sender, RoutedEventArgs e) => _skyboxPage?.CancelExport();
 
         // name of the current page, shown in the top bar
         private void UpdatePageTitle()

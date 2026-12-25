@@ -12,5 +12,11 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             DataContext = new ModsViewModel();
             InitializeComponent();
         }
+
+        private void OpenSkyboxes_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            if (Window.GetWindow(this) is MainWindow window)
+                window.Navigate(typeof(SkyboxPage));
+        }
     }
 }
