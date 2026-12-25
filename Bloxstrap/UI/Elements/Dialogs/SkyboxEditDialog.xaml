@@ -35,6 +35,14 @@
                     <TextBlock Text="{x:Static resources:Strings.Fullstrap_Skybox_Dialog_Faces}" FontSize="16" FontWeight="Medium" VerticalAlignment="Center" />
                     <ui:Button Grid.Column="1" Icon="FolderOpen24" Content="{x:Static resources:Strings.Fullstrap_Skybox_Dialog_FromFolder}" Click="FromFolder_Click" />
                 </Grid>
+                <Grid Margin="0,6,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{x:Static resources:Strings.Fullstrap_Skybox_Dialog_AllFaces}" VerticalAlignment="Center" />
+                    <ui:Button Grid.Column="1" Icon="Image24" Content="{x:Static resources:Strings.Fullstrap_Skybox_Dialog_Browse}" Click="AllFaces_Click" />
+                </Grid>
                 <StackPanel x:Name="FacesPanel" Margin="0,6,0,20" />
 
                 <StackPanel x:Name="OnlyHost" Margin="0,0,0,20" />

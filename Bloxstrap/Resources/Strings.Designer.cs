@@ -4555,7 +4555,7 @@ namespace Bloxstrap.Resources {
             }
         }
         /// <summary>
-        ///   Looks up a localized string similar to Skybox management.
+        ///   Looks up a localized string similar to Manage skybox.
         /// </summary>
         public static string Fullstrap_Skybox_Title {
             get {
@@ -4731,6 +4731,15 @@ namespace Bloxstrap.Resources {
         public static string Fullstrap_Skybox_Dialog_Faces {
             get {
                 return ResourceManager.GetString("Fullstrap.Skybox.Dialog.Faces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Same image on all 6 faces.
+        /// </summary>
+        public static string Fullstrap_Skybox_Dialog_AllFaces {
+            get {
+                return ResourceManager.GetString("Fullstrap.Skybox.Dialog.AllFaces", resourceCulture);
             }
         }
         
@@ -4978,7 +4987,7 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Images|*.png;*.jpg;*.jpeg;*.bmp;*.tga;*.gif.
+        ///   Looks up a localized string similar to Images and .tex|*.tex;*.dds;*.png;*.jpg;*.jpeg;*.bmp;*.gif.
         /// </summary>
         public static string Fullstrap_Skybox_ImageFilter {
             get {

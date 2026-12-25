@@ -31,7 +31,7 @@ namespace Bloxstrap.Fullstrap
         public List<long> OnlyGames { get; set; } = new();
         public List<long> ExceptGames { get; set; } = new();
 
-        // face name (up, dn, ft, bk, lf, rt) -> PNG in base64
+        // face name (up, dn, ft, bk, lf, rt) -> .tex file (DDS) in base64
         public Dictionary<string, string> Faces { get; set; } = new();
     }
 
@@ -45,7 +45,7 @@ namespace Bloxstrap.Fullstrap
 
         private static readonly JsonSerializerOptions Options = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
 
-        public static string FacePath(string id, string face) => Path.Combine(Folder, id, face + ".png");
+        public static string FacePath(string id, string face) => Path.Combine(Folder, id, face + ".tex");
 
         public static List<SkyboxEntry> Load()
         {
@@ -85,17 +85,199 @@ namespace Bloxstrap.Fullstrap
             }
         }
 
-        // any image becomes a PNG
-        public static void SaveFace(string id, string face, string sourceImage)
+        // Roblox skies are DDS files (DXT1, 512x512) named .tex
+        // a .tex / .dds file is kept as it is, any other image is converted
+        public static void SaveFace(string id, string face, string sourceFile)
         {
             Directory.CreateDirectory(Path.Combine(Folder, id));
+            File.WriteAllBytes(FacePath(id, face), ToTex(File.ReadAllBytes(sourceFile)));
+        }
 
-            var decoder = BitmapDecoder.Create(new Uri(sourceImage), BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
-            var encoder = new PngBitmapEncoder();
-            encoder.Frames.Add(BitmapFrame.Create(decoder.Frames[0]));
+        public static bool IsDds(byte[] data) => data.Length > 128 && data[0] == 'D' && data[1] == 'D' && data[2] == 'S' && data[3] == ' ';
 
-            using var stream = File.Create(FacePath(id, face));
-            encoder.Save(stream);
+        public static byte[] ToTex(byte[] data)
+        {
+            if (IsDds(data))
+                return data;
+
+            var decoder = BitmapDecoder.Create(new MemoryStream(data), BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+            BitmapSource source = decoder.Frames[0];
+
+            // 512x512, BGRA
+            source = new TransformedBitmap(source, new System.Windows.Media.ScaleTransform(512.0 / source.PixelWidth, 512.0 / source.PixelHeight));
+            source = new FormatConvertedBitmap(source, System.Windows.Media.PixelFormats.Bgra32, null, 0);
+
+            var pixels = new byte[512 * 512 * 4];
+            source.CopyPixels(pixels, 512 * 4, 0);
+
+            return EncodeDxt1(pixels, 512);
+        }
+
+        // DDS file, DXT1 compression, with mipmaps
+        public static byte[] EncodeDxt1(byte[] bgra, int size)
+        {
+            var levels = new List<byte[]>();
+            var level = bgra;
+            int current = size;
+
+            while (true)
+            {
+                levels.Add(CompressDxt1(level, current));
+
+                if (current == 1)
+                    break;
+
+                level = Downsample(level, current);
+                current /= 2;
+            }
+
+            using var stream = new MemoryStream();
+            using var writer = new BinaryWriter(stream);
+
+            writer.Write(0x20534444u);                       // "DDS "
+            writer.Write(124u);                              // header size
+            writer.Write(0x000A1007u);                       // caps, height, width, pixel format, mipmap count, linear size
+            writer.Write((uint)size);                        // height
+            writer.Write((uint)size);                        // width
+            writer.Write((uint)levels[0].Length);            // size of the first level
+            writer.Write(0u);                                // depth
+            writer.Write((uint)levels.Count);                // mipmaps
+
+            for (int i = 0; i < 11; i++)
+                writer.Write(0u);
+
+            writer.Write(32u);                               // pixel format size
+            writer.Write(4u);                                // FOURCC
+            writer.Write(0x31545844u);                       // "DXT1"
+            writer.Write(0u); writer.Write(0u); writer.Write(0u); writer.Write(0u); writer.Write(0u);
+
+            writer.Write(0x401008u);                         // caps: texture, mipmap, complex
+            writer.Write(0u); writer.Write(0u); writer.Write(0u); writer.Write(0u);
+
+            foreach (var data in levels)
+                writer.Write(data);
+
+            writer.Flush();
+            return stream.ToArray();
+        }
+
+        private static byte[] Downsample(byte[] src, int size)
+        {
+            int half = size / 2;
+            var dst = new byte[half * half * 4];
+
+            for (int y = 0; y < half; y++)
+            {
+                for (int x = 0; x < half; x++)
+                {
+                    for (int c = 0; c < 4; c++)
+                    {
+                        int sum = 0;
+
+                        for (int dy = 0; dy < 2; dy++)
+                            for (int dx = 0; dx < 2; dx++)
+                                sum += src[(((y * 2 + dy) * size) + x * 2 + dx) * 4 + c];
+
+                        dst[(y * half + x) * 4 + c] = (byte)(sum / 4);
+                    }
+                }
+            }
+
+            return dst;
+        }
+
+        private static ushort To565(int r, int g, int b) => (ushort)(((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3));
+
+        private static void From565(ushort c, out int r, out int g, out int b)
+        {
+            r = ((c >> 11) & 31) * 255 / 31;
+            g = ((c >> 5) & 63) * 255 / 63;
+            b = (c & 31) * 255 / 31;
+        }
+
+        private static byte[] CompressDxt1(byte[] bgra, int size)
+        {
+            int blocksWide = Math.Max(1, (size + 3) / 4);
+            var output = new byte[blocksWide * blocksWide * 8];
+            int position = 0;
+
+            var block = new int[16, 3];
+
+            for (int by = 0; by < blocksWide; by++)
+            {
+                for (int bx = 0; bx < blocksWide; bx++)
+                {
+                    int minR = 255, minG = 255, minB = 255, maxR = 0, maxG = 0, maxB = 0;
+
+                    for (int i = 0; i < 16; i++)
+                    {
+                        int x = Math.Min(bx * 4 + (i % 4), size - 1);
+                        int y = Math.Min(by * 4 + (i / 4), size - 1);
+                        int o = (y * size + x) * 4;
+
+                        block[i, 0] = bgra[o + 2];
+                        block[i, 1] = bgra[o + 1];
+                        block[i, 2] = bgra[o];
+
+                        minR = Math.Min(minR, block[i, 0]); maxR = Math.Max(maxR, block[i, 0]);
+                        minG = Math.Min(minG, block[i, 1]); maxG = Math.Max(maxG, block[i, 1]);
+                        minB = Math.Min(minB, block[i, 2]); maxB = Math.Max(maxB, block[i, 2]);
+                    }
+
+                    ushort c0 = To565(maxR, maxG, maxB);
+                    ushort c1 = To565(minR, minG, minB);
+
+                    // 4 colors mode needs c0 > c1
+                    if (c0 < c1)
+                        (c0, c1) = (c1, c0);
+
+                    uint indices = 0;
+
+                    if (c0 != c1)
+                    {
+                        From565(c0, out int r0, out int g0, out int b0);
+                        From565(c1, out int r1, out int g1, out int b1);
+
+                        var palette = new[,]
+                        {
+                            { r0, g0, b0 },
+                            { r1, g1, b1 },
+                            { (2 * r0 + r1) / 3, (2 * g0 + g1) / 3, (2 * b0 + b1) / 3 },
+                            { (r0 + 2 * r1) / 3, (g0 + 2 * g1) / 3, (b0 + 2 * b1) / 3 }
+                        };
+
+                        for (int i = 0; i < 16; i++)
+                        {
+                            int best = 0, bestDistance = int.MaxValue;
+
+                            for (int p = 0; p < 4; p++)
+                            {
+                                int dr = block[i, 0] - palette[p, 0], dg = block[i, 1] - palette[p, 1], db = block[i, 2] - palette[p, 2];
+                                int distance = dr * dr + dg * dg + db * db;
+
+                                if (distance < bestDistance)
+                                {
+                                    bestDistance = distance;
+                                    best = p;
+                                }
+                            }
+
+                            indices |= (uint)best << (2 * i);
+                        }
+                    }
+
+                    output[position++] = (byte)(c0 & 0xFF);
+                    output[position++] = (byte)(c0 >> 8);
+                    output[position++] = (byte)(c1 & 0xFF);
+                    output[position++] = (byte)(c1 >> 8);
+                    output[position++] = (byte)(indices & 0xFF);
+                    output[position++] = (byte)((indices >> 8) & 0xFF);
+                    output[position++] = (byte)((indices >> 16) & 0xFF);
+                    output[position++] = (byte)((indices >> 24) & 0xFF);
+                }
+            }
+
+            return output;
         }
 
         public static bool ShouldApply(SkyboxEntry entry, long placeId)
@@ -144,7 +326,7 @@ namespace Bloxstrap.Fullstrap
 
             try
             {
-                string skyFolder = Path.Combine(Paths.Modifications, "content", "sky");
+                string skyFolder = Path.Combine(Paths.Modifications, "PlatformContent", "pc", "textures", "sky");
                 var chosen = Choose(Load(), placeId);
 
                 // remove what we wrote last time
@@ -227,7 +409,7 @@ namespace Bloxstrap.Fullstrap
                 foreach (string face in Faces)
                 {
                     if (item.Faces.TryGetValue(face, out string? data))
-                        File.WriteAllBytes(FacePath(entry.Id, face), Convert.FromBase64String(data));
+                        File.WriteAllBytes(FacePath(entry.Id, face), ToTex(Convert.FromBase64String(data)));
                 }
 
                 added.Add(entry);

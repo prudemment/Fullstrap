@@ -1702,7 +1702,7 @@ Would you like to update your installed version with it?</value>
     <value>No playtime recorded for this period.</value>
   </data>
   <data name="Fullstrap.Skybox.Title" xml:space="preserve">
-    <value>Skybox management</value>
+    <value>Manage skybox</value>
   </data>
   <data name="Fullstrap.Skybox.Open" xml:space="preserve">
     <value>Open skybox management</value>
@@ -1760,6 +1760,9 @@ Would you like to update your installed version with it?</value>
   </data>
   <data name="Fullstrap.Skybox.Dialog.Faces" xml:space="preserve">
     <value>Images</value>
+  </data>
+  <data name="Fullstrap.Skybox.Dialog.AllFaces" xml:space="preserve">
+    <value>Same image on all 6 faces</value>
   </data>
   <data name="Fullstrap.Skybox.Dialog.Browse" xml:space="preserve">
     <value>Browse</value>
@@ -1843,6 +1846,6 @@ Would you like to update your installed version with it?</value>
     <value>Fullstrap skybox (*.fsky)|*.fsky</value>
   </data>
   <data name="Fullstrap.Skybox.ImageFilter" xml:space="preserve">
-    <value>Images|*.png;*.jpg;*.jpeg;*.bmp;*.tga;*.gif</value>
+    <value>Images and .tex|*.tex;*.dds;*.png;*.jpg;*.jpeg;*.bmp;*.gif</value>
   </data>
 </root>

@@ -99,9 +99,8 @@
             </StackPanel>
         </controls:OptionControl>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Fullstrap_Skybox_Title}">
-            <ui:Button Icon="ChevronRight24" Appearance="Transparent" ToolTip="{x:Static resources:Strings.Fullstrap_Skybox_Open}" Click="OpenSkyboxes_Click" />
-        </controls:OptionControl>
+        <ui:CardAction Margin="0,8,0,0" Icon="Image24" Click="OpenSkyboxes_Click">
+            <TextBlock FontSize="14" Text="{x:Static resources:Strings.Fullstrap_Skybox_Title}" TextWrapping="Wrap" />
+        </ui:CardAction>
     </StackPanel>
 </ui:UiPage>

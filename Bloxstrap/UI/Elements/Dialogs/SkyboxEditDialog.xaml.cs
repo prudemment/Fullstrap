@@ -105,6 +105,18 @@ namespace Bloxstrap.UI.Elements.Dialogs
             return grid;
         }
 
+        // same image on the 6 faces
+        private void AllFaces_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Microsoft.Win32.OpenFileDialog { Filter = Strings.Fullstrap_Skybox_ImageFilter };
+
+            if (dialog.ShowDialog() != true)
+                return;
+
+            foreach (string face in Skyboxes.Faces)
+                Pick(face, dialog.FileName);
+        }
+
         private void Pick(string face, string path)
         {
             _picked[face] = path;
